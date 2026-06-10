@@ -21,16 +21,10 @@ export const authKeys = {
 };
 
 export const useAuth = () => {
-  const queryClient = useQueryClient();
-
-  const isLoggedIn = !!Cookies.get("accessToken");
+  const isAuth = !!Cookies.get("accessToken");
 
   return {
-    isLoggedIn,
-    logout: useCallback(() => {
-      Cookies.remove("accessToken");
-      queryClient.clear();
-    }, [queryClient]),
+    isAuth,
   };
 };
 

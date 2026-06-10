@@ -27,7 +27,10 @@ export function FormField<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid}>
+        <Field
+          data-invalid={fieldState.invalid}
+          className="flex flex-col gap-2"
+        >
           <FieldLabel htmlFor={name}>{label}</FieldLabel>
 
           <Input
