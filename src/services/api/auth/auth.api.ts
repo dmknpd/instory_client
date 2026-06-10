@@ -30,9 +30,9 @@ export const authApi = {
     api.get<ApiResponse>("/auth/confirm", { params: { token } }),
 
   login: (payload: LoginFormData) =>
-    api.post<AuthResponse>("/auth/login", payload),
+    api.post<AuthResponse>("/api/auth/login", payload), // внутренний route
 
-  refresh: () => api.post<AuthResponse>("/auth/refresh"),
+  refresh: () => api.post<AuthResponse>("/api/auth/refresh"), // внутренний route
 
   logout: () => api.post<ApiResponse>("/auth/logout"),
 

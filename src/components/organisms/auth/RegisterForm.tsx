@@ -33,6 +33,7 @@ export function RegisterForm() {
 
   function onSubmit(data: RegisterFormData) {
     register(data);
+    form.reset();
   }
 
   return (

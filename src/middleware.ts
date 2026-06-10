@@ -16,26 +16,25 @@ async function verifyAccessToken(token: string): Promise<boolean> {
 
 async function refreshAccessToken(
   request: NextRequest,
-): Promise<string | null> {
+): Promise<NextResponse | null> {
   try {
-    const cookieHeader = request.headers.get("cookie") ?? "";
-    const userAgent = request.headers.get("user-agent") ?? "";
-
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/auth/refresh`,
-      {
-        method: "POST",
-        headers: {
-          cookie: cookieHeader,
-          "user-agent": userAgent,
-        },
+    const response = await fetch(`${request.nextUrl.origin}/api/auth/refresh`, {
+      method: "POST",
+      headers: {
+        cookie: request.headers.get("cookie") ?? "",
+        "user-agent": request.headers.get("user-agent") ?? "",
       },
-    );
+    });
 
     if (!response.ok) return null;
 
-    const data = await response.json();
-    return data?.data?.accessToken ?? null;
+    const nextResponse = NextResponse.next();
+    const setCookies = response.headers.getSetCookie?.() ?? [];
+    setCookies.forEach((cookie) =>
+      nextResponse.headers.append("Set-Cookie", cookie),
+    );
+
+    return nextResponse;
   } catch (error) {
     console.error("Refresh fetch error:", error);
     return null;
@@ -43,7 +42,6 @@ async function refreshAccessToken(
 }
 
 async function protectionMiddleware(request: NextRequest) {
-  const response = NextResponse.next();
   const redirectToLogin = NextResponse.redirect(new URL("/login", request.url));
 
   const accessToken = request.cookies.get("accessToken")?.value;
@@ -52,15 +50,14 @@ async function protectionMiddleware(request: NextRequest) {
     const isValid = await verifyAccessToken(accessToken);
 
     if (isValid) {
-      return response;
+      return NextResponse.next();
     }
   }
 
-  const newAccessToken = await refreshAccessToken(request);
+  const refreshResponse = await refreshAccessToken(request);
 
-  if (newAccessToken) {
-    response.cookies.set("accessToken", newAccessToken);
-    return response;
+  if (refreshResponse) {
+    return refreshResponse;
   }
 
   redirectToLogin.cookies.delete("accessToken");
@@ -68,7 +65,6 @@ async function protectionMiddleware(request: NextRequest) {
 }
 
 function underAuthProtectionMiddleware(request: NextRequest) {
-  const response = NextResponse.next();
   const redirectToHome = NextResponse.redirect(new URL("/", request.url));
   const accessToken = request.cookies.get("accessToken")?.value;
 
@@ -76,11 +72,10 @@ function underAuthProtectionMiddleware(request: NextRequest) {
     return redirectToHome;
   }
 
-  return response;
+  return NextResponse.next();
 }
 
 const PROTECTED_PATHS = ["/"];
-
 const UNDER_AUTH_PROTECTED_PATHS = ["/login", "/registration"];
 
 const ROUTES_PROTECTORS = [
@@ -95,33 +90,27 @@ const ROUTES_PROTECTORS = [
 ];
 
 export function middleware(request: NextRequest) {
+  // Пропускаем наши api/auth route handlers чтобы не было рекурсии
+  if (request.nextUrl.pathname.startsWith("/api/auth")) {
+    return NextResponse.next();
+  }
+
   for (const { paths, protector } of ROUTES_PROTECTORS) {
-    // TODO replace with regexp matching for better matching
     if (
       paths.some((path) => {
-        // Special case for root path
         if (path === "/") {
           return request.nextUrl.pathname === "/";
         }
-
         return request.nextUrl.pathname.startsWith(path);
       })
     ) {
       return protector(request);
     }
   }
+
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    /*
-     * Match all request paths except for:
-     * - api (API routes)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     */
-    "/((?!api|_next/static|_next/image|favicon.ico).*)",
-  ],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
 };
