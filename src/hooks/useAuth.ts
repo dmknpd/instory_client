@@ -13,6 +13,7 @@ import { LoginFormData } from "../services/validation/auth/login.schema";
 import { ApiResponse } from "../types/Response.type";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 
 export const authKeys = {
   all: ["auth"] as const,
@@ -22,12 +23,12 @@ export const authKeys = {
 export const useAuth = () => {
   const queryClient = useQueryClient();
 
-  const isLoggedIn = !!localStorage.getItem("accessToken");
+  const isLoggedIn = !!Cookies.get("accessToken");
 
   return {
     isLoggedIn,
     logout: useCallback(() => {
-      localStorage.removeItem("accessToken");
+      Cookies.remove("accessToken");
       queryClient.clear();
     }, [queryClient]),
   };
@@ -44,7 +45,7 @@ export const useLogin = () => {
       const accessToken = response.data.data?.accessToken;
 
       if (accessToken) {
-        localStorage.setItem("accessToken", accessToken);
+        Cookies.set("accessToken", accessToken, { sameSite: "lax" });
 
         queryClient.invalidateQueries({
           queryKey: authKeys.all,
@@ -80,13 +81,13 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: () => authApi.logout(),
     onSuccess: () => {
-      localStorage.removeItem("accessToken");
+      Cookies.remove("accessToken");
       queryClient.clear();
     },
     onError: (error) => {
       console.error("Logout error:", error);
       // Clear token anyway on error
-      localStorage.removeItem("accessToken");
+      Cookies.remove("accessToken");
       queryClient.clear();
     },
   });
@@ -98,12 +99,12 @@ export const useLogoutAll = () => {
   return useMutation({
     mutationFn: () => authApi.logoutAll(),
     onSuccess: () => {
-      localStorage.removeItem("accessToken");
+      Cookies.remove("accessToken");
       queryClient.clear();
     },
     onError: (error) => {
       console.error("Logout all error:", error);
-      localStorage.removeItem("accessToken");
+      Cookies.remove("accessToken");
       queryClient.clear();
     },
   });
@@ -168,7 +169,7 @@ export const useRefresh = () => {
       }
       return response.data;
     },
-    enabled: !!localStorage.getItem("accessToken"),
+    enabled: !!Cookies.get("accessToken"),
     staleTime: 1000 * 60 * 4, // 4 minutes
     gcTime: 1000 * 60 * 5, // 5 minutes
   });

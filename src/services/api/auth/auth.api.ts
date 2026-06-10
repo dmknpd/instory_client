@@ -6,7 +6,7 @@ import { LoginFormData } from "../../validation/auth/login.schema";
 export interface RegisterPayload {
   email: string;
   password: string;
-  name: string;
+  confirmPassword: string;
 }
 
 export interface ResetPasswordPayload {
