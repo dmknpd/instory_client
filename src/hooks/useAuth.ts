@@ -104,23 +104,14 @@ export const useLogoutAll = () => {
   });
 };
 
-// export const useConfirmEmail = () => {
-//   const queryClient = useQueryClient();
-
-//   return useMutation({
-//     mutationFn: (token: string) => authApi.confirmEmail(token),
-//     onSuccess: (response: { data: AuthResponse }) => {
-//       const { data } = response.data;
-//       if (data?.accessToken) {
-//         localStorage.setItem("accessToken", data.accessToken);
-//         queryClient.invalidateQueries({ queryKey: authKeys.all });
-//       }
-//     },
-//     onError: (error) => {
-//       console.error("Email confirmation error:", error);
-//     },
-//   });
-// };
+export const useConfirmEmail = () => {
+  return useMutation({
+    mutationFn: (token: string) => authApi.confirmEmail(token),
+    onError: (error) => {
+      console.error("Email confirmation error:", error);
+    },
+  });
+};
 
 export const useRequestPasswordReset = () => {
   return useMutation({
