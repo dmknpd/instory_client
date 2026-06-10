@@ -1,6 +1,6 @@
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 
 import { Button } from "@/src/components/ui/button";
 import {
@@ -10,20 +10,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/src/components/ui/card";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/src/components/ui/field";
-import { Input } from "@/src/components/ui/input";
+import { Field, FieldGroup } from "@/src/components/ui/field";
 import {
   LoginFormData,
   loginSchema,
 } from "@/src/services/validation/auth/login.schema";
 import { NavLink } from "../../ui/link";
+import { FormField } from "../../molecule/FormField";
+import { useLogin } from "@/src/hooks/useAuth";
 
 export function LoginForm() {
+  const { mutate: login, isPending } = useLogin();
+
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -33,7 +31,7 @@ export function LoginForm() {
   });
 
   function onSubmit(data: LoginFormData) {
-    console.log(data);
+    login(data);
   }
 
   return (
@@ -44,45 +42,27 @@ export function LoginForm() {
       <CardContent>
         <form id="login" onSubmit={form.handleSubmit(onSubmit)}>
           <FieldGroup>
-            <Controller
+            <FormField
+              control={form.control}
               name="email"
-              control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="email">Email</FieldLabel>
-                  <Input
-                    {...field}
-                    id="email"
-                    type="email"
-                    aria-invalid={fieldState.invalid}
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
+              label="Email"
+              type="email"
             />
-            <Controller
-              name="password"
+
+            <FormField
               control={form.control}
-              render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="password">Password</FieldLabel>
-                  <Input
-                    {...field}
-                    id="password"
-                    type="password"
-                    aria-invalid={fieldState.invalid}
-                  />
-                  {fieldState.invalid && (
-                    <FieldError errors={[fieldState.error]} />
-                  )}
-                </Field>
-              )}
+              name="password"
+              label="Password"
+              type="password"
             />
 
             <Field orientation="horizontal">
-              <Button type="submit" className="w-full" form="login">
+              <Button
+                type="submit"
+                className="w-full"
+                form="login"
+                isLoading={isPending}
+              >
                 Login
               </Button>
             </Field>

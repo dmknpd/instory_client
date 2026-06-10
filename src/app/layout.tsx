@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Toaster } from "react-hot-toast";
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import QueryProvider from "../providers/QueryProvider";
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} antialiased flex flex-col min-h-screen`}
       >
+        <Toaster position="top-center" reverseOrder={false} />
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
