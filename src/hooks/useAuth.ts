@@ -16,7 +16,7 @@ export const authKeys = {
 };
 
 export const useMe = () => {
-  return useQuery({
+  const { data, isPending } = useQuery({
     queryKey: ["me"],
     queryFn: async () => {
       const response = await authApi.me();
@@ -25,6 +25,8 @@ export const useMe = () => {
     staleTime: Infinity,
     gcTime: Infinity,
   });
+
+  return { user: data?.data, isPending };
 };
 
 export const useLogin = () => {

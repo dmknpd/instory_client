@@ -4,6 +4,7 @@ import { LoginFormData } from "../../validation/auth/login.schema";
 import { RegisterFormData } from "../../validation/auth/register.schema";
 import { ForgotPasswordFormData } from "../../validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "../../validation/auth/reset-password.schema";
+import { User } from "@/src/types/Uers.type";
 
 export type AuthResponse = ApiResponse<{
   accessToken: string;
@@ -18,7 +19,7 @@ export const authApi = {
 
   logout: () => innerApi.post<ApiResponse>("/api/auth/logout"),
 
-  me: () => innerApi.get<ApiResponse>("/api/auth/me"),
+  me: () => innerApi.get<ApiResponse<User>>("/api/auth/me"),
 
   //external
   register: (payload: RegisterFormData) =>

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/src/services/api/api";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -7,7 +8,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json(null, { status: 401 });
   }
 
-  const response = await fetch(`${process.env.API_URL}/users/me`, {
+  const response = await fetch(`${API_BASE_URL}/auth/me`, {
     headers: {
       Authorization: `Bearer ${accessToken}`,
     },
