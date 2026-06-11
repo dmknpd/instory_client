@@ -16,14 +16,16 @@ export const authApi = {
 
   refresh: () => innerApi.post<AuthResponse>("/api/auth/refresh"),
 
+  logout: () => innerApi.post<ApiResponse>("/api/auth/logout"),
+
+  me: () => innerApi.get<ApiResponse>("/api/auth/me"),
+
   //external
   register: (payload: RegisterFormData) =>
     api.post<ApiResponse>("/auth/register", payload),
 
   confirmEmail: (token: string) =>
     api.get<ApiResponse>("/auth/confirm", { params: { token } }),
-
-  logout: () => api.post<ApiResponse>("/auth/logout"),
 
   logoutAll: () => api.post<ApiResponse>("/auth/logout-all"),
 
