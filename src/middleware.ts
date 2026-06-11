@@ -76,7 +76,7 @@ function underAuthProtectionMiddleware(request: NextRequest) {
 }
 
 const PROTECTED_PATHS = ["/"];
-const UNDER_AUTH_PROTECTED_PATHS = ["/login", "/registration"];
+const UNDER_AUTH_PROTECTED_PATHS = ["/login", "/register"];
 
 const ROUTES_PROTECTORS = [
   {
@@ -90,7 +90,6 @@ const ROUTES_PROTECTORS = [
 ];
 
 export function middleware(request: NextRequest) {
-  // Пропускаем наши api/auth route handlers чтобы не было рекурсии
   if (request.nextUrl.pathname.startsWith("/api/auth")) {
     return NextResponse.next();
   }

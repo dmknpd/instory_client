@@ -5,10 +5,11 @@ import { useSearchParams } from "next/navigation";
 import { useConfirmEmail } from "@/src/hooks/useAuth";
 import axios from "axios";
 import { Spinner } from "../../ui/spinner";
+import { NavLink } from "../../atom/link";
 
 export default function ConfirmEmailPage() {
   const searchParams = useSearchParams();
-  const token = searchParams?.get("token") || "";
+  const token = searchParams?.get("token");
 
   const [message, setMessage] = useState<string>("");
 
@@ -39,7 +40,9 @@ export default function ConfirmEmailPage() {
       {isPending ? (
         <Spinner className="size-16" />
       ) : (
-        <p className="text-4xl font-bold">{message}</p>
+        <NavLink className="text-4xl font-bold" href="/login">
+          {message}
+        </NavLink>
       )}
     </main>
   );

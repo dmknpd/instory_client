@@ -22,12 +22,10 @@ export async function POST(request: NextRequest) {
   const data = await response.json();
   const { accessToken } = data.data;
 
-  // Перехватываем Set-Cookie с refreshToken от бэкенда
   const setCookies = response.headers.getSetCookie?.() ?? [];
 
   const res = NextResponse.json(data);
 
-  // Ставим accessToken как httpOnly
   res.cookies.set("accessToken", accessToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -35,7 +33,6 @@ export async function POST(request: NextRequest) {
     path: "/",
   });
 
-  // Пробрасываем refreshToken httpOnly от бэкенда
   setCookies.forEach((cookie) => res.headers.append("Set-Cookie", cookie));
 
   return res;

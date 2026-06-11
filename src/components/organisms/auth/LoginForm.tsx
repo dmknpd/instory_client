@@ -15,7 +15,7 @@ import {
   LoginFormData,
   loginSchema,
 } from "@/src/services/validation/auth/login.schema";
-import { NavLink } from "../../ui/link";
+import { NavLink } from "../../atom/link";
 import { FormField } from "../../molecule/FormField";
 import { useLogin } from "@/src/hooks/useAuth";
 
@@ -55,6 +55,10 @@ export function LoginForm() {
               label="Password"
               type="password"
             />
+
+            <Field orientation="horizontal" className="-my-4 text-sm">
+              <NavLink href="/forgot-password">Forgot your password?</NavLink>
+            </Field>
 
             <Field orientation="horizontal">
               <Button
