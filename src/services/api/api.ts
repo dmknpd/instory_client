@@ -49,16 +49,10 @@ api.interceptors.response.use(
     if (accessToken) {
       setAccessToken(accessToken);
     }
-    console.log("API Response:", response.config.url, response.status);
+
     return response;
   },
   async (error: AxiosError) => {
-    console.log(
-      "API Error:",
-      error.config?.url,
-      error.response?.status,
-      error.message,
-    );
     const originalRequest = error.config as InternalAxiosRequestConfig & {
       _retry?: boolean;
     };
@@ -70,7 +64,6 @@ api.interceptors.response.use(
       !originalRequest.url?.includes("/auth/login") &&
       !originalRequest.url?.includes("/auth/register")
     ) {
-      console.log("Attempting token refresh...");
       originalRequest._retry = true;
 
       // If already refreshing, wait for it to complete
