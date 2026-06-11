@@ -1,47 +1,39 @@
 import { ApiResponse } from "@/src/types/Response.type";
-import api from "../api";
+import api, { innerApi } from "../api";
 import { LoginFormData } from "../../validation/auth/login.schema";
-
-// Types
-export interface RegisterPayload {
-  email: string;
-  password: string;
-  confirmPassword: string;
-}
-
-export interface ResetPasswordPayload {
-  password: string;
-  confirmPassword: string;
-}
-
-export interface RequestResetPasswordPayload {
-  email: string;
-}
+import { RegisterFormData } from "../../validation/auth/register.schema";
+import { ForgotPasswordFormData } from "../../validation/auth/forgot-password.schema";
+import { ResetPasswordFormData } from "../../validation/auth/reset-password.schema";
 
 export type AuthResponse = ApiResponse<{
   accessToken: string;
 }>;
 
 export const authApi = {
-  register: (payload: RegisterPayload) =>
+  //internal
+  login: (payload: LoginFormData) =>
+    innerApi.post<AuthResponse>("/api/auth/login", payload),
+
+  refresh: () => innerApi.post<AuthResponse>("/api/auth/refresh"),
+
+  //external
+  register: (payload: RegisterFormData) =>
     api.post<ApiResponse>("/auth/register", payload),
 
   confirmEmail: (token: string) =>
     api.get<ApiResponse>("/auth/confirm", { params: { token } }),
 
-  login: (payload: LoginFormData) =>
-    api.post<AuthResponse>("/api/auth/login", payload), // внутренний route
-
-  refresh: () => api.post<AuthResponse>("/api/auth/refresh"), // внутренний route
-
   logout: () => api.post<ApiResponse>("/auth/logout"),
 
   logoutAll: () => api.post<ApiResponse>("/auth/logout-all"),
 
-  requestPasswordReset: (payload: RequestResetPasswordPayload) =>
+  requestPasswordReset: (payload: ForgotPasswordFormData) =>
     api.post<ApiResponse>("/auth/forgot-password", payload),
 
-  resetPassword: (token: string, payload: ResetPasswordPayload) =>
+  validateResetToken: (token: string) =>
+    api.get<ApiResponse>("/auth/reset-password", { params: { token } }),
+
+  resetPassword: (token: string, payload: ResetPasswordFormData) =>
     api.post<ApiResponse>("/auth/reset-password", payload, {
       params: { token },
     }),

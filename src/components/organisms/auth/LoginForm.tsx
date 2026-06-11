@@ -57,7 +57,7 @@ export function LoginForm() {
             />
 
             <Field orientation="horizontal" className="-my-4 text-sm">
-              <NavLink href="/forgot-password">Forgot your password?</NavLink>
+              <NavLink href="/forgot-password">Forgot password?</NavLink>
             </Field>
 
             <Field orientation="horizontal">

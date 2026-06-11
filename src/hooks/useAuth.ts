@@ -1,17 +1,16 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  authApi,
-  RegisterPayload,
-  RequestResetPasswordPayload,
-} from "../services/api/auth/auth.api";
+import { authApi } from "../services/api/auth/auth.api";
 import { useEffect, useState } from "react";
 import { LoginFormData } from "../services/validation/auth/login.schema";
 import { ApiResponse } from "../types/Response.type";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+import { RegisterFormData } from "../services/validation/auth/register.schema";
+import { ForgotPasswordFormData } from "../services/validation/auth/forgot-password.schema";
+import { ResetPasswordFormData } from "../services/validation/auth/reset-password.schema";
 
 export const authKeys = {
   all: ["auth"] as const,
@@ -50,7 +49,7 @@ export const useLogin = () => {
 
 export const useRegister = () => {
   return useMutation({
-    mutationFn: (payload: RegisterPayload) => authApi.register(payload),
+    mutationFn: (payload: RegisterFormData) => authApi.register(payload),
     onSuccess: (response: { data: ApiResponse }) => {
       const { message } = response.data;
       toast.success(message);
@@ -107,7 +106,7 @@ export const useConfirmEmail = () => {
 
 export const useRequestPasswordReset = () => {
   return useMutation({
-    mutationFn: (payload: RequestResetPasswordPayload) =>
+    mutationFn: (payload: ForgotPasswordFormData) =>
       authApi.requestPasswordReset(payload),
     onSuccess: (response: { data: ApiResponse }) => {
       const { message } = response.data;
@@ -120,20 +119,39 @@ export const useRequestPasswordReset = () => {
   });
 };
 
-// export const useResetPassword = () => {
-//   return useMutation({
-//     mutationFn: ({
-//       token,
-//       payload,
-//     }: {
-//       token: string;
-//       payload: ResetPasswordPayload;
-//     }) => authApi.resetPassword(token, payload),
-//     onError: (error) => {
-//       console.error("Password reset error:", error);
-//     },
-//   });
-// };
+export const useValidateResetToken = () => {
+  return useMutation({
+    mutationFn: (token: string) => authApi.validateResetToken(token),
+    onError: (error) => {
+      console.error("Reset password token validation error:", error);
+      toast.error("Failed to validate reset token");
+    },
+  });
+};
+
+export const useResetPassword = () => {
+  const router = useRouter();
+
+  return useMutation({
+    mutationFn: ({
+      token,
+      payload,
+    }: {
+      token: string;
+      payload: ResetPasswordFormData;
+    }) => authApi.resetPassword(token, payload),
+    onSuccess: (response: { data: ApiResponse }) => {
+      const { message } = response.data;
+      toast.success(message);
+
+      router.replace("/login");
+    },
+    onError: (error) => {
+      console.error("Password reset error:", error);
+      toast.error("Failed to reset password");
+    },
+  });
+};
 
 // export const useRefresh = () => {
 //   return useQuery({
