@@ -43,6 +43,10 @@ export const useLogin = () => {
 
     onError: (error) => {
       console.error("Login error:", error);
+      if (error instanceof Error) {
+        console.error("Error message:", error.message);
+      }
+      toast.error("Login failed");
     },
   });
 };
@@ -68,11 +72,17 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: () => authApi.logout(),
     onSuccess: () => {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("accessToken");
+      }
       queryClient.removeQueries({ queryKey: ["me"] });
       queryClient.clear();
       router.push("/login");
     },
     onError: () => {
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("accessToken");
+      }
       queryClient.removeQueries({ queryKey: ["me"] });
       queryClient.clear();
       router.push("/login");
