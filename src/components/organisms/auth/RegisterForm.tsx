@@ -11,7 +11,7 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { Field, FieldGroup } from "@/src/components/ui/field";
-import { NavLink } from "../../atom/link";
+import { NavLink } from "../../atom/Link";
 import { FormField } from "../../molecule/FormField";
 import { useRegister } from "@/src/hooks/useAuth";
 import {

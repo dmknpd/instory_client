@@ -1,15 +1,28 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useInfiniteQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { storyApi } from "../services/api/story/story.api";
 import { CreateStoryFormDataWithFiles } from "../services/validation/story/story.schema";
 import toast from "react-hot-toast";
+
+const cacheTime = {
+  staleTime: 1000 * 60 * 5, //5min
+  gcTime: 1000 * 60 * 10,
+};
 
 export const storyKeys = {
   all: ["story"] as const,
   lists: () => [...storyKeys.all, "list"] as const,
   list: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
     [...storyKeys.lists(), { page, limit, sortDir }] as const,
+  infiniteLists: () => [...storyKeys.all, "list", "infinite"] as const,
+  infiniteList: (limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.infiniteLists(), { limit, sortDir }] as const,
   details: () => [...storyKeys.all, "detail"] as const,
   detail: (id: number) => [...storyKeys.details(), id] as const,
 };
@@ -56,8 +69,24 @@ export const useStoriesPaginated = (
   return useQuery({
     queryKey: storyKeys.list(page, limit, sortDir),
     queryFn: () => storyApi.getStoriesPaginated(page, limit, sortDir),
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    gcTime: 1000 * 60 * 10, // 10 minutes
+    ...cacheTime,
+  });
+};
+
+export const useStoriesInfinite = (
+  limit: number = 20,
+  sortDir: "ASC" | "DESC" = "DESC",
+) => {
+  return useInfiniteQuery({
+    queryKey: storyKeys.infiniteList(limit, sortDir),
+    queryFn: ({ pageParam }) =>
+      storyApi.getStoriesPaginated(pageParam, limit, sortDir),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      const { page, totalPages } = lastPage.pagination;
+      return page < totalPages ? page + 1 : undefined;
+    },
+    ...cacheTime,
   });
 };
 
@@ -65,7 +94,6 @@ export const useStory = (id: number) => {
   return useQuery({
     queryKey: storyKeys.detail(id),
     queryFn: () => storyApi.getStory(id),
-    staleTime: 1000 * 60 * 5, // 5 minutes
-    gcTime: 1000 * 60 * 10, // 10 minutes
+    ...cacheTime,
   });
 };

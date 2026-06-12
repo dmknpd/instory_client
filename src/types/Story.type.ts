@@ -1,9 +1,19 @@
+import { User } from "./Uers.type";
+
+export interface Media {
+  id: number;
+  type: "image" | "video";
+  path: string;
+  thumbnail?: string;
+  srcSet?: { [size: string]: string };
+}
+
 export interface Page {
-  id?: number;
+  id: number;
   title: string;
   description?: string;
   order: number;
-  mediaUrl?: string;
+  media: Media;
 }
 
 export interface Story {
@@ -11,11 +21,7 @@ export interface Story {
   isDraft: boolean;
   createdAt: string;
   updatedAt: string;
-  author: {
-    id: number;
-    name: string;
-    email: string;
-  };
+  author: User;
   pages: Page[];
   parent?: Story | null;
   children?: Story[];

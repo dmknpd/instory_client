@@ -147,20 +147,3 @@ export const useResetPassword = () => {
     },
   });
 };
-
-// export const useRefresh = () => {
-//   return useQuery({
-//     queryKey: authKeys.refresh(),
-//     queryFn: async () => {
-//       const response = await authApi.refresh();
-//       const { data } = response.data;
-//       if (data?.accessToken) {
-//         localStorage.setItem("accessToken", data.accessToken);
-//       }
-//       return response.data;
-//     },
-//     enabled: !!Cookies.get("accessToken"),
-//     staleTime: 1000 * 60 * 4, // 4 minutes
-//     gcTime: 1000 * 60 * 5, // 5 minutes
-//   });
-// };

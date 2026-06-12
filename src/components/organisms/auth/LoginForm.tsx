@@ -15,7 +15,7 @@ import {
   LoginFormData,
   loginSchema,
 } from "@/src/services/validation/auth/login.schema";
-import { NavLink } from "../../atom/link";
+import { NavLink } from "../../atom/Link";
 import { FormField } from "../../molecule/FormField";
 import { useLogin } from "@/src/hooks/useAuth";
 

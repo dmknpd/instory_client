@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { NavLink } from "../atom/link";
+import { NavLink } from "../atom/Link";
 import { Button } from "../ui/button";
 import { useMe } from "@/src/hooks/useAuth";
 
