@@ -1,14 +1,9 @@
 import { NavLink } from "../../atom/Link";
-import type { Media, Story } from "@/src/types/Story.type";
-import { API_BASE_URL } from "../../../services/api/api";
+import type { Story } from "@/src/types/Story.type";
+import { getMediaUrl } from "@/src/lib/story/utils";
 
 interface StoryListItemProps {
   story: Story;
-}
-
-function getMediaUrl(media: Media | undefined): string | null {
-  if (!media?.path) return null;
-  return `${API_BASE_URL}/uploads/${media.path}`;
 }
 
 export function StoryListItem({ story }: StoryListItemProps) {
