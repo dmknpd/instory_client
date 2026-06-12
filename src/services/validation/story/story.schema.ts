@@ -12,11 +12,44 @@ export const pageSchema = z.object({
   order: z.number().int().positive("Order must be a positive number"),
 });
 
+// --- API-facing schema (clean, no files) ---
 export const createStorySchema = z.object({
-  pages: z.array(pageSchema).min(1, "At least one page is required"),
-  isDraft: z.boolean().optional().default(false),
+  pages: z
+    .array(pageSchema)
+    .min(1, "At least one page is required")
+    .max(7, `Maximum 7 pages allowed`),
+  isDraft: z.boolean(),
   parentId: z.number().int().optional(),
 });
 
-export type CreateStoryFormData = z.infer<typeof createStorySchema>;
+// --- Form-facing schema (with file validation) ---
+export const storyPageFormSchema = pageSchema.extend({
+  file: z.file().nullable(),
+});
+
+export const createStoryFormSchema = z.object({
+  pages: z
+    .array(storyPageFormSchema)
+    .min(1, "At least one page is required")
+    .max(5, "Maximum 5 pages allowed")
+    .superRefine((pages, ctx) => {
+      pages.forEach((page, index) => {
+        if (!page.file) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Media file is required",
+            path: [index, "file"],
+          });
+        }
+      });
+    }),
+  isDraft: z.boolean(),
+  parentId: z.number().int().optional(),
+});
+
 export type PageFormData = z.infer<typeof pageSchema>;
+export type CreateStoryFormData = z.infer<typeof createStorySchema>;
+export type StoryPageFormData = z.infer<typeof storyPageFormSchema>;
+export type CreateStoryFormDataWithFiles = z.infer<
+  typeof createStoryFormSchema
+>;

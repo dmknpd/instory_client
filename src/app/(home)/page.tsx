@@ -1,4 +1,4 @@
-import { Home } from "@/src/components/pages/stories/HomePage";
+import { Home } from "@/src/components/pages/story/HomePage";
 
 export default function Page() {
   return <Home />;

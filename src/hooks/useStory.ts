@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { storyApi } from "../services/api/story/story.api";
-import { CreateStoryFormData } from "../services/validation/story/story.schema";
+import { CreateStoryFormDataWithFiles } from "../services/validation/story/story.schema";
 import toast from "react-hot-toast";
 
 export const storyKeys = {
@@ -18,8 +18,25 @@ export const useCreateStory = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: { data: CreateStoryFormData; medias: File[] }) =>
-      storyApi.createStory(payload.data, payload.medias),
+    mutationFn: (data: CreateStoryFormDataWithFiles) => {
+      const formData = new FormData();
+
+      const pagesPayload = data.pages.map(({ file, ...rest }) => {
+        // file is guaranteed non-null by zod superRefine before reaching here
+        formData.append("media", file as File);
+        return rest;
+      });
+      formData.append("pages", JSON.stringify(pagesPayload));
+
+      if (data.isDraft) {
+        formData.append("isDraft", "true");
+      }
+      if (data.parentId) {
+        formData.append("parentId", String(data.parentId));
+      }
+
+      return storyApi.createStory(formData);
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: storyKeys.lists() });
       toast.success("Story created successfully");
