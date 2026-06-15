@@ -18,6 +18,7 @@ import {
   RegisterFormData,
   registerSchema,
 } from "@/src/services/validation/auth/register.schema";
+import { handleApiError } from "@/src/lib/utils";
 
 export function RegisterForm() {
   const { mutate: register, isPending } = useRegister();
@@ -32,8 +33,14 @@ export function RegisterForm() {
   });
 
   function onSubmit(data: RegisterFormData) {
-    register(data);
-    form.reset();
+    register(data, {
+      onSuccess: () => {
+        form.reset();
+      },
+      onError: (error) => {
+        handleApiError(error, form, "Registration failed");
+      },
+    });
   }
 
   return (

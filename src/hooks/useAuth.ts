@@ -44,10 +44,6 @@ export const useLogin = () => {
 
     onError: (error) => {
       console.error("Login error:", error);
-      if (error instanceof Error) {
-        console.error("Error message:", error.message);
-      }
-      toast.error("Login failed");
     },
   });
 };
@@ -61,7 +57,6 @@ export const useRegister = () => {
     },
     onError: (error) => {
       console.error("Registration error:", error);
-      toast.error("Registration failed");
     },
   });
 };
