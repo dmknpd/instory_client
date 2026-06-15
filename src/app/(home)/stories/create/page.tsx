@@ -1,5 +1,5 @@
 import { CreateStoryPage } from "@/src/components/pages/story/CreateStoryPage";
 
-export default function Page() {
+export default async function Page() {
   return <CreateStoryPage />;
 }

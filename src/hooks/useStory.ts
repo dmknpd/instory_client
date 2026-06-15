@@ -89,10 +89,14 @@ export const useStoriesInfinite = (
   });
 };
 
-export const useStory = (id: number) => {
+export const useStory = (
+  id: number | undefined,
+  options?: { enabled?: boolean },
+) => {
   return useQuery({
-    queryKey: storyKeys.detail(id),
-    queryFn: () => storyApi.getStory(id),
+    queryKey: storyKeys.detail(id!),
+    queryFn: () => storyApi.getStory(id!),
+    enabled: (options?.enabled ?? true) && !!id,
     ...cacheTime,
   });
 };

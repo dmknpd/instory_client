@@ -35,7 +35,11 @@ const createDefaultPage =
     media: null,
   });
 
-export function CreateStoryForm() {
+interface CreateStoryFormProps {
+  parentId?: number;
+}
+
+export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
   const router = useRouter();
   const { mutate: createStory, isPending } = useCreateStory();
 
@@ -86,15 +90,16 @@ export function CreateStoryForm() {
       }));
 
       createStory(
-        { ...data, pages: ordered },
+        { ...data, pages: ordered, parentId },
         {
-          onSuccess: () => router.push("/"),
+          onSuccess: () =>
+            router.push(parentId ? `/stories/${parentId}` : "/"),
           onError: (error) =>
             handleApiError(error, form, "Failed to create story"),
         },
       );
     },
-    [createStory, form, router],
+    [createStory, form, parentId, router],
   );
 
   const submitWithDraft = useCallback(

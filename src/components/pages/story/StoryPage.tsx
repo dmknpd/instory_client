@@ -35,7 +35,6 @@ export function StoryPage() {
   }
 
   const pages = story.pages ?? [];
-  const currentPage = pages[currentPageIndex];
   const totalPages = pages.length;
 
   const goToPage = (index: number) => {
@@ -63,6 +62,14 @@ export function StoryPage() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Button asChild variant="outline" size="sm">
+            <NavLink
+              href={`/stories/create?parentId=${story.id}`}
+              className="hover:no-underline"
+            >
+              Create Response
+            </NavLink>
+          </Button>
+          <Button asChild variant="outline" size="sm">
             <NavLink href="/" className="hover:no-underline">
               Back to stories
             </NavLink>
@@ -70,12 +77,53 @@ export function StoryPage() {
         </div>
       </div>
 
+      {/* Parent story link */}
+      {story.parent && (
+        <div className="text-sm text-muted-foreground bg-muted/50 rounded-lg px-4 py-3">
+          Response to{" "}
+          <NavLink
+            href={`/stories/${story.parent.id}`}
+            className="font-medium text-foreground hover:text-primary"
+          >
+            {story.parent.pages?.[0]?.title ?? "Untitled story"}
+          </NavLink>
+          <span className="mx-1.5">&middot;</span>
+          by {story.parent.author?.username ?? "Unknown"}
+        </div>
+      )}
+
       {/* Page media viewer */}
       <StoryMediaViewer
         pages={pages}
         currentPageIndex={currentPageIndex}
         onPageChange={goToPage}
       />
+
+      {/* Children / Responses */}
+      {story.children && story.children.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="text-lg font-semibold">
+            Responses ({story.children.length})
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {story.children.map((child) => (
+              <NavLink
+                key={child.id}
+                href={`/stories/${child.id}`}
+                className="block rounded-lg border bg-card p-4 hover:border-primary/50 transition-colors hover:no-underline"
+              >
+                <p className="font-medium text-foreground truncate">
+                  {child.pages?.[0]?.title ?? "Untitled"}
+                </p>
+                <p className="text-xs text-muted-foreground mt-1">
+                  by {child.author?.username ?? "Unknown"} &middot;{" "}
+                  {formatDate(child.createdAt)}
+                </p>
+              </NavLink>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Story info footer */}
       <div className="text-xs text-muted-foreground text-center pt-2 pb-4">
