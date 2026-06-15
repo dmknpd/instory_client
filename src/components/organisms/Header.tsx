@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { NavLink } from "../atom/Link";
 import { Button } from "../ui/button";
+import { LogoutButton } from "../atom/LogoutButton";
 import { useMe } from "@/src/hooks/useAuth";
 
 export function Header() {
@@ -18,6 +19,7 @@ export function Header() {
         <Button asChild>
           <Link href="/stories/create">Create Story</Link>
         </Button>
+        <LogoutButton />
       </div>
     </header>
   );

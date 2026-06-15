@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { RegisterFormData } from "../services/validation/auth/register.schema";
 import { ForgotPasswordFormData } from "../services/validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "../services/validation/auth/reset-password.schema";
+import { clearAccessToken } from "../services/api/api";
 
 export const authKeys = {
   all: ["auth"] as const,
@@ -72,18 +73,12 @@ export const useLogout = () => {
   return useMutation({
     mutationFn: () => authApi.logout(),
     onSuccess: () => {
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("accessToken");
-      }
-      queryClient.removeQueries({ queryKey: ["me"] });
+      clearAccessToken();
       queryClient.clear();
       router.push("/login");
     },
     onError: () => {
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("accessToken");
-      }
-      queryClient.removeQueries({ queryKey: ["me"] });
+      clearAccessToken();
       queryClient.clear();
       router.push("/login");
     },

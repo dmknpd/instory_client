@@ -71,7 +71,7 @@ export function StoryMediaViewer({
               <button
                 type="button"
                 onClick={() => onPageChange(currentPageIndex - 1)}
-                className="absolute left-3 top-1/2 -translate-y-1/2 size-10 flex items-center justify-center rounded-full bg-background/80 hover:bg-background text-foreground shadow-md transition-all"
+                className="absolute left-3 top-1/2 -translate-y-1/2 size-10 flex items-center justify-center rounded-full bg-background/80 hover:bg-background text-foreground shadow-md transition-all cursor-pointer"
                 aria-label="Previous page"
               >
                 <ChevronLeftIcon className="size-5" />
@@ -81,7 +81,7 @@ export function StoryMediaViewer({
               <button
                 type="button"
                 onClick={() => onPageChange(currentPageIndex + 1)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 size-10 flex items-center justify-center rounded-full bg-background/80 hover:bg-background text-foreground shadow-md transition-all"
+                className="absolute right-3 top-1/2 -translate-y-1/2 size-10 flex items-center justify-center rounded-full bg-background/80 hover:bg-background text-foreground shadow-md transition-all cursor-pointer"
                 aria-label="Next page"
               >
                 <ChevronRightIcon className="size-5" />
@@ -114,7 +114,7 @@ export function StoryMediaViewer({
               key={idx}
               type="button"
               onClick={() => onPageChange(idx)}
-              className={`size-2 rounded-full transition-all ${
+              className={`size-2 rounded-full transition-all cursor-pointer ${
                 idx === currentPageIndex
                   ? "bg-primary scale-125"
                   : "bg-muted-foreground/30 hover:bg-muted-foreground/50"

@@ -48,9 +48,8 @@ export function StoryPage() {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-3xl font-bold">
-              {currentPage?.title ?? "Untitled Story"}
-            </h1>
+            {/* Main Title */}
+            <h1 className="text-3xl font-bold">{pages[0].title}</h1>
             {story.isDraft && (
               <span className="text-xs font-medium bg-yellow-500/20 text-yellow-400 px-2.5 py-0.5 rounded-full border border-yellow-500/30">
                 Draft

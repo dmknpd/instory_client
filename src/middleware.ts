@@ -30,7 +30,13 @@ function underAuthProtectionMiddleware(request: NextRequest) {
 }
 
 const PROTECTED_PATHS = ["/"];
-const UNDER_AUTH_PROTECTED_PATHS = ["/login", "/register"];
+const UNDER_AUTH_PROTECTED_PATHS = [
+  "/login",
+  "/register",
+  "/reset-password",
+  "/forgot-password",
+  "/confirm",
+];
 
 const ROUTES_PROTECTORS = [
   {

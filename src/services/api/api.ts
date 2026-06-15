@@ -26,7 +26,7 @@ const setAccessToken = (token: string): void => {
   }
 };
 
-const clearAccessToken = (): void => {
+export const clearAccessToken = (): void => {
   if (typeof window !== "undefined") {
     localStorage.removeItem("accessToken");
   }
