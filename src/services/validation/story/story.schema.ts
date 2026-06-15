@@ -24,7 +24,7 @@ export const createStorySchema = z.object({
 
 // --- Form-facing schema (with file validation) ---
 export const storyPageFormSchema = pageSchema.extend({
-  file: z.file().nullable(),
+  media: z.file().nullable(),
 });
 
 export const createStoryFormSchema = z.object({
@@ -34,11 +34,11 @@ export const createStoryFormSchema = z.object({
     .max(5, "Maximum 5 pages allowed")
     .superRefine((pages, ctx) => {
       pages.forEach((page, index) => {
-        if (!page.file) {
+        if (!page.media) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: "Media file is required",
-            path: [index, "file"],
+            path: [index, "media"],
           });
         }
       });

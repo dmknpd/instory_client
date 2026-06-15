@@ -34,9 +34,9 @@ export const useCreateStory = () => {
     mutationFn: (data: CreateStoryFormDataWithFiles) => {
       const formData = new FormData();
 
-      const pagesPayload = data.pages.map(({ file, ...rest }) => {
-        // file is guaranteed non-null by zod superRefine before reaching here
-        formData.append("media", file as File);
+      const pagesPayload = data.pages.map(({ media, ...rest }) => {
+        // media is guaranteed non-null by zod superRefine before reaching here
+        formData.append("media", media as File);
         return rest;
       });
       formData.append("pages", JSON.stringify(pagesPayload));
@@ -56,7 +56,6 @@ export const useCreateStory = () => {
     },
     onError: (error) => {
       console.error("Create story error:", error);
-      toast.error("Failed to create story");
     },
   });
 };

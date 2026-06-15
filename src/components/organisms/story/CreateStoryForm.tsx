@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
+import { handleApiError } from "@/src/lib/utils";
 import { PlusIcon, Trash2Icon } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
@@ -31,7 +32,7 @@ const createDefaultPage =
     title: "",
     description: "",
     order: 1,
-    file: null,
+    media: null,
   });
 
 export function CreateStoryForm() {
@@ -69,7 +70,7 @@ export function CreateStoryForm() {
 
   const onFileSelect = useCallback(
     (index: number, file: File | null) => {
-      form.setValue(`pages.${index}.file`, file, {
+      form.setValue(`pages.${index}.media`, file, {
         shouldValidate: true,
         shouldDirty: true,
       });
@@ -86,10 +87,14 @@ export function CreateStoryForm() {
 
       createStory(
         { ...data, pages: ordered },
-        { onSuccess: () => router.push("/") },
+        {
+          onSuccess: () => router.push("/"),
+          onError: (error) =>
+            handleApiError(error, form, "Failed to create story"),
+        },
       );
     },
-    [createStory, router],
+    [createStory, form, router],
   );
 
   const submitWithDraft = useCallback(
@@ -162,12 +167,12 @@ export function CreateStoryForm() {
                   id={`page-${index}-file`}
                   label="Media"
                   accept="image/*,video/*"
-                  error={errors.pages?.[index]?.file?.message}
+                  error={errors.pages?.[index]?.media?.message}
                   onFileSelect={(file) => onFileSelect(index, file)}
                 />
 
-                {watchedPages?.[index]?.file && (
-                  <MediaPreview file={watchedPages[index].file} />
+                {watchedPages?.[index]?.media && (
+                  <MediaPreview file={watchedPages[index].media} />
                 )}
               </CardContent>
             </Card>
