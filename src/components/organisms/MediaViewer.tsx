@@ -1,23 +1,38 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import { XIcon } from "lucide-react";
 
 interface MediaViewerProps {
-  file: File;
   url: string;
-  onClose: () => void;
+  onClose: (currentTime?: number) => void;
+  isVideo: boolean;
+  file?: File;
+  alt?: string;
+  startTime?: number;
 }
 
-export function MediaViewer({ file, url, onClose }: MediaViewerProps) {
-  const isVideo = file.type.startsWith("video/");
+export function MediaViewer({
+  file,
+  url,
+  onClose,
+  isVideo,
+  alt,
+  startTime,
+}: MediaViewerProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  const handleClose = useCallback(() => {
+    const currentTime = videoRef.current?.currentTime;
+    onClose(currentTime);
+  }, [onClose]);
 
   // Close on Esc
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     },
-    [onClose],
+    [handleClose],
   );
 
   useEffect(() => {
@@ -29,20 +44,26 @@ export function MediaViewer({ file, url, onClose }: MediaViewerProps) {
     };
   }, [handleKeyDown]);
 
+  const handleVideoMetadata = useCallback(() => {
+    if (startTime != null && videoRef.current) {
+      videoRef.current.currentTime = startTime;
+    }
+  }, [startTime]);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="Media preview"
+      aria-label={alt ?? "Media preview"}
     >
       {/* Close button */}
       <button
         type="button"
-        onClick={onClose}
+        onClick={handleClose}
         className="absolute top-4 right-4 size-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
         aria-label="Close preview"
       >
@@ -53,15 +74,17 @@ export function MediaViewer({ file, url, onClose }: MediaViewerProps) {
       <div className="max-w-full max-h-full flex items-center justify-center">
         {isVideo ? (
           <video
+            ref={videoRef}
             src={url}
             className="max-w-full max-h-[90vh] rounded-lg"
             controls
             autoPlay
+            onLoadedMetadata={handleVideoMetadata}
           />
         ) : (
           <img
             src={url}
-            alt={file.name}
+            alt={alt ?? file?.name ?? "Media"}
             className="max-w-full max-h-[90vh] rounded-lg object-contain"
           />
         )}

@@ -71,7 +71,12 @@ export function MediaPreview({ file, className }: MediaPreviewProps) {
 
       {/* Full-size viewer */}
       {viewerOpen && (
-        <MediaViewer file={file} url={url} onClose={handleCloseViewer} />
+        <MediaViewer
+          file={file}
+          url={url}
+          isVideo={isVideo}
+          onClose={handleCloseViewer}
+        />
       )}
     </>
   );
