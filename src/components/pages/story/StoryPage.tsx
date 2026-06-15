@@ -9,6 +9,7 @@ import { NavLink } from "../../atom/Link";
 import { Button } from "../../ui/button";
 import { StoryMediaViewer } from "../../organisms/story/StoryMediaViewer";
 import { formatDate } from "@/src/lib/utils";
+import { RelatedStoryPreview } from "../../molecule/story/RelatedStoryPreview";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();
@@ -66,12 +67,12 @@ export function StoryPage() {
               href={`/stories/create?parentId=${story.id}`}
               className="hover:no-underline"
             >
-              Create Response
+              Create Reply
             </NavLink>
           </Button>
           <Button asChild variant="outline" size="sm">
             <NavLink href="/" className="hover:no-underline">
-              Back to stories
+              Back to Stories
             </NavLink>
           </Button>
         </div>
@@ -99,29 +100,29 @@ export function StoryPage() {
         onPageChange={goToPage}
       />
 
-      {/* Children / Responses */}
+      {/* Children / Replies */}
       {story.children && story.children.length > 0 && (
         <div className="space-y-3">
           <h2 className="text-lg font-semibold">
-            Responses ({story.children.length})
+            Replies ({story.children.length})
           </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {story.children.map((child) => (
-              <NavLink
-                key={child.id}
-                href={`/stories/${child.id}`}
-                className="block rounded-lg border bg-card p-4 hover:border-primary/50 transition-colors hover:no-underline"
-              >
-                <p className="font-medium text-foreground truncate">
-                  {child.pages?.[0]?.title ?? "Untitled"}
-                </p>
-                <p className="text-xs text-muted-foreground mt-1">
-                  by {child.author?.username ?? "Unknown"} &middot;{" "}
-                  {formatDate(child.createdAt)}
-                </p>
-              </NavLink>
+              <li key={child.id}>
+                <NavLink
+                  key={child.id}
+                  href={`/stories/${child.id}`}
+                  className="hover:no-underline"
+                >
+                  <RelatedStoryPreview
+                    story={child}
+                    isLoading={isLoading}
+                    className="hover:border-primary/20 px-6"
+                  />
+                </NavLink>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       )}
 
