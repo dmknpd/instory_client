@@ -49,10 +49,7 @@ export function RelatedStoryPreview({
 
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-foreground truncate">
-          Replying to{" "}
-          <span className="text-primary">
-            {story.pages?.[0]?.title ?? "Untitled"}
-          </span>
+          {story.pages?.[0]?.title ?? "Untitled"}
         </p>
         <p className="text-xs text-muted-foreground mt-0.5">
           by {story.author?.username ?? "Unknown"} &middot;{" "}

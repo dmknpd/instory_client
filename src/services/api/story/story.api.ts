@@ -25,4 +25,6 @@ export const storyApi = {
 
     return data;
   },
+
+  deleteStory: async (id: number) => api.delete<ApiResponse>(`/stories/${id}`),
 };

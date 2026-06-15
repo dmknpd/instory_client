@@ -51,7 +51,7 @@ export const useCreateStory = () => {
       return storyApi.createStory(formData);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: storyKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: storyKeys.all });
       toast.success("Story created successfully");
     },
     onError: (error) => {
@@ -98,5 +98,22 @@ export const useStory = (
     queryFn: () => storyApi.getStory(id!),
     enabled: (options?.enabled ?? true) && !!id,
     ...cacheTime,
+  });
+};
+
+export const useDeleteStory = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: number) => storyApi.deleteStory(id),
+    onSuccess: (data, id) => {
+      queryClient.invalidateQueries({ queryKey: storyKeys.all });
+      queryClient.removeQueries({ queryKey: storyKeys.detail(id) });
+      toast.success(data.data.message);
+    },
+    onError: (error) => {
+      console.error("Delete story error:", error);
+      toast.error("Failed to delete story");
+    },
   });
 };

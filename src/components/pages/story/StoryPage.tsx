@@ -9,7 +9,9 @@ import { NavLink } from "../../atom/Link";
 import { Button } from "../../ui/button";
 import { StoryMediaViewer } from "../../organisms/story/StoryMediaViewer";
 import { formatDate } from "@/src/lib/utils";
-import { RelatedStoryPreview } from "../../molecule/story/RelatedStoryPreview";
+import { ParentStoryLink } from "../../molecule/story/ParentStoryLink";
+import { DeleteStoryModal } from "../../molecule/story/DeleteStoryModal";
+import { RepliesStoryList } from "../../molecule/story/RepliesStoryList";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();
@@ -61,6 +63,7 @@ export function StoryPage() {
           </p>
         </div>
 
+        {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
           <Button asChild variant="outline" size="sm">
             <NavLink
@@ -70,6 +73,9 @@ export function StoryPage() {
               Create Reply
             </NavLink>
           </Button>
+
+          <DeleteStoryModal storyId={story.id} authorId={story.author.id} />
+
           <Button asChild variant="outline" size="sm">
             <NavLink href="/" className="hover:no-underline">
               Back to Stories
@@ -79,19 +85,7 @@ export function StoryPage() {
       </div>
 
       {/* Parent story link */}
-      {story.parent && (
-        <div className="text-sm text-muted-foreground bg-muted/50 rounded-lg px-4 py-3">
-          Response to{" "}
-          <NavLink
-            href={`/stories/${story.parent.id}`}
-            className="font-medium text-foreground hover:text-primary"
-          >
-            {story.parent.pages?.[0]?.title ?? "Untitled story"}
-          </NavLink>
-          <span className="mx-1.5">&middot;</span>
-          by {story.parent.author?.username ?? "Unknown"}
-        </div>
-      )}
+      <ParentStoryLink parent={story.parent} />
 
       {/* Page media viewer */}
       <StoryMediaViewer
@@ -102,28 +96,10 @@ export function StoryPage() {
 
       {/* Children / Replies */}
       {story.children && story.children.length > 0 && (
-        <div className="space-y-3">
-          <h2 className="text-lg font-semibold">
-            Replies ({story.children.length})
-          </h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {story.children.map((child) => (
-              <li key={child.id}>
-                <NavLink
-                  key={child.id}
-                  href={`/stories/${child.id}`}
-                  className="hover:no-underline"
-                >
-                  <RelatedStoryPreview
-                    story={child}
-                    isLoading={isLoading}
-                    className="hover:border-primary/20 px-6"
-                  />
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <RepliesStoryList
+          storyChildren={story.children}
+          isLoading={isLoading}
+        />
       )}
 
       {/* Story info footer */}
