@@ -7,16 +7,10 @@ import {
   CardHeader,
   CardTitle,
 } from "../../ui/card";
-import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ExpandIcon,
-  FileImageIcon,
-} from "lucide-react";
-import { useRef, useState } from "react";
+import { ChevronLeftIcon, ChevronRightIcon, FileImageIcon } from "lucide-react";
 import type { Page } from "@/src/types/Story.type";
 import { getMediaUrl } from "@/src/lib/story/utils";
-import { MediaViewer } from "../MediaViewer";
+import { ClickableMedia } from "../ClickableMedia";
 
 interface StoryMediaViewerProps {
   pages: Page[];
@@ -29,11 +23,6 @@ export function StoryMediaViewer({
   currentPageIndex,
   onPageChange,
 }: StoryMediaViewerProps) {
-  const [expandedViewer, setExpandedViewer] = useState<{
-    page: Page;
-    startTime: number;
-  } | null>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
   const totalPages = pages.length;
   const currentPage = pages[currentPageIndex];
   const mediaUrl = getMediaUrl(currentPage?.media);
@@ -55,53 +44,12 @@ export function StoryMediaViewer({
       <Card className="overflow-hidden pt-0">
         <CardContent className="p-0 relative">
           {/* Media */}
-          {mediaUrl ? (
-            <div className="relative w-full flex items-center justify-center bg-black/40 min-h-[300px] max-h-[70vh] group">
-              {isVideo ? (
-                <>
-                  <video
-                    ref={videoRef}
-                    src={mediaUrl}
-                    className="w-full h-full max-h-[70vh] object-contain"
-                    controls
-                  />
-                  {/* Expand button for videos — appears on hover */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      videoRef.current?.pause();
-                      setExpandedViewer({
-                        page: currentPage,
-                        startTime: videoRef.current?.currentTime ?? 0,
-                      });
-                    }}
-                    className="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full bg-background/80 hover:bg-background text-foreground shadow-sm opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                    aria-label="Expand video"
-                  >
-                    <ExpandIcon className="size-4" />
-                  </button>
-                </>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExpandedViewer({ page: currentPage, startTime: 0 })
-                  }
-                  className="w-full h-full flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  aria-label="Expand image"
-                >
-                  <img
-                    src={mediaUrl}
-                    alt={currentPage.title ?? "Story page"}
-                    className="w-full h-full max-h-[70vh] object-contain"
-                  />
-                </button>
-              )}
-            </div>
-          ) : (
-            <div className="w-full min-h-[300px] flex items-center justify-center bg-black/20">
-              <FileImageIcon className="size-16 opacity-20" />
-            </div>
+          {mediaUrl && (
+            <ClickableMedia
+              url={mediaUrl}
+              isVideo={isVideo}
+              alt={currentPage.title ?? "Story page"}
+            />
           )}
 
           {/* Page navigation arrows */}
@@ -165,22 +113,6 @@ export function StoryMediaViewer({
           </div>
         )}
       </Card>
-
-      {/* Full-screen viewer */}
-      {expandedViewer && (
-        <MediaViewer
-          url={getMediaUrl(expandedViewer.page.media)!}
-          isVideo={expandedViewer.page.media.type === "video"}
-          alt={expandedViewer.page.title ?? "Story page"}
-          startTime={expandedViewer.startTime}
-          onClose={(time) => {
-            if (time != null && videoRef.current) {
-              videoRef.current.currentTime = time;
-            }
-            setExpandedViewer(null);
-          }}
-        />
-      )}
     </>
   );
 }
