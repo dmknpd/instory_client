@@ -67,12 +67,7 @@ export const useLogout = () => {
 
   return useMutation({
     mutationFn: () => authApi.logout(),
-    onSuccess: () => {
-      clearAccessToken();
-      queryClient.clear();
-      router.push("/login");
-    },
-    onError: () => {
+    onSettled: () => {
       clearAccessToken();
       queryClient.clear();
       router.push("/login");

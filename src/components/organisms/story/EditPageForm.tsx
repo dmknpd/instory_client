@@ -8,9 +8,10 @@ import {
   updateStoryPageFormSchema,
   type UpdateStoryPageFormData,
 } from "@/src/services/validation/story/page.schema";
-import { useUpdatePage } from "@/src/hooks/usePage";
+import { useUpdatePage, useDeletePage } from "@/src/hooks/usePage";
 import type { Page } from "@/src/types/Story.type";
 import { getMediaUrl } from "@/src/lib/story/utils";
+import { Trash2Icon } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
 import {
@@ -24,15 +25,17 @@ import { FormField } from "@/src/components/molecule/FormField";
 import { FormTextarea } from "@/src/components/molecule/FormTextarea";
 import { FileField } from "@/src/components/molecule/FileField";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
+import { ConfirmModal } from "@/src/components/molecule/ConfirmModal";
 
 interface EditPageFormProps {
   storyId: number;
   page: Page;
-  onSaved?: () => void;
 }
 
-export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
-  const { mutate: updatePage, isPending } = useUpdatePage();
+export function EditPageForm({ storyId, page }: EditPageFormProps) {
+  const { mutate: updatePage, isPending: isUpdatePending } = useUpdatePage();
+  const { mutate: deletePage, isPending: isDeletePending } = useDeletePage();
+  const [deleteOpen, setDeleteOpen] = useState(false);
 
   const form = useForm<UpdateStoryPageFormData>({
     resolver: zodResolver(updateStoryPageFormSchema),
@@ -43,6 +46,8 @@ export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
       media: null,
     },
   });
+
+  const isPending = isUpdatePending || isDeletePending;
 
   const [newMediaFile, setNewMediaFile] = useState<File | null>(null);
   const currentMediaUrl = getMediaUrl(page.media);
@@ -70,28 +75,24 @@ export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
       updatePage(
         { storyId, id: page.id, data },
         {
-          onSuccess: () => onSaved?.(),
           onError: (error) =>
             handleApiError(error, form, "Failed to update page"),
         },
       );
     },
-    [updatePage, storyId, page.id, form, onSaved],
+    [updatePage, storyId, page.id, form],
   );
 
-  const mediaPreview = newMediaFile
-    ? {
-        type: "new" as const,
-        file: newMediaFile,
-        isVideo: newMediaFile.type.startsWith("video/"),
-      }
-    : currentMediaUrl
-      ? {
-          type: "current" as const,
-          url: currentMediaUrl,
-          isVideo: page.media.type === "video",
-        }
-      : null;
+  const onDelete = useCallback(() => {
+    deletePage(
+      { storyId, id: page.id },
+      {
+        onSettled: () => {
+          setDeleteOpen(false);
+        },
+      },
+    );
+  }, [deletePage, storyId, page.id]);
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -99,6 +100,15 @@ export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
         <Card className="pb-8">
           <CardHeader className="flex flex-row items-center justify-between gap-4">
             <CardTitle className="text-base">Page {page.order}</CardTitle>
+            <Button
+              type="button"
+              variant="destructive"
+              size="icon"
+              disabled={isPending}
+              onClick={() => setDeleteOpen(true)}
+            >
+              <Trash2Icon className="size-4" />
+            </Button>
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Title */}
@@ -123,22 +133,23 @@ export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
             />
 
             {/* Media preview */}
-            {mediaPreview && (
-              <div className="space-y-2">
-                <p className="text-sm font-medium">
-                  {mediaPreview.type === "new" ? "New Media" : "Current Media"}
-                </p>
+            {newMediaFile && (
+              <ClickableMedia
+                file={newMediaFile}
+                isVideo={newMediaFile.type.startsWith("video/")}
+              />
+            )}
 
+            {currentMediaUrl && !newMediaFile && (
+              <div className="space-y-2">
+                <p className="text-sm font-medium">Current Media</p>
                 <ClickableMedia
-                  {...(mediaPreview.type === "new"
-                    ? { file: mediaPreview.file }
-                    : { url: mediaPreview.url })}
-                  isVideo={mediaPreview.isVideo}
+                  url={currentMediaUrl}
+                  isVideo={page.media.type === "video"}
                   alt={page.title}
                 />
               </div>
             )}
-
             {/* Actions */}
             <div className="flex justify-end gap-2 pt-2">
               <Button
@@ -156,6 +167,17 @@ export function EditPageForm({ storyId, page, onSaved }: EditPageFormProps) {
           </CardContent>
         </Card>
       </FieldGroup>
+
+      <ConfirmModal
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title="Delete Page"
+        description="Are you sure you want to delete this page? This action cannot be undone."
+        confirmLabel="Delete"
+        variant="destructive"
+        isLoading={isDeletePending}
+        onConfirm={onDelete}
+      />
     </form>
   );
 }

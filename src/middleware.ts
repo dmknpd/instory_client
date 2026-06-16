@@ -29,7 +29,6 @@ function underAuthProtectionMiddleware(request: NextRequest) {
   return NextResponse.next();
 }
 
-const PROTECTED_PATHS = ["/"];
 const UNDER_AUTH_PROTECTED_PATHS = [
   "/login",
   "/register",
@@ -38,32 +37,18 @@ const UNDER_AUTH_PROTECTED_PATHS = [
   "/confirm",
 ];
 
-const ROUTES_PROTECTORS = [
-  {
-    paths: PROTECTED_PATHS,
-    protector: protectionMiddleware,
-  },
-  {
-    paths: UNDER_AUTH_PROTECTED_PATHS,
-    protector: underAuthProtectionMiddleware,
-  },
-];
-
 export function middleware(request: NextRequest) {
-  for (const { paths, protector } of ROUTES_PROTECTORS) {
-    if (
-      paths.some((path) => {
-        if (path === "/") {
-          return request.nextUrl.pathname === "/";
-        }
-        return request.nextUrl.pathname.startsWith(path);
-      })
-    ) {
-      return protector(request);
-    }
+  const { pathname } = request.nextUrl;
+
+  const isUnderAuthPath = UNDER_AUTH_PROTECTED_PATHS.some((path) =>
+    pathname.startsWith(path),
+  );
+
+  if (isUnderAuthPath) {
+    return underAuthProtectionMiddleware(request);
   }
 
-  return NextResponse.next();
+  return protectionMiddleware(request);
 }
 
 export const config = {
