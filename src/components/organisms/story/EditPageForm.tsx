@@ -23,16 +23,17 @@ import {
 import { FieldGroup } from "@/src/components/ui/field";
 import { FormField } from "@/src/components/molecule/FormField";
 import { FormTextarea } from "@/src/components/molecule/FormTextarea";
-import { FileField } from "@/src/components/molecule/FileField";
+import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
 import { ConfirmModal } from "@/src/components/molecule/ConfirmModal";
 
 interface EditPageFormProps {
   storyId: number;
   page: Page;
+  totalPages: number;
 }
 
-export function EditPageForm({ storyId, page }: EditPageFormProps) {
+export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
   const { mutate: updatePage, isPending: isUpdatePending } = useUpdatePage();
   const { mutate: deletePage, isPending: isDeletePending } = useDeletePage();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -100,15 +101,17 @@ export function EditPageForm({ storyId, page }: EditPageFormProps) {
         <Card className="pb-8">
           <CardHeader className="flex flex-row items-center justify-between gap-4">
             <CardTitle className="text-base">Page {page.order}</CardTitle>
-            <Button
-              type="button"
-              variant="destructive"
-              size="icon"
-              disabled={isPending}
-              onClick={() => setDeleteOpen(true)}
-            >
-              <Trash2Icon className="size-4" />
-            </Button>
+            {totalPages > 1 && (
+              <Button
+                type="button"
+                variant="destructive"
+                size="icon"
+                disabled={isPending}
+                onClick={() => setDeleteOpen(true)}
+              >
+                <Trash2Icon className="size-4" />
+              </Button>
+            )}
           </CardHeader>
           <CardContent className="space-y-4">
             {/* Title */}
@@ -118,27 +121,19 @@ export function EditPageForm({ storyId, page }: EditPageFormProps) {
             <FormTextarea
               control={form.control}
               name="description"
-              label="Description (optional)"
+              label="Description"
               placeholder="Enter page description"
               rows={3}
             />
 
             {/* Replace media */}
-            <FileField
+            <MediaUploadField
               id={`page-${page.id}-file`}
-              label="Media (optional)"
-              accept="image/*,video/*"
+              label="Media"
               error={form.formState.errors.media?.message}
+              selectedFile={newMediaFile}
               onFileSelect={onFileSelect}
             />
-
-            {/* Media preview */}
-            {newMediaFile && (
-              <ClickableMedia
-                file={newMediaFile}
-                isVideo={newMediaFile.type.startsWith("video/")}
-              />
-            )}
 
             {currentMediaUrl && !newMediaFile && (
               <div className="space-y-2">

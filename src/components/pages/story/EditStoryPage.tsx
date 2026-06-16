@@ -66,7 +66,7 @@ export function EditStoryPage() {
           .sort((a, b) => a.order - b.order)
           .map((page) => (
             <div key={page.id}>
-              <EditPageForm storyId={storyId} page={page} />
+              <EditPageForm storyId={storyId} page={page} totalPages={pages.length} />
             </div>
           ))}
       </div>

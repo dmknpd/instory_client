@@ -17,8 +17,7 @@ import {
 import { FieldGroup } from "@/src/components/ui/field";
 import { FormField } from "@/src/components/molecule/FormField";
 import { FormTextarea } from "@/src/components/molecule/FormTextarea";
-import { FileField } from "@/src/components/molecule/FileField";
-import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
+import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
 import {
   createStoryFormSchema,
   type CreateStoryFormDataWithFiles,
@@ -167,22 +166,13 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
                 />
 
                 {/* Media Upload */}
-                <FileField
+                <MediaUploadField
                   id={`page-${index}-file`}
                   label="Media"
-                  accept="image/*,video/*"
                   error={errors.pages?.[index]?.media?.message}
+                  selectedFile={watchedPages?.[index]?.media ?? null}
                   onFileSelect={(file) => onFileSelect(index, file)}
                 />
-
-                {watchedPages?.[index]?.media && (
-                  <ClickableMedia
-                    file={watchedPages[index].media}
-                    isVideo={watchedPages[index].media.type.startsWith(
-                      "video/",
-                    )}
-                  />
-                )}
               </CardContent>
             </Card>
           ))}
