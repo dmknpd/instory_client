@@ -11,7 +11,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
   const imageUrl = getMediaUrl(firstPage?.media);
 
   return (
-    <li className="group w-full h-80 grayscale-75 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
+    <li className="mb-4 break-inside-avoid inline-block w-full group grayscale-50 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
       <NavLink href={`/stories/${story.id}`} className="block w-full h-full">
         {imageUrl ? (
           <img
@@ -25,7 +25,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
           </div>
         )}
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-linear-to-t from-black/70 to-transparent">
           <h3 className="text-white font-semibold truncate">
             {firstPage?.title ?? "Untitled"}
           </h3>

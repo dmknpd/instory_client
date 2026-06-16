@@ -15,7 +15,7 @@ export function StoryList({ stories }: StoryListProps) {
   }
 
   return (
-    <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    <ul className="columns-1 sm:columns-2 md:columns-3 lg:columns-4 gap-4">
       {stories.map((story) => (
         <StoryListItem key={story.id} story={story} />
       ))}
