@@ -7,13 +7,11 @@ interface MediaViewerProps {
   url: string;
   onClose: (currentTime?: number) => void;
   isVideo: boolean;
-  file?: File;
   alt?: string;
   startTime?: number;
 }
 
 export function MediaViewer({
-  file,
   url,
   onClose,
   isVideo,
@@ -84,7 +82,7 @@ export function MediaViewer({
         ) : (
           <img
             src={url}
-            alt={alt ?? file?.name ?? "Media"}
+            alt={alt ?? "Media"}
             className="max-w-full max-h-[90vh] rounded-lg object-contain"
           />
         )}

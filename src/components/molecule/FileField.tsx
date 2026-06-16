@@ -19,7 +19,7 @@ export interface FileFieldProps {
 
 /**
  * File input field with label and error display.
- * Preview is rendered separately by the parent via MediaPreview.
+ * Preview is rendered separately by the parent via ClickableMedia.
  */
 export function FileField({
   id,
