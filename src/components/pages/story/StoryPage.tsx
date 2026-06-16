@@ -74,6 +74,15 @@ export function StoryPage() {
             </NavLink>
           </Button>
 
+          <Button asChild variant="outline" size="sm">
+            <NavLink
+              href={`/stories/${story.id}/edit`}
+              className="hover:no-underline"
+            >
+              Edit
+            </NavLink>
+          </Button>
+
           <DeleteStoryModal storyId={story.id} authorId={story.author.id} />
 
           <Button asChild variant="outline" size="sm">

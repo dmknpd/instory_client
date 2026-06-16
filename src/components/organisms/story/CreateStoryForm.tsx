@@ -92,8 +92,7 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
       createStory(
         { ...data, pages: ordered, parentId },
         {
-          onSuccess: () =>
-            router.push(parentId ? `/stories/${parentId}` : "/"),
+          onSuccess: () => router.push(parentId ? `/stories/${parentId}` : "/"),
           onError: (error) =>
             handleApiError(error, form, "Failed to create story"),
         },
@@ -179,7 +178,9 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
                 {watchedPages?.[index]?.media && (
                   <ClickableMedia
                     file={watchedPages[index].media}
-                    isVideo={watchedPages[index].media.type.startsWith("video/")}
+                    isVideo={watchedPages[index].media.type.startsWith(
+                      "video/",
+                    )}
                   />
                 )}
               </CardContent>
@@ -192,13 +193,12 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
             Cancel
           </Button>
 
-          <div className="flex-1" />
-
           <Button
             type="button"
             variant="secondary"
             onClick={() => submitWithDraft(true)}
             isLoading={isPending}
+            className="ml-auto"
           >
             Save as Draft
           </Button>

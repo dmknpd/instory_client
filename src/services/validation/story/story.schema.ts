@@ -1,16 +1,5 @@
 import { z } from "zod";
-
-export const pageSchema = z.object({
-  title: z
-    .string()
-    .min(3, "Title must be at least 3 characters")
-    .max(100, "Title must be at most 100 characters"),
-  description: z
-    .string()
-    .max(2000, "Description must be at most 2000 characters")
-    .optional(),
-  order: z.number().int().positive("Order must be a positive number"),
-});
+import { pageSchema, storyPageFormSchema } from "./page.schema";
 
 // --- API-facing schema (clean, no files) ---
 export const createStorySchema = z.object({
@@ -23,10 +12,6 @@ export const createStorySchema = z.object({
 });
 
 // --- Form-facing schema (with file validation) ---
-export const storyPageFormSchema = pageSchema.extend({
-  media: z.file().nullable(),
-});
-
 export const createStoryFormSchema = z.object({
   pages: z
     .array(storyPageFormSchema)
@@ -47,9 +32,7 @@ export const createStoryFormSchema = z.object({
   parentId: z.number().int().optional(),
 });
 
-export type PageFormData = z.infer<typeof pageSchema>;
 export type CreateStoryFormData = z.infer<typeof createStorySchema>;
-export type StoryPageFormData = z.infer<typeof storyPageFormSchema>;
 export type CreateStoryFormDataWithFiles = z.infer<
   typeof createStoryFormSchema
 >;
