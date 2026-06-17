@@ -1,32 +1,33 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "../services/api/auth/auth.api";
-import { useEffect, useState } from "react";
 import { LoginFormData } from "../services/validation/auth/login.schema";
 import { ApiResponse } from "../types/Response.type";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import Cookies from "js-cookie";
 import { RegisterFormData } from "../services/validation/auth/register.schema";
 import { ForgotPasswordFormData } from "../services/validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "../services/validation/auth/reset-password.schema";
+import { clearAccessToken } from "../services/api/api";
 
 export const authKeys = {
   all: ["auth"] as const,
   refresh: () => [...authKeys.all, "refresh"] as const,
 };
-export const useAuth = () => {
-  const [isAuth, setIsAuth] = useState(false);
 
-  useEffect(() => {
-    authApi
-      .refresh()
-      .then(() => setIsAuth(true))
-      .catch(() => setIsAuth(false));
-  }, []);
+export const useMe = () => {
+  const { data, isPending } = useQuery({
+    queryKey: ["me"],
+    queryFn: async () => {
+      const response = await authApi.me();
+      return response.data;
+    },
+    staleTime: Infinity,
+    gcTime: Infinity,
+  });
 
-  return { isAuth };
+  return { user: data?.data, isPending };
 };
 
 export const useLogin = () => {
@@ -56,7 +57,6 @@ export const useRegister = () => {
     },
     onError: (error) => {
       console.error("Registration error:", error);
-      toast.error("Registration failed");
     },
   });
 };
@@ -67,30 +67,10 @@ export const useLogout = () => {
 
   return useMutation({
     mutationFn: () => authApi.logout(),
-    onSuccess: () => {
+    onSettled: () => {
+      clearAccessToken();
       queryClient.clear();
       router.push("/login");
-    },
-    onError: () => {
-      queryClient.clear();
-      router.push("/login");
-    },
-  });
-};
-
-export const useLogoutAll = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: () => authApi.logoutAll(),
-    onSuccess: () => {
-      Cookies.remove("accessToken");
-      queryClient.clear();
-    },
-    onError: (error) => {
-      console.error("Logout all error:", error);
-      Cookies.remove("accessToken");
-      queryClient.clear();
     },
   });
 };
@@ -152,20 +132,3 @@ export const useResetPassword = () => {
     },
   });
 };
-
-// export const useRefresh = () => {
-//   return useQuery({
-//     queryKey: authKeys.refresh(),
-//     queryFn: async () => {
-//       const response = await authApi.refresh();
-//       const { data } = response.data;
-//       if (data?.accessToken) {
-//         localStorage.setItem("accessToken", data.accessToken);
-//       }
-//       return response.data;
-//     },
-//     enabled: !!Cookies.get("accessToken"),
-//     staleTime: 1000 * 60 * 4, // 4 minutes
-//     gcTime: 1000 * 60 * 5, // 5 minutes
-//   });
-// };

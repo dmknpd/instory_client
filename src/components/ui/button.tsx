@@ -3,7 +3,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/src/lib/utils";
-import { Spinner } from "./spinner";
+import { Loader } from "../atom/Loader";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive cursor-pointer",
@@ -37,6 +37,11 @@ const buttonVariants = cva(
   },
 );
 
+export type ButtonProps = VariantProps<typeof buttonVariants>;
+export type ButtonVariant = NonNullable<
+  VariantProps<typeof buttonVariants>["variant"]
+>;
+
 function Button({
   className,
   variant = "default",
@@ -47,7 +52,7 @@ function Button({
   children,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  ButtonProps & {
     asChild?: boolean;
     isLoading?: boolean;
   }) {
@@ -62,7 +67,7 @@ function Button({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? <Spinner className="size-5" /> : children}
+      {isLoading ? <Loader variant="inline" size={5} /> : children}
     </Comp>
   );
 }

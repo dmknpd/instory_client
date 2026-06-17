@@ -1,29 +1,28 @@
 import { ApiResponse } from "@/src/types/Response.type";
-import api, { innerApi } from "../api";
+import api from "../api";
 import { LoginFormData } from "../../validation/auth/login.schema";
 import { RegisterFormData } from "../../validation/auth/register.schema";
 import { ForgotPasswordFormData } from "../../validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "../../validation/auth/reset-password.schema";
+import { User } from "@/src/types/Uers.type";
 
 export type AuthResponse = ApiResponse<{
   accessToken: string;
 }>;
 
 export const authApi = {
-  //internal
   login: (payload: LoginFormData) =>
-    innerApi.post<AuthResponse>("/api/auth/login", payload),
+    api.post<AuthResponse>("/auth/login", payload),
 
-  refresh: () => innerApi.post<AuthResponse>("/api/auth/refresh"),
+  logout: () => api.post<ApiResponse>("/auth/logout"),
 
-  //external
+  me: () => api.get<ApiResponse<User>>("/auth/me"),
+
   register: (payload: RegisterFormData) =>
     api.post<ApiResponse>("/auth/register", payload),
 
   confirmEmail: (token: string) =>
     api.get<ApiResponse>("/auth/confirm", { params: { token } }),
-
-  logout: () => api.post<ApiResponse>("/auth/logout"),
 
   logoutAll: () => api.post<ApiResponse>("/auth/logout-all"),
 

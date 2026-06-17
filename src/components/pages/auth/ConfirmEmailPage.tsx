@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useConfirmEmail } from "@/src/hooks/useAuth";
 import axios from "axios";
 import { Spinner } from "../../ui/spinner";
-import { NavLink } from "../../atom/link";
+import { NavLink } from "../../atom/Link";
 
 export default function ConfirmEmailPage() {
   const searchParams = useSearchParams();

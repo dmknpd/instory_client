@@ -11,13 +11,14 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { Field, FieldGroup } from "@/src/components/ui/field";
-import { NavLink } from "../../atom/link";
+import { NavLink } from "../../atom/Link";
 import { FormField } from "../../molecule/FormField";
 import { useRegister } from "@/src/hooks/useAuth";
 import {
   RegisterFormData,
   registerSchema,
 } from "@/src/services/validation/auth/register.schema";
+import { handleApiError } from "@/src/lib/utils";
 
 export function RegisterForm() {
   const { mutate: register, isPending } = useRegister();
@@ -32,8 +33,14 @@ export function RegisterForm() {
   });
 
   function onSubmit(data: RegisterFormData) {
-    register(data);
-    form.reset();
+    register(data, {
+      onSuccess: () => {
+        form.reset();
+      },
+      onError: (error) => {
+        handleApiError(error, form, "Registration failed");
+      },
+    });
   }
 
   return (

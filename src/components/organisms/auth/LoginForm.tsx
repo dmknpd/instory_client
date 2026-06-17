@@ -15,9 +15,10 @@ import {
   LoginFormData,
   loginSchema,
 } from "@/src/services/validation/auth/login.schema";
-import { NavLink } from "../../atom/link";
+import { NavLink } from "../../atom/Link";
 import { FormField } from "../../molecule/FormField";
 import { useLogin } from "@/src/hooks/useAuth";
+import { handleApiError } from "@/src/lib/utils";
 
 export function LoginForm() {
   const { mutate: login, isPending } = useLogin();
@@ -31,7 +32,11 @@ export function LoginForm() {
   });
 
   function onSubmit(data: LoginFormData) {
-    login(data);
+    login(data, {
+      onError: (error) => {
+        handleApiError(error, form, "Login failed");
+      },
+    });
   }
 
   return (

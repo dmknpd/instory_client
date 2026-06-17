@@ -1,0 +1,35 @@
+import { ApiResponse, PaginatedResponse } from "../../../types/Response.type";
+import api from "../api";
+import type { Story } from "../../../types/Story.type";
+
+export const storyApi = {
+  createStory: (formData: FormData) =>
+    api.post<ApiResponse>("/stories", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+
+  createStoryPage: (storyId: number, formData: FormData) =>
+    api.post<ApiResponse>(`/stories/${storyId}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+
+  getStoriesPaginated: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>("/stories", {
+      params: { page, limit, sortDir },
+    });
+
+    return data;
+  },
+
+  getStory: async (id: number) => {
+    const { data } = await api.get<ApiResponse<Story>>(`/stories/${id}`);
+
+    return data;
+  },
+
+  deleteStory: async (id: number) => api.delete<ApiResponse>(`/stories/${id}`),
+};

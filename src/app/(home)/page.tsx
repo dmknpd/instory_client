@@ -1,3 +1,5 @@
-export default function Home() {
-  return <div>HOME</div>;
+import { StoryListPage } from "@/src/components/pages/story/StoryListPage";
+
+export default function Page() {
+  return <StoryListPage />;
 }
