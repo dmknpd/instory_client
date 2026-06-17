@@ -6,19 +6,17 @@ import { useDeleteStory } from "@/src/hooks/useStory";
 import { useMe } from "@/src/hooks/useAuth";
 import { Button } from "../../ui/button";
 import { ConfirmModal } from "../ConfirmModal";
+import { useAuthor } from "@/src/hooks/useAuthor";
 
 interface DeleteStoryModalProps {
   storyId: number;
-  authorId: number;
 }
 
-export function DeleteStoryModal({ storyId, authorId }: DeleteStoryModalProps) {
+export function DeleteStoryModal({ storyId }: DeleteStoryModalProps) {
   const router = useRouter();
-  const { user } = useMe();
+  const { isAuthor } = useAuthor(storyId);
   const { mutate: deleteStory, isPending } = useDeleteStory();
   const [open, setOpen] = useState(false);
-
-  const isAuthor = user?.id === authorId;
 
   if (!isAuthor) return null;
 

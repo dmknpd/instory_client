@@ -11,12 +11,12 @@ import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "../../molecule/story/ParentStoryLink";
 import { DeleteStoryModal } from "../../molecule/story/DeleteStoryModal";
 import { RepliesStoryList } from "../../molecule/story/RepliesStoryList";
-import { useMe } from "@/src/hooks/useAuth";
+import { useAuthor } from "@/src/hooks/useAuthor";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
-  const { user } = useMe();
+  const { isAuthor } = useAuthor(id);
   const { data, isLoading, error } = useStory(id);
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
 
@@ -29,7 +29,6 @@ export function StoryPage() {
   }
 
   const story = data?.data;
-  const isAuthor = user?.id === story?.author.id;
 
   if (!story) {
     return (
@@ -67,7 +66,11 @@ export function StoryPage() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <NavLink href={`/stories/create?parentId=${story.id}`} asButton>
+          <NavLink
+            href={`/stories/create?parentId=${story.id}`}
+            asButton
+            variant="default"
+          >
             Create Reply
           </NavLink>
 
@@ -77,7 +80,7 @@ export function StoryPage() {
                 Edit
               </NavLink>
 
-              <DeleteStoryModal storyId={story.id} authorId={story.author.id} />
+              <DeleteStoryModal storyId={story.id} />
             </>
           )}
 

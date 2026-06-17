@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import { useStory } from "@/src/hooks/useStory";
+import { useParams } from "next/navigation";
+import { useAuthorGuard } from "@/src/hooks/useAuthorGuard";
 import { Loader } from "../../atom/Loader";
 import { ErrorMessage } from "../../atom/ErrorMessage";
 import { Button } from "../../ui/button";
@@ -10,18 +10,15 @@ import { EditPageForm } from "../../organisms/story/EditPageForm";
 import { AddPageForm } from "../../organisms/story/AddPageForm";
 import { PlusIcon } from "lucide-react";
 import { NavLink } from "../../atom/Link";
-import { useMe } from "@/src/hooks/useAuth";
 
 const PAGE_LIMIT = 7;
 
 export function EditStoryPage() {
   const params = useParams<{ id: string }>();
   const storyId = Number(params.id);
-  const { user, isPending } = useMe();
-  const { data, isLoading, error } = useStory(storyId);
+  const { isAuthor, isLoading, story, error } = useAuthorGuard(storyId);
   const [showAddForm, setShowAddForm] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
 
   useEffect(() => {
     if (showAddForm && bottomRef.current) {
@@ -29,16 +26,7 @@ export function EditStoryPage() {
     }
   }, [showAddForm]);
 
-  const story = data?.data;
-  const isAuthor = user?.id === story?.author.id;
-
-  useEffect(() => {
-    if (!isLoading && !isPending && story && !isAuthor) {
-      router.push(`/stories/${storyId}`);
-    }
-  }, [isLoading, isPending, story, isAuthor, router, storyId]);
-
-  if (isLoading || isPending || !isAuthor) {
+  if (isLoading || !isAuthor) {
     return <Loader />;
   }
 
