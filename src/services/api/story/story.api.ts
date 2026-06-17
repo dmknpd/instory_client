@@ -8,6 +8,11 @@ export const storyApi = {
       headers: { "Content-Type": "multipart/form-data" },
     }),
 
+  createStoryPage: (storyId: number, formData: FormData) =>
+    api.post<ApiResponse>(`/stories/${storyId}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    }),
+
   getStoriesPaginated: async (
     page: number = 1,
     limit: number = 10,

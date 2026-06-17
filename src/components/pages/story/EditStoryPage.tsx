@@ -1,17 +1,30 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useStory } from "@/src/hooks/useStory";
 import { Loader } from "../../atom/Loader";
 import { ErrorMessage } from "../../atom/ErrorMessage";
 import { Button } from "../../ui/button";
 import { EditPageForm } from "../../organisms/story/EditPageForm";
+import { AddPageForm } from "../../organisms/story/AddPageForm";
+import { PlusIcon } from "lucide-react";
+
+const PAGE_LIMIT = 7;
 
 export function EditStoryPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const storyId = Number(params.id);
   const { data, isLoading, error } = useStory(storyId);
+  const [showAddForm, setShowAddForm] = useState(false);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (showAddForm && bottomRef.current) {
+      bottomRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showAddForm]);
 
   if (isLoading) {
     return <Loader />;
@@ -33,22 +46,16 @@ export function EditStoryPage() {
 
   const pages = story.pages ?? [];
 
-  if (pages.length === 0) {
-    return (
-      <div className="flex justify-center items-center min-h-[40vh]">
-        <p className="text-gray-500 text-lg">This story has no pages.</p>
-      </div>
-    );
-  }
-
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">Edit Pages</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Story: {pages[0].title}
-          </p>
+          {pages.length > 0 && (
+            <p className="text-sm text-muted-foreground mt-1">
+              Story: {pages[0].title}
+            </p>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -58,6 +65,14 @@ export function EditStoryPage() {
           >
             Back to Story
           </Button>
+          <Button
+            variant="outline"
+            onClick={() => setShowAddForm(true)}
+            disabled={showAddForm || pages.length >= PAGE_LIMIT}
+          >
+            <PlusIcon className="size-4" />
+            Add Page
+          </Button>
         </div>
       </div>
 
@@ -66,9 +81,23 @@ export function EditStoryPage() {
           .sort((a, b) => a.order - b.order)
           .map((page) => (
             <div key={page.id}>
-              <EditPageForm storyId={storyId} page={page} totalPages={pages.length} />
+              <EditPageForm
+                storyId={storyId}
+                page={page}
+                totalPages={pages.length}
+              />
             </div>
           ))}
+
+        <div ref={bottomRef}>
+          {showAddForm && (
+            <AddPageForm
+              storyId={storyId}
+              nextOrder={pages.length + 1}
+              onCancel={() => setShowAddForm(false)}
+            />
+          )}
+        </div>
       </div>
     </div>
   );
