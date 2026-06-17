@@ -16,9 +16,9 @@ export function Header() {
 
       <div className="flex items-center gap-4">
         {user && <span className="font-bold">{user.username}</span>}
-        <Button asChild>
-          <Link href="/stories/create">Create Story</Link>
-        </Button>
+        <NavLink href="/stories/create" asButton variant="default">
+          Create Story
+        </NavLink>
         <LogoutButton />
       </div>
     </header>

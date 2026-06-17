@@ -37,6 +37,11 @@ const buttonVariants = cva(
   },
 );
 
+export type ButtonProps = VariantProps<typeof buttonVariants>;
+export type ButtonVariant = NonNullable<
+  VariantProps<typeof buttonVariants>["variant"]
+>;
+
 function Button({
   className,
   variant = "default",
@@ -47,7 +52,7 @@ function Button({
   children,
   ...props
 }: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  ButtonProps & {
     asChild?: boolean;
     isLoading?: boolean;
   }) {

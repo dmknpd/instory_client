@@ -9,16 +9,19 @@ import { Button } from "../../ui/button";
 import { EditPageForm } from "../../organisms/story/EditPageForm";
 import { AddPageForm } from "../../organisms/story/AddPageForm";
 import { PlusIcon } from "lucide-react";
+import { NavLink } from "../../atom/Link";
+import { useMe } from "@/src/hooks/useAuth";
 
 const PAGE_LIMIT = 7;
 
 export function EditStoryPage() {
   const params = useParams<{ id: string }>();
-  const router = useRouter();
   const storyId = Number(params.id);
+  const { user, isPending } = useMe();
   const { data, isLoading, error } = useStory(storyId);
   const [showAddForm, setShowAddForm] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (showAddForm && bottomRef.current) {
@@ -26,15 +29,22 @@ export function EditStoryPage() {
     }
   }, [showAddForm]);
 
-  if (isLoading) {
+  const story = data?.data;
+  const isAuthor = user?.id === story?.author.id;
+
+  useEffect(() => {
+    if (!isLoading && !isPending && story && !isAuthor) {
+      router.push(`/stories/${storyId}`);
+    }
+  }, [isLoading, isPending, story, isAuthor, router, storyId]);
+
+  if (isLoading || isPending || !isAuthor) {
     return <Loader />;
   }
 
   if (error) {
     return <ErrorMessage />;
   }
-
-  const story = data?.data;
 
   if (!story) {
     return (
@@ -59,14 +69,13 @@ export function EditStoryPage() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            onClick={() => router.push(`/stories/${storyId}`)}
-          >
+          <NavLink href={`/stories/${storyId}`} asButton>
             Back to Story
-          </Button>
+          </NavLink>
+
           <Button
             variant="outline"
+            size="sm"
             onClick={() => setShowAddForm(true)}
             disabled={showAddForm || pages.length >= PAGE_LIMIT}
           >

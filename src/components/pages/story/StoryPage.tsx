@@ -6,16 +6,17 @@ import { useStory } from "@/src/hooks/useStory";
 import { Loader } from "../../atom/Loader";
 import { ErrorMessage } from "../../atom/ErrorMessage";
 import { NavLink } from "../../atom/Link";
-import { Button } from "../../ui/button";
 import { StoryMediaViewer } from "../../organisms/story/StoryMediaViewer";
 import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "../../molecule/story/ParentStoryLink";
 import { DeleteStoryModal } from "../../molecule/story/DeleteStoryModal";
 import { RepliesStoryList } from "../../molecule/story/RepliesStoryList";
+import { useMe } from "@/src/hooks/useAuth";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
+  const { user } = useMe();
   const { data, isLoading, error } = useStory(id);
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
 
@@ -28,6 +29,7 @@ export function StoryPage() {
   }
 
   const story = data?.data;
+  const isAuthor = user?.id === story?.author.id;
 
   if (!story) {
     return (
@@ -65,31 +67,23 @@ export function StoryPage() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <Button asChild variant="outline" size="sm">
-            <NavLink
-              href={`/stories/create?parentId=${story.id}`}
-              className="hover:no-underline"
-            >
-              Create Reply
-            </NavLink>
-          </Button>
+          <NavLink href={`/stories/create?parentId=${story.id}`} asButton>
+            Create Reply
+          </NavLink>
 
-          <Button asChild variant="outline" size="sm">
-            <NavLink
-              href={`/stories/${story.id}/edit`}
-              className="hover:no-underline"
-            >
-              Edit
-            </NavLink>
-          </Button>
+          {isAuthor && (
+            <>
+              <NavLink href={`/stories/${story.id}/edit`} asButton>
+                Edit
+              </NavLink>
 
-          <DeleteStoryModal storyId={story.id} authorId={story.author.id} />
+              <DeleteStoryModal storyId={story.id} authorId={story.author.id} />
+            </>
+          )}
 
-          <Button asChild variant="outline" size="sm">
-            <NavLink href="/" className="hover:no-underline">
-              Back to Stories
-            </NavLink>
-          </Button>
+          <NavLink href="/" asButton>
+            Back to Stories
+          </NavLink>
         </div>
       </div>
 
