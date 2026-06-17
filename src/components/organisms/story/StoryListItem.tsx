@@ -32,9 +32,6 @@ export function StoryListItem({ story }: StoryListItemProps) {
           <p className="text-sm text-gray-300 truncate">
             {story.pages[0].description}
           </p>
-          <p className="text-sm text-gray-300 truncate">
-            by {story.author.username}
-          </p>
         </div>
       </NavLink>
     </li>

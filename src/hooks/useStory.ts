@@ -19,11 +19,15 @@ const cacheTime = {
 export const storyKeys = {
   all: ["story"] as const,
   lists: () => [...storyKeys.all, "list"] as const,
-  list: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
-    [...storyKeys.lists(), { page, limit, sortDir }] as const,
+  list: (
+    page: number,
+    limit: number,
+    sortDir: "ASC" | "DESC",
+    userId?: number,
+  ) => [...storyKeys.lists(), { page, limit, sortDir, userId }] as const,
   infiniteLists: () => [...storyKeys.all, "list", "infinite"] as const,
-  infiniteList: (limit: number, sortDir: "ASC" | "DESC") =>
-    [...storyKeys.infiniteLists(), { limit, sortDir }] as const,
+  infiniteList: (limit: number, sortDir: "ASC" | "DESC", userId?: number) =>
+    [...storyKeys.infiniteLists(), { limit, sortDir, userId }] as const,
   details: () => [...storyKeys.all, "detail"] as const,
   detail: (id: number) => [...storyKeys.details(), id] as const,
 };
@@ -99,32 +103,53 @@ export const useCreatePage = () => {
   });
 };
 
-export const useStoriesPaginated = (
-  page: number = 1,
-  limit: number = 10,
-  sortDir: "ASC" | "DESC" = "DESC",
-) => {
+export interface UseStoriesPaginatedParams {
+  page?: number;
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  userId?: number;
+  enabled?: boolean;
+}
+
+export const useStoriesPaginated = ({
+  page = 1,
+  limit = 10,
+  sortDir = "DESC",
+  userId,
+  enabled,
+}: UseStoriesPaginatedParams = {}) => {
   return useQuery({
-    queryKey: storyKeys.list(page, limit, sortDir),
-    queryFn: () => storyApi.getStoriesPaginated(page, limit, sortDir),
+    queryKey: storyKeys.list(page, limit, sortDir, userId),
+    queryFn: () => storyApi.getStoriesPaginated(page, limit, sortDir, userId),
     ...cacheTime,
+    enabled,
   });
 };
 
-export const useStoriesInfinite = (
-  limit: number = 20,
-  sortDir: "ASC" | "DESC" = "DESC",
-) => {
+export interface UseStoriesInfiniteParams {
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  userId?: number;
+  enabled?: boolean;
+}
+
+export const useStoriesInfinite = ({
+  limit = 20,
+  sortDir = "DESC",
+  userId,
+  enabled,
+}: UseStoriesInfiniteParams = {}) => {
   return useInfiniteQuery({
-    queryKey: storyKeys.infiniteList(limit, sortDir),
+    queryKey: storyKeys.infiniteList(limit, sortDir, userId),
     queryFn: ({ pageParam }) =>
-      storyApi.getStoriesPaginated(pageParam, limit, sortDir),
+      storyApi.getStoriesPaginated(pageParam, limit, sortDir, userId),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       const { page, totalPages } = lastPage.pagination;
       return page < totalPages ? page + 1 : undefined;
     },
     ...cacheTime,
+    enabled,
   });
 };
 

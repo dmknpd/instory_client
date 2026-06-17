@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { NavLink } from "../atom/Link";
-import { Button } from "../ui/button";
 import { LogoutButton } from "../atom/LogoutButton";
 import { useMe } from "@/src/hooks/useAuth";
 
@@ -14,8 +12,14 @@ export function Header() {
         <h1 className="text-2xl font-bold uppercase">Instory</h1>
       </NavLink>
 
-      <div className="flex items-center gap-4">
-        {user && <span className="font-bold">{user.username}</span>}
+      <div className="flex items-center gap-2">
+        <div className="mr-4">
+          {user && (
+            <NavLink href="/users/me" className="font-bold">
+              {user.username}
+            </NavLink>
+          )}
+        </div>
         <NavLink href="/stories/create" asButton variant="default">
           Create Story
         </NavLink>

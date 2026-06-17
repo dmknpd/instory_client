@@ -17,9 +17,10 @@ export const storyApi = {
     page: number = 1,
     limit: number = 10,
     sortDir: "ASC" | "DESC" = "DESC",
+    userId?: number,
   ) => {
     const { data } = await api.get<PaginatedResponse<Story[]>>("/stories", {
-      params: { page, limit, sortDir },
+      params: { page, limit, sortDir, userId },
     });
 
     return data;

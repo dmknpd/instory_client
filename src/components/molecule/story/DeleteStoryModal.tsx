@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDeleteStory } from "@/src/hooks/useStory";
-import { useMe } from "@/src/hooks/useAuth";
 import { Button } from "../../ui/button";
 import { ConfirmModal } from "../ConfirmModal";
 import { useAuthor } from "@/src/hooks/useAuthor";
