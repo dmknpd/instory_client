@@ -4,7 +4,7 @@ import { LoginFormData } from "../../validation/auth/login.schema";
 import { RegisterFormData } from "../../validation/auth/register.schema";
 import { ForgotPasswordFormData } from "../../validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "../../validation/auth/reset-password.schema";
-import { User } from "@/src/types/Uers.type";
+import { User } from "@/src/types/User.type";
 
 export type AuthResponse = ApiResponse<{
   accessToken: string;
