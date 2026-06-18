@@ -50,16 +50,7 @@ export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
 
   const isPending = isUpdatePending || isDeletePending;
 
-  const [newMediaFile, setNewMediaFile] = useState<File | null>(null);
   const currentMediaUrl = getMediaUrl(page.media);
-
-  const onFileSelect = useCallback(
-    (file: File | null) => {
-      setNewMediaFile(file);
-      form.setValue("media", file, { shouldValidate: true, shouldDirty: true });
-    },
-    [form],
-  );
 
   const onCancel = useCallback(() => {
     form.reset({
@@ -68,7 +59,6 @@ export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
       order: page.order,
       media: null,
     });
-    setNewMediaFile(null);
   }, [form, page]);
 
   const onSubmit = useCallback(
@@ -128,14 +118,14 @@ export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
 
             {/* Replace media */}
             <MediaUploadField
+              control={form.control}
+              name="media"
               id={`page-${page.id}-file`}
               label="Media"
               error={form.formState.errors.media?.message}
-              selectedFile={newMediaFile}
-              onFileSelect={onFileSelect}
             />
 
-            {currentMediaUrl && !newMediaFile && (
+            {currentMediaUrl && !form.watch("media") && (
               <div className="space-y-2">
                 <p className="text-sm font-medium">Current Media</p>
                 <ClickableMedia

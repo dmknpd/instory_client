@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Camera } from "lucide-react";
 import { User } from "@/src/types/User.type";
@@ -81,20 +81,14 @@ export const EditableAvatar = ({ user }: EditableAvatarProps) => {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-4 py-4">
-            <Controller
-              name="avatar"
+          <div className="py-4">
+            <MediaUploadField
               control={control}
-              render={({ field }) => (
-                <MediaUploadField
-                  id="avatar-upload"
-                  label="Avatar image"
-                  accept="image/*"
-                  error={errors.avatar?.message}
-                  selectedFile={field.value ?? null}
-                  onFileSelect={(file) => field.onChange(file)}
-                />
-              )}
+              name="avatar"
+              id="avatar-upload"
+              label="Avatar"
+              accept="image/*"
+              error={errors.avatar?.message}
             />
           </div>
 
