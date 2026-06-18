@@ -4,7 +4,7 @@ export interface Media {
   id: number;
   type: "image" | "video";
   path: string;
-  thumbnail?: string;
+  thumbnail: string;
   srcSet?: { [size: string]: string };
 }
 
