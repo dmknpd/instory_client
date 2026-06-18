@@ -1,9 +1,9 @@
 import { ApiResponse } from "@/src/types/Response.type";
-import api from "../api";
-import { LoginFormData } from "../../validation/auth/login.schema";
-import { RegisterFormData } from "../../validation/auth/register.schema";
-import { ForgotPasswordFormData } from "../../validation/auth/forgot-password.schema";
-import { ResetPasswordFormData } from "../../validation/auth/reset-password.schema";
+import api from "@/src/services/api/api";
+import { LoginFormData } from "@/src/services/validation/auth/login.schema";
+import { RegisterFormData } from "@/src/services/validation/auth/register.schema";
+import { ForgotPasswordFormData } from "@/src/services/validation/auth/forgot-password.schema";
+import { ResetPasswordFormData } from "@/src/services/validation/auth/reset-password.schema";
 import { User } from "@/src/types/User.type";
 
 export type AuthResponse = ApiResponse<{

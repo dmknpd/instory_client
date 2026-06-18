@@ -8,7 +8,7 @@ import {
   updateStoryPageFormSchema,
   type UpdateStoryPageFormData,
 } from "@/src/services/validation/story/page.schema";
-import { useUpdatePage, useDeletePage } from "@/src/hooks/usePage";
+import { useUpdatePage, useDeletePage } from "@/src/hooks/story/usePage";
 import type { Page } from "@/src/types/Story.type";
 import { getMediaUrl, getSrcSetUrl } from "@/src/lib/story/utils";
 import { Trash2Icon } from "lucide-react";

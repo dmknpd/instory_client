@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ReactNode } from "react";
 
 import { cn } from "@/src/lib/utils";
-import { Button, ButtonVariant } from "../ui/button";
+import { Button, ButtonVariant } from "@/src/components/ui/button";
 
 interface NavLinkProps {
   href: string;

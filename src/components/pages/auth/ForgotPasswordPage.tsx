@@ -1,4 +1,4 @@
-import { ForgotPasswordForm } from "../../organisms/auth/ForgotPasswordForm";
+import { ForgotPasswordForm } from "@/src/components/organisms/auth/ForgotPasswordForm";
 
 export function ForgotPasswordPage() {
   return (

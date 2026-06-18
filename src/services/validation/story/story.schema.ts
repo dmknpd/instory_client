@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { pageSchema, storyPageFormSchema } from "./page.schema";
+import { pageSchema, storyPageFormSchema } from "@/src/services/validation/story/page.schema";
 
 // --- API-facing schema (clean, no files) ---
 export const createStorySchema = z.object({

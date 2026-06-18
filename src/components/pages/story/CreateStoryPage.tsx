@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
-import { CreateStoryForm } from "../../organisms/story/CreateStoryForm";
-import { RelatedStoryPreview } from "../../molecule/story/RelatedStoryPreview";
-import { useStory } from "@/src/hooks/useStory";
-import { Button } from "../../ui/button";
+import { CreateStoryForm } from "@/src/components/organisms/story/CreateStoryForm";
+import { RelatedStoryPreview } from "@/src/components/molecule/story/RelatedStoryPreview";
+import { useStory } from "@/src/hooks/story/useStory";
+import { Button } from "@/src/components/ui/button";
 import { X } from "lucide-react";
 
 export function CreateStoryPage() {

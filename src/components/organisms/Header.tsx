@@ -1,8 +1,8 @@
 "use client";
 
-import { NavLink } from "../atom/Link";
-import { LogoutButton } from "../atom/LogoutButton";
-import { useMe } from "@/src/hooks/useAuth";
+import { NavLink } from "@/src/components/atom/Link";
+import { LogoutButton } from "@/src/components/atom/LogoutButton";
+import { useMe } from "@/src/hooks/auth/useAuth";
 
 export function Header() {
   const { user } = useMe();

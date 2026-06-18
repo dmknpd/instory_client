@@ -10,7 +10,7 @@ import {
   createStoryPageFormSchema,
   type StoryPageFormData,
 } from "@/src/services/validation/story/page.schema";
-import { useCreatePage } from "@/src/hooks/useStory";
+import { useCreatePage } from "@/src/hooks/story/useStory";
 import { Button } from "@/src/components/ui/button";
 import {
   Card,

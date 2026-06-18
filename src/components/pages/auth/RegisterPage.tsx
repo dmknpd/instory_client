@@ -1,4 +1,4 @@
-import { RegisterForm } from "../../organisms/auth/RegisterForm";
+import { RegisterForm } from "@/src/components/organisms/auth/RegisterForm";
 
 export function RegisterPage() {
   return (

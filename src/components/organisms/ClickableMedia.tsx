@@ -3,7 +3,7 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 import { ExpandIcon, FileImageIcon } from "lucide-react";
 import { cn } from "@/src/lib/utils";
-import { MediaViewer } from "./MediaViewer";
+import { MediaViewer } from "@/src/components/organisms/MediaViewer";
 
 interface ClickableMediaProps {
   url?: string;

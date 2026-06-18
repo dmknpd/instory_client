@@ -1,7 +1,7 @@
 "use client";
 
 import { User } from "@/src/types/User.type";
-import { EditableAvatar } from "../../molecule/user/EditableAvatar";
+import { EditableAvatar } from "@/src/components/molecule/user/EditableAvatar";
 
 interface ProfileHeaderProps {
   user: User;

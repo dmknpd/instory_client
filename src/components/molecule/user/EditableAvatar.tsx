@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Camera } from "lucide-react";
 import { User } from "@/src/types/User.type";
-import { Avatar } from "./Avatar";
+import { Avatar } from "@/src/components/molecule/user/Avatar";
 import {
   Dialog,
   DialogContent,
@@ -17,7 +17,7 @@ import {
 } from "@/src/components/ui/dialog";
 import { Button } from "@/src/components/ui/button";
 import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
-import { useUploadAvatar } from "@/src/hooks/useUser";
+import { useUploadAvatar } from "@/src/hooks/user/useUser";
 import {
   AvatarSchema,
   AvatarFormData,

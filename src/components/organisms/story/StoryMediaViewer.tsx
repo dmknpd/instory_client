@@ -6,11 +6,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../ui/card";
+} from "@/src/components/ui/card";
 import { ChevronLeftIcon, ChevronRightIcon, FileImageIcon } from "lucide-react";
 import type { Page } from "@/src/types/Story.type";
 import { getMediaUrl, getSrcSetUrl } from "@/src/lib/story/utils";
-import { ClickableMedia } from "../ClickableMedia";
+import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
 
 interface StoryMediaViewerProps {
   pages: Page[];

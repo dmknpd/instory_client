@@ -1,15 +1,15 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { authApi } from "../services/api/auth/auth.api";
-import { LoginFormData } from "../services/validation/auth/login.schema";
-import { ApiResponse } from "../types/Response.type";
+import { authApi } from "@/src/services/api/auth/auth.api";
+import { LoginFormData } from "@/src/services/validation/auth/login.schema";
+import { ApiResponse } from "@/src/types/Response.type";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { RegisterFormData } from "../services/validation/auth/register.schema";
-import { ForgotPasswordFormData } from "../services/validation/auth/forgot-password.schema";
-import { ResetPasswordFormData } from "../services/validation/auth/reset-password.schema";
-import { clearAccessToken } from "../services/api/api";
+import { RegisterFormData } from "@/src/services/validation/auth/register.schema";
+import { ForgotPasswordFormData } from "@/src/services/validation/auth/forgot-password.schema";
+import { ResetPasswordFormData } from "@/src/services/validation/auth/reset-password.schema";
+import { clearAccessToken } from "@/src/services/api/api";
 
 export const authKeys = {
   all: ["auth"] as const,

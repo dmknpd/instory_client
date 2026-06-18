@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useDeleteStory } from "@/src/hooks/useStory";
-import { Button } from "../../ui/button";
-import { ConfirmModal } from "../ConfirmModal";
-import { useAuthor } from "@/src/hooks/useAuthor";
+import { useDeleteStory } from "@/src/hooks/story/useStory";
+import { Button } from "@/src/components/ui/button";
+import { ConfirmModal } from "@/src/components/molecule/ConfirmModal";
+import { useAuthor } from "@/src/hooks/story/useAuthor";
 
 interface DeleteStoryModalProps {
   storyId: number;

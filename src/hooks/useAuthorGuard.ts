@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useAuthor } from "./useAuthor";
+import { useAuthor } from "@/src/hooks/story/useAuthor";
 
 interface UseAuthorGuardOptions {
   redirectTo?: string;

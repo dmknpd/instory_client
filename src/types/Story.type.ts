@@ -1,4 +1,4 @@
-import { User } from "./User.type";
+import { User } from "@/src/types/User.type";
 
 export interface Media {
   id: number;

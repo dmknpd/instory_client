@@ -10,8 +10,8 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { Field, FieldGroup } from "@/src/components/ui/field";
-import { FormField } from "../../molecule/FormField";
-import { useRequestPasswordReset } from "@/src/hooks/useAuth";
+import { FormField } from "@/src/components/molecule/FormField";
+import { useRequestPasswordReset } from "@/src/hooks/auth/useAuth";
 import {
   ForgotPasswordFormData,
   forgotPasswordSchema,

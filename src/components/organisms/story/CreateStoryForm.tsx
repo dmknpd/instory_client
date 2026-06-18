@@ -22,7 +22,7 @@ import {
   createStoryFormSchema,
   type CreateStoryFormDataWithFiles,
 } from "@/src/services/validation/story/story.schema";
-import { useCreateStory } from "@/src/hooks/useStory";
+import { useCreateStory } from "@/src/hooks/story/useStory";
 
 const PAGE_LIMIT = 7;
 

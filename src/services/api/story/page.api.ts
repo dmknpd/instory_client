@@ -1,5 +1,5 @@
 import { ApiResponse } from "@/src/types/Response.type";
-import api from "../api";
+import api from "@/src/services/api/api";
 
 export const pageApi = {
   updatePage: (storyId: number, id: number, formData: FormData) =>

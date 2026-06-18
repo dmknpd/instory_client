@@ -6,10 +6,10 @@ import {
   useInfiniteQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { storyApi } from "../services/api/story/story.api";
-import { CreateStoryFormDataWithFiles } from "../services/validation/story/story.schema";
+import { storyApi } from "@/src/services/api/story/story.api";
+import { CreateStoryFormDataWithFiles } from "@/src/services/validation/story/story.schema";
 import toast from "react-hot-toast";
-import { StoryPageFormData } from "../services/validation/story/page.schema";
+import { StoryPageFormData } from "@/src/services/validation/story/page.schema";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 5, //5min

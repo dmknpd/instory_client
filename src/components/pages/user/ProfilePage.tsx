@@ -1,12 +1,12 @@
 "use client";
 
-import { useStoriesInfinite } from "@/src/hooks/useStory";
-import { StoryList } from "../../organisms/story/StoryList";
-import { ProfileHeader } from "../../organisms/user/ProfileHeader";
+import { useStoriesInfinite } from "@/src/hooks/story/useStory";
+import { StoryList } from "@/src/components/organisms/story/StoryList";
+import { ProfileHeader } from "@/src/components/organisms/user/ProfileHeader";
 import { Loader } from "lucide-react";
-import { ErrorMessage } from "../../atom/ErrorMessage";
-import { InfiniteScrollSentinel } from "../../atom/InfiniteScrollSentinel";
-import { useMe } from "@/src/hooks/useAuth";
+import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
+import { InfiniteScrollSentinel } from "@/src/components/atom/InfiniteScrollSentinel";
+import { useMe } from "@/src/hooks/auth/useAuth";
 
 export function ProfilePage() {
   const { user, isPending: isUserLoading } = useMe();

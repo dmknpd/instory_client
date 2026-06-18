@@ -1,13 +1,13 @@
 "use client";
 
-import { ResetPasswordForm } from "../../organisms/auth/ResetPasswordForm";
+import { ResetPasswordForm } from "@/src/components/organisms/auth/ResetPasswordForm";
 import { useSearchParams } from "next/navigation";
-import { useValidateResetToken } from "@/src/hooks/useAuth";
+import { useValidateResetToken } from "@/src/hooks/auth/useAuth";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { Spinner } from "../../ui/spinner";
-import { NavLink } from "../../atom/Link";
+import { Spinner } from "@/src/components/ui/spinner";
+import { NavLink } from "@/src/components/atom/Link";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();

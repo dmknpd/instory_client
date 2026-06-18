@@ -1,6 +1,6 @@
-import { ApiResponse, PaginatedResponse } from "../../../types/Response.type";
-import api from "../api";
-import type { Story } from "../../../types/Story.type";
+import { ApiResponse, PaginatedResponse } from "@/src/types/Response.type";
+import api from "@/src/services/api/api";
+import type { Story } from "@/src/types/Story.type";
 
 export const storyApi = {
   createStory: (formData: FormData) =>

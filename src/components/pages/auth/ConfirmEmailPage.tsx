@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useConfirmEmail } from "@/src/hooks/useAuth";
+import { useConfirmEmail } from "@/src/hooks/auth/useAuth";
 import axios from "axios";
-import { Spinner } from "../../ui/spinner";
-import { NavLink } from "../../atom/Link";
+import { Spinner } from "@/src/components/ui/spinner";
+import { NavLink } from "@/src/components/atom/Link";
 
 export default function ConfirmEmailPage() {
   const searchParams = useSearchParams();

@@ -1,4 +1,4 @@
-import { NavLink } from "../../atom/Link";
+import { NavLink } from "@/src/components/atom/Link";
 import type { Story } from "@/src/types/Story.type";
 import { getMediaUrl } from "@/src/lib/story/utils";
 
