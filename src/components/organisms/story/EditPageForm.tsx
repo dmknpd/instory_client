@@ -10,7 +10,7 @@ import {
 } from "@/src/services/validation/story/page.schema";
 import { useUpdatePage, useDeletePage } from "@/src/hooks/usePage";
 import type { Page } from "@/src/types/Story.type";
-import { getMediaUrl } from "@/src/lib/story/utils";
+import { getMediaUrl, getSrcSetUrl } from "@/src/lib/story/utils";
 import { Trash2Icon } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
@@ -51,6 +51,7 @@ export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
   const isPending = isUpdatePending || isDeletePending;
 
   const currentMediaUrl = getMediaUrl(page.media);
+  const currentSrcSet = getSrcSetUrl(page.media);
 
   const onCancel = useCallback(() => {
     form.reset({
@@ -130,6 +131,7 @@ export function EditPageForm({ storyId, page, totalPages }: EditPageFormProps) {
                 <p className="text-sm font-medium">Current Media</p>
                 <ClickableMedia
                   url={currentMediaUrl}
+                  srcSet={currentSrcSet}
                   isVideo={page.media.type === "video"}
                   alt={page.title}
                 />

@@ -5,7 +5,7 @@ export interface Media {
   type: "image" | "video";
   path: string;
   thumbnail: string;
-  srcSet?: { [size: string]: string };
+  srcSet?: string;
 }
 
 export interface Page {
