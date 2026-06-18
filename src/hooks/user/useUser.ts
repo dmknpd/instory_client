@@ -17,11 +17,11 @@ export const userKeys = {
   detail: (id: number) => [...userKeys.all, "detail", id] as const,
 };
 
-export const useUser = (id: number | undefined) => {
+export const useUser = (id: number | undefined, options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: userKeys.detail(id!),
     queryFn: () => userApi.getUser(id!).then((res) => res.data),
-    enabled: !!id,
+    enabled: (options?.enabled ?? true) && !!id,
     ...cacheTime,
   });
 };

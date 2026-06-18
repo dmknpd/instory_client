@@ -3,14 +3,28 @@
 import { useStoriesInfinite } from "@/src/hooks/story/useStory";
 import { StoryList } from "@/src/components/organisms/story/StoryList";
 import { ProfileHeader } from "@/src/components/organisms/user/ProfileHeader";
-import { Loader } from "lucide-react";
+import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
 import { InfiniteScrollSentinel } from "@/src/components/atom/InfiniteScrollSentinel";
 import { useMe } from "@/src/hooks/auth/useAuth";
+import { useUser } from "@/src/hooks/user/useUser";
+import { useParams } from "next/navigation";
 
 export function ProfilePage() {
-  const { user, isPending: isUserLoading } = useMe();
-  const userId = user?.id;
+  const params = useParams<{ id?: string }>();
+  const targetUserId = params.id ? Number(params.id) : undefined;
+
+  const { user: me, isPending: isMeLoading } = useMe();
+  const isOwnProfile = !targetUserId || targetUserId === me?.id;
+
+  const { data: otherUserData, isLoading: isOtherLoading } = useUser(
+    targetUserId,
+    { enabled: !isOwnProfile },
+  );
+
+  const user = isOwnProfile ? me : otherUserData?.data;
+  const isUserLoading = isOwnProfile ? isMeLoading : isOtherLoading;
+  const resolvedUserId = user?.id;
 
   const {
     data,
@@ -19,7 +33,7 @@ export function ProfilePage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useStoriesInfinite({ userId, enabled: !!userId });
+  } = useStoriesInfinite({ userId: resolvedUserId, enabled: !!resolvedUserId });
 
   if (isUserLoading || isLoading) {
     return <Loader />;
@@ -34,7 +48,7 @@ export function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-8">
-      <ProfileHeader user={user} />
+      <ProfileHeader user={user} isOwnProfile={isOwnProfile} />
       <div>
         <StoryList stories={stories} />
         <InfiniteScrollSentinel
