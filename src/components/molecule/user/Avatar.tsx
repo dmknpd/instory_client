@@ -1,5 +1,6 @@
+import { getMediaUrl } from "@/src/lib/story/utils";
+import { API_BASE_URL } from "@/src/services/api/api";
 import { User } from "@/src/types/User.type";
-import Image from "next/image";
 
 interface AvatarProps {
   user: User;
@@ -8,11 +9,13 @@ interface AvatarProps {
 export const Avatar = ({ user }: AvatarProps) => {
   if (!user) return;
 
+  const url = `${API_BASE_URL}/uploads/${user?.avatar}`;
+
   return (
     <div className="w-42 h-42 rounded-full shrink-0 overflow-hidden bg-gray-200">
       {user.avatar ? (
-        <Image
-          src={user.avatar}
+        <img
+          src={url}
           alt={`${user.username}'s avatar`}
           className="w-full h-full object-cover"
         />

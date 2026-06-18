@@ -1,7 +1,7 @@
 "use client";
 
 import { User } from "@/src/types/User.type";
-import { Avatar } from "../../molecule/user/Avatar";
+import { EditableAvatar } from "../../molecule/user/EditableAvatar";
 
 interface ProfileHeaderProps {
   user: User;
@@ -10,7 +10,7 @@ interface ProfileHeaderProps {
 export function ProfileHeader({ user }: ProfileHeaderProps) {
   return (
     <div className="flex gap-8">
-      <Avatar user={user} />
+      <EditableAvatar user={user} />
       <div className="flex flex-col gap-4 max-w-3/4">
         <h1 className="font-bold text-7xl">{user?.username}</h1>
         <div className="flex gap-4 text-4xl">
