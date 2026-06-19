@@ -30,7 +30,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
             {firstPage?.title ?? "Untitled"}
           </h3>
           <p className="text-sm text-gray-300 truncate">
-            {story.pages[0].description}
+            {firstPage?.description}
           </p>
         </div>
       </NavLink>

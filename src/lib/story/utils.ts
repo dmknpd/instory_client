@@ -1,11 +1,25 @@
 import { Media } from "@/src/types/Story.type";
 
-const CLOUDFRONT_URL =
-  process.env.NEXT_PUBLIC_CLOUDFRONT_URL || "http://localhost:3000/uploads";
+const CLOUDFRONT_URL = process.env.NEXT_PUBLIC_CLOUDFRONT_URL;
+
+interface SrcSet {
+  key: string;
+  width: number;
+}
 
 export function getSrcSetUrl(media: Media | undefined): string | undefined {
-  // srcSet now comes from the backend as full CloudFront URLs
-  return media?.srcSet;
+  if (!media?.srcSet) return;
+
+  try {
+    const entries: SrcSet[] = JSON.parse(media.srcSet);
+
+    return entries
+      .map((entry) => `${CLOUDFRONT_URL}/${entry.key} ${entry.width}w`)
+      .join(", ");
+  } catch {
+    console.error("Invalid srcSet format");
+    return;
+  }
 }
 
 export function getMediaUrl(
