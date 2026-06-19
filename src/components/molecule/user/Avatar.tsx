@@ -1,6 +1,7 @@
-import { getMediaUrl } from "@/src/lib/story/utils";
-import { API_BASE_URL } from "@/src/services/api/api";
 import { User } from "@/src/types/User.type";
+
+const CLOUDFRONT_URL =
+  process.env.NEXT_PUBLIC_CLOUDFRONT_URL || "http://localhost:3000/uploads";
 
 interface AvatarProps {
   user: User;
@@ -9,7 +10,7 @@ interface AvatarProps {
 export const Avatar = ({ user }: AvatarProps) => {
   if (!user) return;
 
-  const url = `${API_BASE_URL}/uploads/${user?.avatar}`;
+  const url = `${CLOUDFRONT_URL}/${user?.avatar}`;
 
   return (
     <div className="w-42 h-42 rounded-full shrink-0 overflow-hidden bg-gray-200">

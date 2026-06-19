@@ -1,16 +1,11 @@
-import { API_BASE_URL } from "@/src/services/api/api";
 import { Media } from "@/src/types/Story.type";
 
-export function getSrcSetUrl(media: Media | undefined): string | undefined {
-  if (!media?.srcSet) return;
+const CLOUDFRONT_URL =
+  process.env.NEXT_PUBLIC_CLOUDFRONT_URL || "http://localhost:3000/uploads";
 
-  return media.srcSet
-    .split(", ")
-    .map((entry) => {
-      const [path, descriptor] = entry.split(" ");
-      return `${API_BASE_URL}/uploads/${path} ${descriptor}`;
-    })
-    .join(", ");
+export function getSrcSetUrl(media: Media | undefined): string | undefined {
+  // srcSet now comes from the backend as full CloudFront URLs
+  return media?.srcSet;
 }
 
 export function getMediaUrl(
@@ -19,7 +14,7 @@ export function getMediaUrl(
 ): string | undefined {
   if (!media?.path) return;
 
-  return isThumbnail
-    ? `${API_BASE_URL}/uploads/${media.thumbnail}`
-    : `${API_BASE_URL}/uploads/${media.path}`;
+  const key = isThumbnail ? media.thumbnail : media.path;
+
+  return `${CLOUDFRONT_URL}/${key}`;
 }
