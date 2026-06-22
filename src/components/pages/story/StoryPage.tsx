@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { useParams } from "next/navigation";
 import { useStory } from "@/src/hooks/story/useStory";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
 import { NavLink } from "@/src/components/atom/Link";
-import { StoryMediaViewer } from "@/src/components/organisms/story/StoryMediaViewer";
+import { StoryPageViewer } from "@/src/components/organisms/story/StoryPageViewer";
 import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "@/src/components/molecule/story/ParentStoryLink";
 import { DeleteStoryModal } from "@/src/components/molecule/story/DeleteStoryModal";
@@ -18,7 +17,6 @@ export function StoryPage() {
   const id = Number(params.id);
   const { isAuthor } = useAuthor(id);
   const { data, isLoading, error } = useStory(id);
-  const [currentPageIndex, setCurrentPageIndex] = useState(0);
 
   if (isLoading) {
     return <Loader />;
@@ -40,10 +38,6 @@ export function StoryPage() {
 
   const pages = story.pages ?? [];
   const totalPages = pages.length;
-
-  const goToPage = (index: number) => {
-    setCurrentPageIndex(Math.max(0, Math.min(index, totalPages - 1)));
-  };
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -94,11 +88,7 @@ export function StoryPage() {
       <ParentStoryLink parent={story.parent} />
 
       {/* Page media viewer */}
-      <StoryMediaViewer
-        pages={pages}
-        currentPageIndex={currentPageIndex}
-        onPageChange={goToPage}
-      />
+      <StoryPageViewer pages={pages} />
 
       {/* Children / Replies */}
       {story.children && story.children.length > 0 && (
