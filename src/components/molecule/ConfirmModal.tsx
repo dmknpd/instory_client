@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "../ui/button";
+import { Button } from "@/src/components/ui/button";
 import {
   Dialog,
   DialogTrigger,
@@ -10,7 +10,7 @@ import {
   DialogDescription,
   DialogFooter,
   DialogClose,
-} from "../ui/dialog";
+} from "@/src/components/ui/dialog";
 import type { ReactNode } from "react";
 
 interface ConfirmModalProps {

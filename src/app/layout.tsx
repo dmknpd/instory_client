@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Toaster } from "react-hot-toast";
 import { Poppins } from "next/font/google";
-import "./globals.css";
-import QueryProvider from "../providers/QueryProvider";
+import "@/src/app/globals.css";
+import QueryProvider from "@/src/providers/QueryProvider";
 
 const poppins = Poppins({
   weight: ["400", "500", "700"],

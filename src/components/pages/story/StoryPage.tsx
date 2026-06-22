@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { useStory } from "@/src/hooks/useStory";
-import { Loader } from "../../atom/Loader";
-import { ErrorMessage } from "../../atom/ErrorMessage";
-import { NavLink } from "../../atom/Link";
-import { StoryMediaViewer } from "../../organisms/story/StoryMediaViewer";
+import { useStory } from "@/src/hooks/story/useStory";
+import { Loader } from "@/src/components/atom/Loader";
+import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
+import { NavLink } from "@/src/components/atom/Link";
+import { StoryMediaViewer } from "@/src/components/organisms/story/StoryMediaViewer";
 import { formatDate } from "@/src/lib/utils";
-import { ParentStoryLink } from "../../molecule/story/ParentStoryLink";
-import { DeleteStoryModal } from "../../molecule/story/DeleteStoryModal";
-import { RepliesStoryList } from "../../molecule/story/RepliesStoryList";
-import { useAuthor } from "@/src/hooks/useAuthor";
+import { ParentStoryLink } from "@/src/components/molecule/story/ParentStoryLink";
+import { DeleteStoryModal } from "@/src/components/molecule/story/DeleteStoryModal";
+import { RepliesStoryList } from "@/src/components/molecule/story/RepliesStoryList";
+import { useAuthor } from "@/src/hooks/story/useAuthor";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();

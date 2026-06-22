@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { Loader } from "./Loader";
+import { Loader } from "@/src/components/atom/Loader";
 
 interface InfiniteScrollSentinelProps {
   onIntersect: () => void;

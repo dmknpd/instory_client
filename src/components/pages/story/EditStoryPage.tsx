@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 import { useAuthorGuard } from "@/src/hooks/useAuthorGuard";
-import { Loader } from "../../atom/Loader";
-import { ErrorMessage } from "../../atom/ErrorMessage";
-import { Button } from "../../ui/button";
-import { EditPageForm } from "../../organisms/story/EditPageForm";
-import { AddPageForm } from "../../organisms/story/AddPageForm";
+import { Loader } from "@/src/components/atom/Loader";
+import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
+import { Button } from "@/src/components/ui/button";
+import { EditPageForm } from "@/src/components/organisms/story/EditPageForm";
+import { AddPageForm } from "@/src/components/organisms/story/AddPageForm";
 import { PlusIcon } from "lucide-react";
-import { NavLink } from "../../atom/Link";
+import { NavLink } from "@/src/components/atom/Link";
 
 const PAGE_LIMIT = 7;
 

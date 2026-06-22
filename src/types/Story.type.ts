@@ -1,11 +1,11 @@
-import { User } from "./Uers.type";
+import { User } from "@/src/types/User.type";
 
 export interface Media {
   id: number;
   type: "image" | "video";
   path: string;
-  thumbnail?: string;
-  srcSet?: { [size: string]: string };
+  thumbnail: string;
+  srcSet?: string;
 }
 
 export interface Page {

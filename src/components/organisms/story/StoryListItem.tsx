@@ -1,4 +1,4 @@
-import { NavLink } from "../../atom/Link";
+import { NavLink } from "@/src/components/atom/Link";
 import type { Story } from "@/src/types/Story.type";
 import { getMediaUrl } from "@/src/lib/story/utils";
 
@@ -8,7 +8,7 @@ interface StoryListItemProps {
 
 export function StoryListItem({ story }: StoryListItemProps) {
   const firstPage = story.pages[0];
-  const imageUrl = getMediaUrl(firstPage?.media);
+  const imageUrl = getMediaUrl(firstPage?.media, true);
 
   return (
     <li className="mb-4 break-inside-avoid inline-block w-full group grayscale-50 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
@@ -30,10 +30,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
             {firstPage?.title ?? "Untitled"}
           </h3>
           <p className="text-sm text-gray-300 truncate">
-            {story.pages[0].description}
-          </p>
-          <p className="text-sm text-gray-300 truncate">
-            by {story.author.username}
+            {firstPage?.description}
           </p>
         </div>
       </NavLink>

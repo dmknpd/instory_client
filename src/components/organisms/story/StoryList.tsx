@@ -1,5 +1,5 @@
 import type { Story } from "@/src/types/Story.type";
-import { StoryListItem } from "./StoryListItem";
+import { StoryListItem } from "@/src/components/organisms/story/StoryListItem";
 
 interface StoryListProps {
   stories: Story[];

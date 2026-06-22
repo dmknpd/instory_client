@@ -1,7 +1,7 @@
 "use client";
 
-import { useMe } from "./useAuth";
-import { useStory } from "./useStory";
+import { useMe } from "@/src/hooks/auth/useAuth";
+import { useStory } from "@/src/hooks/story/useStory";
 
 export function useAuthor(storyId: number) {
   const { user, isPending: isUserPending } = useMe();

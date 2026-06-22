@@ -10,7 +10,7 @@ import {
   createStoryPageFormSchema,
   type StoryPageFormData,
 } from "@/src/services/validation/story/page.schema";
-import { useCreatePage } from "@/src/hooks/useStory";
+import { useCreatePage } from "@/src/hooks/story/useStory";
 import { Button } from "@/src/components/ui/button";
 import {
   Card,
@@ -47,17 +47,6 @@ export function AddPageForm({
   });
 
   const errors = form.formState.errors;
-  const watchedMedia = form.watch("media");
-
-  const onFileSelect = useCallback(
-    (file: File | null) => {
-      form.setValue("media", file, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    },
-    [form],
-  );
 
   const onSubmit = useCallback(
     (data: StoryPageFormData) => {
@@ -98,11 +87,11 @@ export function AddPageForm({
 
             {/* Media Upload */}
             <MediaUploadField
+              control={form.control}
+              name="media"
               id="new-page-file"
               label="Media"
               error={errors.media?.message}
-              selectedFile={watchedMedia ?? null}
-              onFileSelect={onFileSelect}
             />
 
             {/* Actions */}

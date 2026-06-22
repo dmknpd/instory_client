@@ -3,10 +3,11 @@
 import { useRef, useState, useCallback, useEffect } from "react";
 import { ExpandIcon, FileImageIcon } from "lucide-react";
 import { cn } from "@/src/lib/utils";
-import { MediaViewer } from "./MediaViewer";
+import { MediaViewer } from "@/src/components/organisms/MediaViewer";
 
 interface ClickableMediaProps {
   url?: string;
+  srcSet?: string;
   file?: File;
   isVideo: boolean;
   alt?: string;
@@ -22,6 +23,7 @@ interface ClickableMediaProps {
  */
 export function ClickableMedia({
   url,
+  srcSet,
   file,
   isVideo,
   alt,
@@ -110,6 +112,7 @@ export function ClickableMedia({
           >
             <img
               src={displayUrl}
+              srcSet={srcSet}
               alt={alt ?? file?.name ?? "Media"}
               className="w-full h-full max-h-[70vh] object-contain"
             />

@@ -1,46 +1,58 @@
 "use client";
 
 import type { ReactNode } from "react";
+import {
+  Controller,
+  type Control,
+  type FieldValues,
+  type Path,
+} from "react-hook-form";
 import { FileField } from "@/src/components/molecule/FileField";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
 
-export interface MediaUploadFieldProps {
+export interface MediaUploadFieldProps<T extends FieldValues> {
+  control: Control<T>;
+  name: Path<T>;
   id: string;
   label: string | ReactNode;
   accept?: string;
   error?: string;
-  selectedFile: File | null;
-  onFileSelect: (file: File | null) => void;
 }
 
 /**
  * File input with instant inline preview.
- * Composes FileField + ClickableMedia for the common "upload → preview" pattern.
+ * Wraps Controller + FileField + ClickableMedia for the common "upload → preview" pattern.
  */
-export function MediaUploadField({
+export function MediaUploadField<T extends FieldValues>({
+  control,
+  name,
   id,
   label,
   accept = "image/*,video/*",
   error,
-  selectedFile,
-  onFileSelect,
-}: MediaUploadFieldProps) {
+}: MediaUploadFieldProps<T>) {
   return (
-    <>
-      <FileField
-        id={id}
-        label={label}
-        accept={accept}
-        error={error}
-        onFileSelect={onFileSelect}
-      />
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => (
+        <>
+          <FileField
+            id={id}
+            label={label}
+            accept={accept}
+            error={error ?? fieldState.error?.message}
+            onFileSelect={(file) => field.onChange(file)}
+          />
 
-      {selectedFile && (
-        <ClickableMedia
-          file={selectedFile}
-          isVideo={selectedFile.type.startsWith("video/")}
-        />
+          {field.value && (
+            <ClickableMedia
+              file={field.value as File}
+              isVideo={(field.value as File).type.startsWith("video/")}
+            />
+          )}
+        </>
       )}
-    </>
+    />
   );
 }

@@ -5,6 +5,7 @@ import { XIcon } from "lucide-react";
 
 interface MediaViewerProps {
   url: string;
+  srcSet?: string;
   onClose: (currentTime?: number) => void;
   isVideo: boolean;
   alt?: string;
@@ -13,6 +14,7 @@ interface MediaViewerProps {
 
 export function MediaViewer({
   url,
+  srcSet,
   onClose,
   isVideo,
   alt,
@@ -82,6 +84,7 @@ export function MediaViewer({
         ) : (
           <img
             src={url}
+            srcSet={srcSet}
             alt={alt ?? "Media"}
             className="max-w-full max-h-[90vh] rounded-lg object-contain"
           />

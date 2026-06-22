@@ -1,4 +1,4 @@
-import { LoginForm } from "../../organisms/auth/LoginForm";
+import { LoginForm } from "@/src/components/organisms/auth/LoginForm";
 
 export function LoginPage() {
   return (

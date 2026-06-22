@@ -22,7 +22,7 @@ import {
   createStoryFormSchema,
   type CreateStoryFormDataWithFiles,
 } from "@/src/services/validation/story/story.schema";
-import { useCreateStory } from "@/src/hooks/useStory";
+import { useCreateStory } from "@/src/hooks/story/useStory";
 
 const PAGE_LIMIT = 7;
 
@@ -56,7 +56,6 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
   });
 
   const errors = form.formState.errors;
-  const watchedPages = form.watch("pages");
 
   const addPage = useCallback(() => {
     if (fields.length >= PAGE_LIMIT) return;
@@ -69,16 +68,6 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
       remove(index);
     },
     [remove, fields.length],
-  );
-
-  const onFileSelect = useCallback(
-    (index: number, file: File | null) => {
-      form.setValue(`pages.${index}.media`, file, {
-        shouldValidate: true,
-        shouldDirty: true,
-      });
-    },
-    [form],
   );
 
   const onSubmit = useCallback(
@@ -167,11 +156,11 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
 
                 {/* Media Upload */}
                 <MediaUploadField
+                  control={form.control}
+                  name={`pages.${index}.media`}
                   id={`page-${index}-file`}
                   label="Media"
                   error={errors.pages?.[index]?.media?.message}
-                  selectedFile={watchedPages?.[index]?.media ?? null}
-                  onFileSelect={(file) => onFileSelect(index, file)}
                 />
               </CardContent>
             </Card>

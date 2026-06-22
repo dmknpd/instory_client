@@ -11,8 +11,8 @@ import {
 } from "@/src/components/ui/card";
 import { Field, FieldGroup } from "@/src/components/ui/field";
 
-import { FormField } from "../../molecule/FormField";
-import { useResetPassword } from "@/src/hooks/useAuth";
+import { FormField } from "@/src/components/molecule/FormField";
+import { useResetPassword } from "@/src/hooks/auth/useAuth";
 import {
   ResetPasswordFormData,
   resetPasswordSchema,

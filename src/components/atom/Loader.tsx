@@ -1,4 +1,4 @@
-import { Spinner } from "../ui/spinner";
+import { Spinner } from "@/src/components/ui/spinner";
 
 interface LoaderProps {
   size?: number;

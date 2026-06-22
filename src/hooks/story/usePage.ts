@@ -1,10 +1,10 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { pageApi } from "../services/api/story/page.api";
-import { storyKeys } from "./useStory";
+import { pageApi } from "@/src/services/api/story/page.api";
+import { storyKeys } from "@/src/hooks/story/useStory";
 import toast from "react-hot-toast";
-import { UpdateStoryPageFormData } from "../services/validation/story/page.schema";
+import { UpdateStoryPageFormData } from "@/src/services/validation/story/page.schema";
 
 export const useDeletePage = () => {
   const queryClient = useQueryClient();
