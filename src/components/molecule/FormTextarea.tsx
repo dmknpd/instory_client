@@ -12,9 +12,12 @@ import { Textarea } from "@/src/components/ui/textarea";
 type FormTextareaProps<T extends FieldValues> = {
   control: Control<T>;
   name: Path<T>;
-  label: string;
+  label?: string;
   placeholder?: string;
   rows?: number;
+  className?: string;
+  autoFocus?: boolean;
+  onKeyDown?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 };
 
 export function FormTextarea<T extends FieldValues>({
@@ -23,6 +26,9 @@ export function FormTextarea<T extends FieldValues>({
   label,
   placeholder,
   rows = 3,
+  className,
+  autoFocus,
+  onKeyDown,
 }: FormTextareaProps<T>) {
   return (
     <Controller
@@ -31,16 +37,18 @@ export function FormTextarea<T extends FieldValues>({
       render={({ field, fieldState }) => (
         <Field
           data-invalid={fieldState.invalid}
-          className="flex flex-col gap-2"
+          className={className}
         >
-          <FieldLabel htmlFor={name}>{label}</FieldLabel>
+          {label && <FieldLabel htmlFor={name}>{label}</FieldLabel>}
 
           <Textarea
             {...field}
             id={name}
             placeholder={placeholder}
             rows={rows}
+            autoFocus={autoFocus}
             aria-invalid={fieldState.invalid}
+            onKeyDown={onKeyDown}
           />
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

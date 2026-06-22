@@ -1,28 +1,42 @@
-import { Trash2Icon } from "lucide-react";
+import { useState } from "react";
+import { PencilIcon, Trash2Icon } from "lucide-react";
 import { formatDate } from "@/src/lib/utils";
 import type { Comment } from "@/src/types/Story.type";
 import { Avatar } from "../user/Avatar";
 import { Button } from "../../ui/button";
+import { EditCommentForm } from "./EditCommentForm";
 
 interface CommentsListItemProps {
   comment: Comment;
   currentUserId?: number;
+  onUpdate?: (commentId: number, content: string) => void;
   onDelete?: (commentId: number) => void;
 }
 
 export function CommentsListItem({
   comment,
   currentUserId,
+  onUpdate,
   onDelete,
 }: CommentsListItemProps) {
   const isOwn = currentUserId != null && currentUserId === comment.user.id;
+  const [isEditing, setIsEditing] = useState(false);
+
+  const handleSave = (content: string) => {
+    onUpdate?.(comment.id, content);
+    setIsEditing(false);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+  };
 
   return (
     <div className="rounded-lg border bg-muted/40 p-3 flex gap-3 group">
       {/* Avatar */}
       <Avatar user={comment.user} size={14} />
 
-      {/* Content */}
+      {/* Content / Edit mode */}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="text-sm font-semibold">{comment.user.username}</span>
@@ -30,19 +44,44 @@ export function CommentsListItem({
             {formatDate(comment.createdAt)}
           </span>
         </div>
-        <p className="text-sm mt-1 break-words">{comment.content}</p>
+
+        {isEditing ? (
+          <EditCommentForm
+            initialValue={comment.content}
+            onSave={handleSave}
+            onCancel={handleCancelEdit}
+          />
+        ) : (
+          <p className="text-sm mt-1 break-words">{comment.content}</p>
+        )}
       </div>
 
-      {/* Delete button — visible on hover for own comments */}
-      {isOwn && onDelete && (
-        <Button
-          variant={"ghost"}
-          onClick={() => onDelete(comment.id)}
-          className="shrink-0 self-start p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-          title="Delete comment"
-        >
-          <Trash2Icon className="size-4" />
-        </Button>
+      {/* Action buttons — visible on hover for own comments */}
+      {isOwn && !isEditing && (
+        <div className="shrink-0 flex items-start gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+          {onUpdate && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsEditing(true)}
+              className="size-7 text-muted-foreground hover:text-foreground"
+              title="Edit comment"
+            >
+              <PencilIcon className="size-3.5" />
+            </Button>
+          )}
+          {onDelete && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => onDelete(comment.id)}
+              className="size-7 text-muted-foreground hover:text-destructive"
+              title="Delete comment"
+            >
+              <Trash2Icon className="size-3.5" />
+            </Button>
+          )}
+        </div>
       )}
     </div>
   );
