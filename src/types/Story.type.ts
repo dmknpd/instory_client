@@ -22,7 +22,6 @@ export interface Page {
   description?: string;
   order: number;
   media: Media;
-  comments?: Comment[];
 }
 
 export interface Story {

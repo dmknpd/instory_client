@@ -1,9 +1,62 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQueryClient,
+  useInfiniteQuery,
+} from "@tanstack/react-query";
 import { commentApi } from "@/src/services/api/story/comment.api";
-import { storyKeys } from "@/src/hooks/story/useStory";
 import toast from "react-hot-toast";
+
+const cacheTime = {
+  staleTime: 1000 * 60 * 5, // 5min
+  gcTime: 1000 * 60 * 10,
+};
+
+export const commentKeys = {
+  all: ["comment"] as const,
+  byPage: (storyId: number, pageId: number) =>
+    [...commentKeys.all, "byPage", storyId, pageId] as const,
+};
+
+// --- Infinite query for comments ---
+
+export interface UseCommentsInfiniteParams {
+  storyId: number;
+  pageId: number;
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  enabled?: boolean;
+}
+
+export const useCommentsInfinite = ({
+  storyId,
+  pageId,
+  limit = 10,
+  sortDir = "ASC",
+  enabled,
+}: UseCommentsInfiniteParams) => {
+  return useInfiniteQuery({
+    queryKey: [...commentKeys.byPage(storyId, pageId), { limit, sortDir }],
+    queryFn: ({ pageParam }) =>
+      commentApi.getCommentsByPageId(
+        storyId,
+        pageId,
+        pageParam,
+        limit,
+        sortDir,
+      ),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      const { page, totalPages } = lastPage.pagination;
+      return page < totalPages ? page + 1 : undefined;
+    },
+    ...cacheTime,
+    enabled: (enabled ?? true) && !!storyId && !!pageId,
+  });
+};
+
+// --- Mutations ---
 
 export const useCreateComment = () => {
   const queryClient = useQueryClient();
@@ -20,7 +73,7 @@ export const useCreateComment = () => {
     }) => commentApi.createComment(storyId, pageId, content),
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({
-        queryKey: storyKeys.detail(variables.storyId),
+        queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
       toast.success(data.data.message);
     },
@@ -48,7 +101,7 @@ export const useUpdateComment = () => {
     }) => commentApi.updateComment(storyId, pageId, commentId, content),
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({
-        queryKey: storyKeys.detail(variables.storyId),
+        queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
       toast.success(data.data.message);
     },
@@ -74,7 +127,7 @@ export const useDeleteComment = () => {
     }) => commentApi.deleteComment(storyId, pageId, commentId),
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({
-        queryKey: storyKeys.detail(variables.storyId),
+        queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
       toast.success(data.data.message);
     },
