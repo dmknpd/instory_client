@@ -37,7 +37,6 @@ export function StoryPage() {
   }
 
   const pages = story.pages ?? [];
-  const totalPages = pages.length;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -87,7 +86,7 @@ export function StoryPage() {
       {/* Parent story link */}
       <ParentStoryLink parent={story.parent} />
 
-      {/* Page media viewer */}
+      {/* Page viewer */}
       <StoryPageViewer pages={pages} />
 
       {/* Children / Replies */}
@@ -97,17 +96,6 @@ export function StoryPage() {
           isLoading={isLoading}
         />
       )}
-
-      {/* Story info footer */}
-      <div className="text-xs text-muted-foreground text-center pt-2 pb-4">
-        {totalPages > 0 && (
-          <span>
-            {totalPages} page{totalPages !== 1 ? "s" : ""}
-          </span>
-        )}
-        <span className="mx-2">&middot;</span>
-        <span>Updated {formatDate(story.updatedAt)}</span>
-      </div>
     </div>
   );
 }

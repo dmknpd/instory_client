@@ -8,12 +8,21 @@ export interface Media {
   srcSet?: string;
 }
 
+export interface Comment {
+  id: number;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+  user: User;
+}
+
 export interface Page {
   id: number;
   title: string;
   description?: string;
   order: number;
   media: Media;
+  comments?: Comment[];
 }
 
 export interface Story {
