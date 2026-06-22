@@ -87,7 +87,7 @@ export function StoryPage() {
       <ParentStoryLink parent={story.parent} />
 
       {/* Page viewer */}
-      <StoryPageViewer pages={pages} />
+      <StoryPageViewer storyId={story.id} pages={pages} />
 
       {/* Children / Replies */}
       {story.children && story.children.length > 0 && (

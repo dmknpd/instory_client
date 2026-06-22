@@ -6,10 +6,11 @@ import { CommentsList } from "@/src/components/molecule/story/CommentsList";
 import type { Page } from "@/src/types/Story.type";
 
 interface StoryPageViewerProps {
+  storyId: number;
   pages: Page[];
 }
 
-export function StoryPageViewer({ pages }: StoryPageViewerProps) {
+export function StoryPageViewer({ storyId, pages }: StoryPageViewerProps) {
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
   const totalPages = pages.length;
   const currentPage = pages[currentPageIndex];
@@ -25,7 +26,9 @@ export function StoryPageViewer({ pages }: StoryPageViewerProps) {
         currentPageIndex={currentPageIndex}
         onPageChange={goToPage}
       />
-      <CommentsList comments={currentPage?.comments} />
+      {currentPage && (
+        <CommentsList storyId={storyId} pageId={currentPage.id} />
+      )}
     </div>
   );
 }
