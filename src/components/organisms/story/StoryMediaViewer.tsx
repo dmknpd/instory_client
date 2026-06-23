@@ -9,7 +9,7 @@ import {
 } from "@/src/components/ui/card";
 import { ChevronLeftIcon, ChevronRightIcon, FileImageIcon } from "lucide-react";
 import type { Page } from "@/src/types/Story.type";
-import { getMediaUrl, getSrcSetUrl } from "@/src/lib/story/utils";
+import { buildPublicUrl, buildSrcSet } from "@/src/lib/story/utils";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
 
 interface StoryMediaViewerProps {
@@ -25,8 +25,8 @@ export function StoryMediaViewer({
 }: StoryMediaViewerProps) {
   const totalPages = pages.length;
   const currentPage = pages[currentPageIndex];
-  const mediaUrl = getMediaUrl(currentPage?.media);
-  const srcSet = getSrcSetUrl(currentPage?.media);
+  const mediaUrl = buildPublicUrl(currentPage?.media.path);
+  const srcSet = buildSrcSet(currentPage?.media?.srcSet);
   const isVideo = currentPage?.media?.type === "video";
 
   if (totalPages === 0) {

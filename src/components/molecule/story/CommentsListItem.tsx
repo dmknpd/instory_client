@@ -34,7 +34,7 @@ export function CommentsListItem({
   return (
     <div className="rounded-lg border bg-muted/40 p-3 flex gap-3 group">
       {/* Avatar */}
-      <Avatar user={comment.user} size={14} />
+      <Avatar user={comment.user} size={48} />
 
       {/* Content / Edit mode */}
       <div className="min-w-0 flex-1">

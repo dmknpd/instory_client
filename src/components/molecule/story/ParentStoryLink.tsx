@@ -1,5 +1,5 @@
 import { Story } from "@/src/types/Story.type";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 
 interface ParentStoryLinkProps {
   parent?: Story | null;

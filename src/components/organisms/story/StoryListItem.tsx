@@ -1,6 +1,6 @@
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 import type { Story } from "@/src/types/Story.type";
-import { getMediaUrl } from "@/src/lib/story/utils";
+import { buildPublicUrl } from "@/src/lib/story/utils";
 
 interface StoryListItemProps {
   story: Story;
@@ -8,7 +8,7 @@ interface StoryListItemProps {
 
 export function StoryListItem({ story }: StoryListItemProps) {
   const firstPage = story.pages[0];
-  const imageUrl = getMediaUrl(firstPage?.media, true);
+  const imageUrl = buildPublicUrl(firstPage?.media.thumbnail);
 
   return (
     <li className="mb-4 break-inside-avoid inline-block w-full group grayscale-50 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">

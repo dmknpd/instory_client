@@ -1,6 +1,6 @@
 "use client";
 
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 import { LogoutButton } from "@/src/components/atom/LogoutButton";
 import { useMe } from "@/src/hooks/auth/useAuth";
 

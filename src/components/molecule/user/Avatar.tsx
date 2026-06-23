@@ -1,26 +1,27 @@
+import { buildPublicUrl } from "@/src/lib/story/utils";
 import { User } from "@/src/types/User.type";
-
-const CLOUDFRONT_URL =
-  process.env.NEXT_PUBLIC_CLOUDFRONT_URL || "http://localhost:3000/uploads";
+import Image from "next/image";
 
 interface AvatarProps {
   user: User;
   size?: number;
 }
 
-export const Avatar = ({ user, size = 42 }: AvatarProps) => {
+export const Avatar = ({ user, size = 168 }: AvatarProps) => {
   if (!user) return;
 
-  const url = `${CLOUDFRONT_URL}/${user?.avatar}`;
+  const url = buildPublicUrl(user.avatar);
 
   return (
     <div
-      className={`size-${size} rounded-full shrink-0 overflow-hidden bg-gray-200`}
+      style={{ width: size, height: size }}
+      className={`size-${size} relative rounded-full shrink-0 overflow-hidden bg-gray-200`}
     >
-      {user.avatar ? (
-        <img
+      {url ? (
+        <Image
           src={url}
           alt={`${user.username}'s avatar`}
+          fill
           className="w-full h-full object-cover"
         />
       ) : (
@@ -29,7 +30,7 @@ export const Avatar = ({ user, size = 42 }: AvatarProps) => {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            style={{ width: size * 2, height: size * 2 }}
+            style={{ width: size * 0.6, height: size * 0.6 }}
           >
             <path
               fillRule="evenodd"

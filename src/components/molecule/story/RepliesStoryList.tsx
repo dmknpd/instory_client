@@ -1,5 +1,5 @@
 import { RelatedStoryPreview } from "@/src/components/molecule/story/RelatedStoryPreview";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 import { Story } from "@/src/types/Story.type";
 
 interface RepliesStoryListProps {

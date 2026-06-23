@@ -9,7 +9,7 @@ import { Button } from "@/src/components/ui/button";
 import { EditPageForm } from "@/src/components/organisms/story/EditPageForm";
 import { AddPageForm } from "@/src/components/organisms/story/AddPageForm";
 import { PlusIcon } from "lucide-react";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 
 const PAGE_LIMIT = 7;
 

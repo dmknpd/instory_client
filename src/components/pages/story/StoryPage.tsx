@@ -4,7 +4,7 @@ import { useParams } from "next/navigation";
 import { useStory } from "@/src/hooks/story/useStory";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 import { StoryPageViewer } from "@/src/components/organisms/story/StoryPageViewer";
 import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "@/src/components/molecule/story/ParentStoryLink";
