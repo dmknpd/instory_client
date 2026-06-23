@@ -6,26 +6,14 @@ import { ProfileHeader } from "@/src/components/organisms/user/ProfileHeader";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
 import { InfiniteScrollSentinel } from "@/src/components/atom/InfiniteScrollSentinel";
-import { useMe } from "@/src/hooks/auth/useAuth";
-import { useUser } from "@/src/hooks/user/useUser";
-import { useParams } from "next/navigation";
+import { User } from "@/src/types/User.type";
 
-export function ProfilePage() {
-  const params = useParams<{ id?: string }>();
-  const targetUserId = params.id ? Number(params.id) : undefined;
+interface UserProfileProps {
+  user: User;
+  isOwnProfile: boolean;
+}
 
-  const { user: me, isPending: isMeLoading } = useMe();
-  const isOwnProfile = !targetUserId || targetUserId === me?.id;
-
-  const { data: otherUserData, isLoading: isOtherLoading } = useUser(
-    targetUserId,
-    { enabled: !isOwnProfile },
-  );
-
-  const user = isOwnProfile ? me : otherUserData?.data;
-  const isUserLoading = isOwnProfile ? isMeLoading : isOtherLoading;
-  const resolvedUserId = user?.id;
-
+export function UserProfile({ user, isOwnProfile }: UserProfileProps) {
   const {
     data,
     isLoading,
@@ -33,13 +21,13 @@ export function ProfilePage() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useStoriesInfinite({ userId: resolvedUserId, enabled: !!resolvedUserId });
+  } = useStoriesInfinite({ userId: user.id, enabled: true });
 
-  if (isUserLoading || isLoading) {
+  if (isLoading) {
     return <Loader />;
   }
 
-  if (error || !user) {
+  if (error) {
     return <ErrorMessage />;
   }
 
