@@ -1,8 +1,8 @@
 "use client";
 
 import { MessageSquareTextIcon } from "lucide-react";
-import { CommentsListItem } from "@/src/components/molecule/story/CommentsListItem";
-import { CreateCommentForm } from "@/src/components/molecule/story/CreateCommentForm";
+import { CommentsListItem } from "@/src/components/molecule/story/comment/CommentsListItem";
+import { CreateCommentForm } from "@/src/components/molecule/story/comment/CreateCommentForm";
 import { InfiniteScrollSentinel } from "@/src/components/atom/InfiniteScrollSentinel";
 import {
   useCommentsInfinite,
@@ -11,7 +11,7 @@ import {
   useDeleteComment,
 } from "@/src/hooks/story/useComment";
 import { useMe } from "@/src/hooks/auth/useAuth";
-import { Loader } from "../../atom/Loader";
+import { Loader } from "../../../atom/Loader";
 
 interface CommentsListProps {
   storyId: number;
@@ -68,9 +68,7 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
 
   return (
     <div>
-      <h3 className="text-lg font-semibold mb-3">
-        Comments ({total})
-      </h3>
+      <h3 className="text-lg font-semibold mb-3">Comments ({total})</h3>
 
       {/* Comment list */}
       {comments.length > 0 && (

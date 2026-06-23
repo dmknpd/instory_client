@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { StoryMediaViewer } from "@/src/components/organisms/story/StoryMediaViewer";
-import { CommentsList } from "@/src/components/molecule/story/CommentsList";
+import { CommentsList } from "@/src/components/molecule/story/comment/CommentsList";
 import type { Page } from "@/src/types/Story.type";
 
 interface StoryPageViewerProps {

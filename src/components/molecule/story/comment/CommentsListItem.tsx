@@ -2,8 +2,8 @@ import { useState } from "react";
 import { PencilIcon, Trash2Icon } from "lucide-react";
 import { formatDate } from "@/src/lib/utils";
 import type { Comment } from "@/src/types/Story.type";
-import { Avatar } from "../user/Avatar";
-import { Button } from "../../ui/button";
+import { Avatar } from "../../user/Avatar";
+import { Button } from "../../../ui/button";
 import { EditCommentForm } from "./EditCommentForm";
 
 interface CommentsListItemProps {
