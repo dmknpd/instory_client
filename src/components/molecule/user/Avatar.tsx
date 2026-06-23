@@ -5,15 +5,18 @@ const CLOUDFRONT_URL =
 
 interface AvatarProps {
   user: User;
+  size?: number;
 }
 
-export const Avatar = ({ user }: AvatarProps) => {
+export const Avatar = ({ user, size = 42 }: AvatarProps) => {
   if (!user) return;
 
   const url = `${CLOUDFRONT_URL}/${user?.avatar}`;
 
   return (
-    <div className="w-42 h-42 rounded-full shrink-0 overflow-hidden bg-gray-200">
+    <div
+      className={`size-${size} rounded-full shrink-0 overflow-hidden bg-gray-200`}
+    >
       {user.avatar ? (
         <img
           src={url}
@@ -26,7 +29,7 @@ export const Avatar = ({ user }: AvatarProps) => {
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="currentColor"
-            className="w-16 h-16"
+            style={{ width: size * 2, height: size * 2 }}
           >
             <path
               fillRule="evenodd"
