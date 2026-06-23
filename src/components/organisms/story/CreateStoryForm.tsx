@@ -1,192 +1,55 @@
 "use client";
 
 import { useCallback } from "react";
-import { useFieldArray, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { handleApiError } from "@/src/lib/utils";
-import { PlusIcon, Trash2Icon } from "lucide-react";
 
-import { Button } from "@/src/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/src/components/ui/card";
-import { FieldGroup } from "@/src/components/ui/field";
-import { FormField } from "@/src/components/molecule/FormField";
-import { FormTextarea } from "@/src/components/molecule/FormTextarea";
-import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
-import {
-  createStoryFormSchema,
-  type CreateStoryFormDataWithFiles,
-} from "@/src/services/validation/story/story.schema";
+import { StoryForm, type StoryPageEntry, type StoryFormValues } from "./StoryForm";
 import { useCreateStory } from "@/src/hooks/story/useStory";
-
-const PAGE_LIMIT = 7;
-
-const createDefaultPage =
-  (): CreateStoryFormDataWithFiles["pages"][number] => ({
-    title: "",
-    description: "",
-    order: 1,
-    media: null,
-  });
 
 interface CreateStoryFormProps {
   parentId?: number;
 }
 
+const defaultPage = (): StoryPageEntry => ({
+  title: "",
+  description: "",
+  order: 1,
+});
+
 export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
   const router = useRouter();
   const { mutate: createStory, isPending } = useCreateStory();
 
-  const form = useForm<CreateStoryFormDataWithFiles>({
-    resolver: zodResolver(createStoryFormSchema),
-    defaultValues: {
-      pages: [createDefaultPage()],
-      isDraft: false,
-    },
-  });
-
-  const { fields, append, remove } = useFieldArray({
-    control: form.control,
-    name: "pages",
-  });
-
-  const errors = form.formState.errors;
-
-  const addPage = useCallback(() => {
-    if (fields.length >= PAGE_LIMIT) return;
-    append(createDefaultPage());
-  }, [append, fields.length]);
-
-  const removePage = useCallback(
-    (index: number) => {
-      if (fields.length <= 1) return;
-      remove(index);
-    },
-    [remove, fields.length],
-  );
-
   const onSubmit = useCallback(
-    (data: CreateStoryFormDataWithFiles) => {
+    (data: StoryFormValues) => {
       const ordered = data.pages.map((page, i) => ({
         ...page,
         order: i + 1,
       }));
 
       createStory(
-        { ...data, pages: ordered, parentId },
+        { pages: ordered, isDraft: data.isDraft ?? false, parentId },
         {
-          onSuccess: () => router.push(parentId ? `/stories/${parentId}` : "/"),
+          onSuccess: () =>
+            router.push(parentId ? `/stories/${parentId}` : "/"),
           onError: (error) =>
-            handleApiError(error, form, "Failed to create story"),
+            handleApiError(error, undefined, "Failed to create story"),
         },
       );
     },
-    [createStory, form, parentId, router],
-  );
-
-  const submitWithDraft = useCallback(
-    (draft: boolean) => {
-      form.setValue("isDraft", draft);
-      form.handleSubmit(onSubmit)();
-    },
-    [form, onSubmit],
+    [createStory, parentId, router],
   );
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
-      <FieldGroup>
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Pages</h2>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={addPage}
-              disabled={fields.length >= PAGE_LIMIT}
-            >
-              <PlusIcon className="size-4" />
-              Add Page
-            </Button>
-          </div>
-
-          {errors.pages?.root && (
-            <p className="text-destructive text-sm">
-              {errors.pages.root.message}
-            </p>
-          )}
-
-          {fields.map((field, index) => (
-            <Card key={field.id} className="pb-8">
-              <CardHeader className="flex flex-row items-center justify-between gap-4">
-                <CardTitle className="text-base">Page {index + 1}</CardTitle>
-                {fields.length > 1 && (
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon-sm"
-                    onClick={() => removePage(index)}
-                    aria-label={`Remove page ${index + 1}`}
-                  >
-                    <Trash2Icon className="size-4 text-destructive" />
-                  </Button>
-                )}
-              </CardHeader>
-              <CardContent className="space-y-4">
-                {/* Title */}
-                <FormField
-                  control={form.control}
-                  name={`pages.${index}.title`}
-                  label="Title"
-                />
-
-                {/* Description */}
-                <FormTextarea
-                  control={form.control}
-                  name={`pages.${index}.description`}
-                  label="Description (optional)"
-                  placeholder="Enter page description"
-                  rows={3}
-                />
-
-                {/* Media Upload */}
-                <MediaUploadField
-                  control={form.control}
-                  name={`pages.${index}.media`}
-                  id={`page-${index}-file`}
-                  label="Media"
-                  error={errors.pages?.[index]?.media?.message}
-                />
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4 pt-4">
-          <Button type="button" variant="outline" onClick={() => router.back()}>
-            Cancel
-          </Button>
-
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => submitWithDraft(true)}
-            isLoading={isPending}
-            className="ml-auto"
-          >
-            Save as Draft
-          </Button>
-
-          <Button type="submit" isLoading={isPending}>
-            Create Story
-          </Button>
-        </div>
-      </FieldGroup>
-    </form>
+    <StoryForm
+      mode="create"
+      defaultPages={[defaultPage()]}
+      submitLabel="Create Story"
+      isPending={isPending}
+      showDraftButton
+      onSubmit={onSubmit}
+      onCancel={() => router.back()}
+    />
   );
 }

@@ -7,9 +7,8 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { storyApi } from "@/src/services/api/story/story.api";
-import { CreateStoryFormDataWithFiles } from "@/src/services/validation/story/story.schema";
+import { CreateStoryFormDataWithFiles, EditStoryFormData } from "@/src/services/validation/story/story.schema";
 import toast from "react-hot-toast";
-import { StoryPageFormData } from "@/src/services/validation/story/page.schema";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 5, //5min
@@ -61,44 +60,6 @@ export const useCreateStory = () => {
     },
     onError: (error) => {
       console.error("Create story error:", error);
-    },
-  });
-};
-
-export const useCreatePage = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({
-      storyId,
-      data,
-    }: {
-      storyId: number;
-      data: StoryPageFormData;
-    }) => {
-      const formData = new FormData();
-
-      formData.append("title", data.title);
-      if (data.description) {
-        formData.append("description", data.description);
-      }
-      formData.append("order", String(data.order));
-      if (data.media) {
-        formData.append("media", data.media);
-      }
-
-      return storyApi.createStoryPage(storyId, formData);
-    },
-    onSuccess: (data, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: storyKeys.detail(variables.storyId),
-      });
-      queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success(data.data.message);
-    },
-    onError: (error) => {
-      console.error("Create page error:", error);
-      toast.error("Failed to create page");
     },
   });
 };
@@ -178,6 +139,50 @@ export const useDeleteStory = () => {
     onError: (error) => {
       console.error("Delete story error:", error);
       toast.error("Failed to delete story");
+    },
+  });
+};
+
+export const useUpdateStory = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      data,
+    }: {
+      id: number;
+      data: EditStoryFormData;
+    }) => {
+      const formData = new FormData();
+
+      const pagesPayload = data.pages.map((page, i) => ({
+        id: page.id,
+        title: page.title,
+        description: page.description || undefined,
+        order: i + 1,
+        replaceMedia: page.media !== null,
+      }));
+
+      formData.append("pages", JSON.stringify(pagesPayload));
+
+      data.pages.forEach((page) => {
+        if (page.media) {
+          formData.append("media", page.media);
+        }
+      });
+
+      return storyApi.updateStory(id, formData);
+    },
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: storyKeys.detail(variables.id),
+      });
+      queryClient.invalidateQueries({ queryKey: storyKeys.all });
+      toast.success("Story updated successfully");
+    },
+    onError: (error) => {
+      console.error("Update story error:", error);
     },
   });
 };
