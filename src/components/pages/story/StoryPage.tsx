@@ -8,6 +8,7 @@ import { NavLink } from "@/src/components/atom/NavLink";
 import { StoryPageViewer } from "@/src/components/organisms/story/StoryPageViewer";
 import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "@/src/components/molecule/story/ParentStoryLink";
+import { LikeButton } from "@/src/components/molecule/story/LikeButton";
 import { DeleteStoryModal } from "@/src/components/molecule/story/DeleteStoryModal";
 import { RepliesStoryList } from "@/src/components/molecule/story/RepliesStoryList";
 import { useAuthor } from "@/src/hooks/story/useAuthor";
@@ -59,6 +60,13 @@ export function StoryPage() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
+          <LikeButton
+            storyId={story.id}
+            isLiked={story.isLiked!}
+            likeCount={story.likeCount}
+            className="border border-border"
+          />
+
           <NavLink
             href={`/stories/create?parentId=${story.id}`}
             asButton

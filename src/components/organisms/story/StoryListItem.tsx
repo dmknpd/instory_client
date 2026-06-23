@@ -1,3 +1,4 @@
+import { Heart } from "lucide-react";
 import { NavLink } from "@/src/components/atom/NavLink";
 import type { Story } from "@/src/types/Story.type";
 import { buildPublicUrl } from "@/src/lib/story/utils";
@@ -32,6 +33,12 @@ export function StoryListItem({ story }: StoryListItemProps) {
           <p className="text-sm text-gray-300 truncate">
             {firstPage?.description}
           </p>
+          {story.likeCount > 0 && (
+            <div className="flex items-center gap-1 mt-1 text-xs text-red-400">
+              <Heart className="size-3 fill-red-400" />
+              <span>{story.likeCount}</span>
+            </div>
+          )}
         </div>
       </NavLink>
     </li>
