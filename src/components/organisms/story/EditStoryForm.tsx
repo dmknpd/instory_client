@@ -17,6 +17,8 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
   const router = useRouter();
   const { mutate: updateStory, isPending } = useUpdateStory();
 
+  const isDraft = story.isDraft;
+
   const defaultPages: StoryPageEntry[] = (story.pages ?? [])
     .sort((a, b) => a.order - b.order)
     .map((page) => ({
@@ -34,7 +36,7 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
   const onSubmit = useCallback(
     (data: StoryFormValues) => {
       updateStory(
-        { id: story.id, data: { pages: data.pages } },
+        { id: story.id, data: { pages: data.pages, isDraft: data.isDraft } },
         {
           onSuccess: () => router.push(`/stories/${story.id}`),
           onError: (error) =>
@@ -49,8 +51,9 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
     <StoryForm
       mode="edit"
       defaultPages={defaultPages}
-      submitLabel="Save Changes"
+      submitLabel={isDraft ? "Publish" : "Save Changes"}
       isPending={isPending}
+      showDraftButton={isDraft}
       onSubmit={onSubmit}
     />
   );

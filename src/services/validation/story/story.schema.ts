@@ -54,6 +54,7 @@ export const editStoryFormSchema = z.object({
         }
       });
     }),
+  isDraft: z.boolean().optional(),
 });
 
 // --- Types ---

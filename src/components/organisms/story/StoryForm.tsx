@@ -86,14 +86,10 @@ export function StoryForm({
   }));
 
   const form = useForm<StoryFormValues>({
-    resolver:
-      zodResolver(
-        mode === "create" ? createStoryFormSchema : editStoryFormSchema,
-      ) as unknown as Resolver<StoryFormValues>,
-    defaultValues:
-      mode === "create"
-        ? { pages: defaultFormPages, isDraft: false }
-        : { pages: defaultFormPages },
+    resolver: zodResolver(
+      mode === "create" ? createStoryFormSchema : editStoryFormSchema,
+    ),
+    defaultValues: { pages: defaultFormPages, isDraft: false },
   });
 
   const { fields, append, remove } = useFieldArray({
@@ -147,9 +143,7 @@ export function StoryForm({
           </div>
 
           {pagesRootError && (
-            <p className="text-destructive text-sm">
-              {pagesRootError.message}
-            </p>
+            <p className="text-destructive text-sm">{pagesRootError.message}</p>
           )}
 
           {fields.map((field, index) => {
@@ -162,9 +156,7 @@ export function StoryForm({
             return (
               <Card key={field.id} className="pb-8">
                 <CardHeader className="flex flex-row items-center justify-between gap-4">
-                  <CardTitle className="text-base">
-                    Page {index + 1}
-                  </CardTitle>
+                  <CardTitle className="text-base">Page {index + 1}</CardTitle>
                   {fields.length > 1 && (
                     <Button
                       type="button"

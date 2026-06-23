@@ -166,6 +166,10 @@ export const useUpdateStory = () => {
 
       formData.append("pages", JSON.stringify(pagesPayload));
 
+      if (data.isDraft !== undefined) {
+        formData.append("isDraft", String(data.isDraft));
+      }
+
       data.pages.forEach((page) => {
         if (page.media) {
           formData.append("media", page.media);
