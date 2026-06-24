@@ -11,6 +11,7 @@ import { formatDate } from "@/src/lib/utils";
 import { ParentStoryLink } from "@/src/components/molecule/story/ParentStoryLink";
 import { LikeButton } from "@/src/components/molecule/story/LikeButton";
 import { DeleteStoryModal } from "@/src/components/molecule/story/DeleteStoryModal";
+import { PublishStoryModal } from "@/src/components/molecule/story/PublishStoryModal";
 import { RepliesStoryList } from "@/src/components/molecule/story/RepliesStoryList";
 import { useAuthor } from "@/src/hooks/story/useAuthor";
 
@@ -71,24 +72,29 @@ export function StoryPage() {
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
           {!story.isDraft && (
-            <LikeButton
-              storyId={story.id}
-              isLiked={story.isLiked!}
-              likeCount={story.likeCount}
-              className="border border-border"
-            />
+            <>
+              <LikeButton
+                storyId={story.id}
+                isLiked={story.isLiked!}
+                likeCount={story.likeCount}
+                className="border border-border"
+              />
+              <NavLink
+                href={`/stories/create?parentId=${story.id}`}
+                asButton
+                variant="default"
+              >
+                Create Reply
+              </NavLink>
+            </>
           )}
-
-          <NavLink
-            href={`/stories/create?parentId=${story.id}`}
-            asButton
-            variant="default"
-          >
-            Create Reply
-          </NavLink>
 
           {isAuthor && (
             <>
+              {story.isDraft && (
+                <PublishStoryModal storyId={story.id} pages={story.pages} />
+              )}
+
               <NavLink href={`/stories/${story.id}/edit`} asButton>
                 Edit
               </NavLink>

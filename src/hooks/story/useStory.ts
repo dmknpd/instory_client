@@ -217,3 +217,43 @@ export const useUpdateStory = () => {
     },
   });
 };
+
+export const usePublishStory = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      id,
+      pages,
+    }: {
+      id: number;
+      pages: { id: number; title: string; description?: string; order: number }[];
+    }) => {
+      const formData = new FormData();
+
+      const pagesPayload = pages.map((page, i) => ({
+        id: page.id,
+        title: page.title,
+        description: page.description || undefined,
+        order: i + 1,
+        replaceMedia: false,
+      }));
+
+      formData.append("pages", JSON.stringify(pagesPayload));
+      formData.append("isDraft", "false");
+
+      return storyApi.updateStory(id, formData);
+    },
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: storyKeys.detail(variables.id),
+      });
+      queryClient.invalidateQueries({ queryKey: storyKeys.all });
+      toast.success("Story published successfully");
+    },
+    onError: (error) => {
+      console.error("Publish story error:", error);
+      toast.error("Failed to publish story");
+    },
+  });
+};
