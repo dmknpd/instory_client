@@ -1,0 +1,45 @@
+image: node:22-alpine
+
+definitions:
+  caches:
+    npm: ~/.npm
+    nextjs: .next/cache
+
+  steps:
+    - step: &lint
+        name: Lint
+        caches:
+          - npm
+        script:
+          - npm ci --prefer-offline
+          - npm run lint
+
+    - step: &build
+        name: Build
+        caches:
+          - npm
+          - nextjs
+        script:
+          - npm ci --prefer-offline
+          - npm run build
+        artifacts:
+          - .next/**
+
+pipelines:
+  default:
+    - step: *lint
+    - step: *build
+
+  pull-requests:
+    "**":
+      - step: *lint
+      - step: *build
+
+  branches:
+    main:
+      - step: *lint
+      - step: *build
+
+    develop:
+      - step: *lint
+      - step: *build
