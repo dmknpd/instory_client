@@ -3,10 +3,17 @@ import api from "@/src/services/api/api";
 import type { Story } from "@/src/types/Story.type";
 
 export const storyApi = {
-  createStory: (formData: FormData) =>
-    api.post<ApiResponse>("/stories", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    }),
+  createStory: async (formData: FormData) => {
+    const { data } = await api.post<ApiResponse<{ id: number }>>(
+      "/stories",
+      formData,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      },
+    );
+
+    return data;
+  },
 
   getStoriesPaginated: async (
     page: number = 1,
