@@ -1,6 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { AxiosError } from "axios";
 import { useStory } from "@/src/hooks/story/useStory";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
@@ -23,11 +24,22 @@ export function StoryPage() {
     return <Loader />;
   }
 
+  const story = data?.data;
+
   if (error) {
+    const axiosError = error instanceof AxiosError ? error : undefined;
+    const status = axiosError?.response?.status;
+
+    if (status === 403 || status === 404 || !story) {
+      return (
+        <div className="flex justify-center items-center min-h-[40vh]">
+          <p className="text-gray-500 text-lg">Story not found</p>
+        </div>
+      );
+    }
+
     return <ErrorMessage />;
   }
-
-  const story = data?.data;
 
   if (!story) {
     return (
@@ -37,8 +49,6 @@ export function StoryPage() {
     );
   }
 
-  const pages = story.pages ?? [];
-
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Header */}
@@ -46,7 +56,7 @@ export function StoryPage() {
         <div>
           <div className="flex items-center gap-3 flex-wrap">
             {/* Main Title */}
-            <h1 className="text-3xl font-bold">{pages[0].title}</h1>
+            <h1 className="text-3xl font-bold">{story.pages[0].title}</h1>
             {story.isDraft && (
               <span className="text-xs font-medium bg-yellow-500/20 text-yellow-400 px-2.5 py-0.5 rounded-full border border-yellow-500/30">
                 Draft
@@ -60,12 +70,14 @@ export function StoryPage() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 shrink-0">
-          <LikeButton
-            storyId={story.id}
-            isLiked={story.isLiked!}
-            likeCount={story.likeCount}
-            className="border border-border"
-          />
+          {!story.isDraft && (
+            <LikeButton
+              storyId={story.id}
+              isLiked={story.isLiked!}
+              likeCount={story.likeCount}
+              className="border border-border"
+            />
+          )}
 
           <NavLink
             href={`/stories/create?parentId=${story.id}`}
@@ -95,7 +107,7 @@ export function StoryPage() {
       <ParentStoryLink parent={story.parent} />
 
       {/* Page viewer */}
-      <StoryPageViewer storyId={story.id} pages={pages} />
+      <StoryPageViewer story={story} />
 
       {/* Children / Replies */}
       {story.children && story.children.length > 0 && (

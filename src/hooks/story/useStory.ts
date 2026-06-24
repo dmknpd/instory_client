@@ -7,7 +7,10 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { storyApi } from "@/src/services/api/story/story.api";
-import { CreateStoryFormDataWithFiles, EditStoryFormData } from "@/src/services/validation/story/story.schema";
+import {
+  CreateStoryFormDataWithFiles,
+  EditStoryFormData,
+} from "@/src/services/validation/story/story.schema";
 import toast from "react-hot-toast";
 
 const cacheTime = {
@@ -27,6 +30,12 @@ export const storyKeys = {
   infiniteLists: () => [...storyKeys.all, "list", "infinite"] as const,
   infiniteList: (limit: number, sortDir: "ASC" | "DESC", userId?: number) =>
     [...storyKeys.infiniteLists(), { limit, sortDir, userId }] as const,
+  draftLists: () => [...storyKeys.all, "drafts"] as const,
+  draftList: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.draftLists(), { page, limit, sortDir }] as const,
+  infiniteDraftLists: () => [...storyKeys.all, "drafts", "infinite"] as const,
+  infiniteDraftList: (limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.infiniteDraftLists(), { limit, sortDir }] as const,
   details: () => [...storyKeys.all, "detail"] as const,
   detail: (id: number) => [...storyKeys.details(), id] as const,
 };
@@ -126,6 +135,30 @@ export const useStory = (
   });
 };
 
+export interface UseDraftsInfiniteParams {
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  enabled?: boolean;
+}
+
+export const useDraftsInfinite = ({
+  limit = 20,
+  sortDir = "DESC",
+  enabled,
+}: UseDraftsInfiniteParams = {}) => {
+  return useInfiniteQuery({
+    queryKey: storyKeys.infiniteDraftList(limit, sortDir),
+    queryFn: ({ pageParam }) => storyApi.getDrafts(pageParam, limit, sortDir),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      const { page, totalPages } = lastPage.pagination;
+      return page < totalPages ? page + 1 : undefined;
+    },
+    ...cacheTime,
+    enabled,
+  });
+};
+
 export const useDeleteStory = () => {
   const queryClient = useQueryClient();
 
@@ -147,13 +180,7 @@ export const useUpdateStory = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({
-      id,
-      data,
-    }: {
-      id: number;
-      data: EditStoryFormData;
-    }) => {
+    mutationFn: ({ id, data }: { id: number; data: EditStoryFormData }) => {
       const formData = new FormData();
 
       const pagesPayload = data.pages.map((page, i) => ({

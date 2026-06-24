@@ -33,7 +33,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
           <p className="text-sm text-gray-300 truncate">
             {firstPage?.description}
           </p>
-          {story.likeCount > 0 && (
+          {!story.isDraft && story.likeCount > 0 && (
             <div className="flex items-center gap-1 mt-1 text-xs">
               <span>{story.likeCount}</span>
               <Heart className="size-3" />

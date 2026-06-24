@@ -27,6 +27,18 @@ export const storyApi = {
     return data;
   },
 
+  getDrafts: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>("/stories/drafts", {
+      params: { page, limit, sortDir },
+    });
+
+    return data;
+  },
+
   deleteStory: async (id: number) => api.delete<ApiResponse>(`/stories/${id}`),
 
   updateStory: (id: number, formData: FormData) =>

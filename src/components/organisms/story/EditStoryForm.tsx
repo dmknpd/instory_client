@@ -5,7 +5,11 @@ import { useRouter } from "next/navigation";
 import { handleApiError } from "@/src/lib/utils";
 import { buildPublicUrl, buildSrcSet } from "@/src/lib/story/utils";
 
-import { StoryForm, type StoryPageEntry, type StoryFormValues } from "./StoryForm";
+import {
+  StoryForm,
+  type StoryPageEntry,
+  type StoryFormValues,
+} from "./StoryForm";
 import { useUpdateStory } from "@/src/hooks/story/useStory";
 import type { Story } from "@/src/types/Story.type";
 

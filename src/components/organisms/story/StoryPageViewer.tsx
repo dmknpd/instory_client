@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { StoryMediaViewer } from "@/src/components/organisms/story/StoryMediaViewer";
 import { CommentsList } from "@/src/components/molecule/story/comment/CommentsList";
-import type { Page } from "@/src/types/Story.type";
+import type { Story } from "@/src/types/Story.type";
 
 interface StoryPageViewerProps {
-  storyId: number;
-  pages: Page[];
+  story: Story;
 }
 
-export function StoryPageViewer({ storyId, pages }: StoryPageViewerProps) {
+export function StoryPageViewer({ story }: StoryPageViewerProps) {
+  const pages = story.pages ?? [];
   const [currentPageIndex, setCurrentPageIndex] = useState(0);
   const totalPages = pages.length;
   const currentPage = pages[currentPageIndex];
@@ -26,8 +26,8 @@ export function StoryPageViewer({ storyId, pages }: StoryPageViewerProps) {
         currentPageIndex={currentPageIndex}
         onPageChange={goToPage}
       />
-      {currentPage && (
-        <CommentsList storyId={storyId} pageId={currentPage.id} />
+      {currentPage && !story.isDraft && (
+        <CommentsList storyId={story.id} pageId={currentPage.id} />
       )}
     </div>
   );
