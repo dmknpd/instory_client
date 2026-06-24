@@ -285,6 +285,7 @@ General-purpose, reusable atoms:
 | `ErrorMessage`           | Full-screen or inline error display                                                 | `message`, `variant`                                   |
 | `InfiniteScrollSentinel` | IntersectionObserver, triggers `onIntersect` on scroll, shows Loader while fetching | `onIntersect`, `isLoading`, `enabled`                  |
 | `NavLink`                | Wrapper over `next/link` with optional button rendering (`asButton`)                | `href`, `children`, `className`, `asButton`, `variant` |
+| `UserMenuItem`           | Dropdown menu item with icon, label and link                                        | `href`, `icon`, `children`                             |
 
 #### 2.4.3 Molecule components (`src/components/molecule/`)
 
@@ -299,6 +300,7 @@ General-purpose, reusable molecules built from atoms and UI primitives:
 | `ConfirmModal`        | Confirmation dialog with onConfirm/onCancel callbacks. Supports destructive variant. |
 | `Avatar`              | User avatar (img or placeholder SVG).                                                |
 | `EditableAvatar`      | Avatar + Dialog with MediaUploadField for changing avatar.                           |
+| `UserMenu`            | Dropdown menu triggered by username, with UserMenuItem entries.                      |
 
 #### 2.4.4 Organism components (`src/components/organisms/`)
 

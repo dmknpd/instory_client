@@ -2,6 +2,7 @@
 
 import { NavLink } from "@/src/components/atom/NavLink";
 import { LogoutButton } from "@/src/components/atom/LogoutButton";
+import { UserMenu } from "@/src/components/molecule/UserMenu";
 import { useMe } from "@/src/hooks/auth/useAuth";
 
 export function Header() {
@@ -14,11 +15,7 @@ export function Header() {
 
       <div className="flex items-center gap-2">
         <div className="mr-4">
-          {user && (
-            <NavLink href="/users/me" className="font-bold">
-              {user.username}
-            </NavLink>
-          )}
+          {user && <UserMenu user={user} />}
         </div>
         <NavLink href="/stories/create" asButton variant="default">
           Create Story
