@@ -31,9 +31,8 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
       createStory(
         { pages: ordered, isDraft: data.isDraft ?? false, parentId },
         {
-          onSuccess: (response) => {
-            const newStoryId = response.data.data.id;
-            router.push(`/stories/${newStoryId}`);
+          onSuccess: (data) => {
+            router.push(`/stories/${data.data.id}`);
           },
           onError: (error) =>
             handleApiError(error, undefined, "Failed to create story"),

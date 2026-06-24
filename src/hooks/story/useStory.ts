@@ -66,9 +66,9 @@ export const useCreateStory = () => {
 
       return storyApi.createStory(formData);
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success("Story created successfully");
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Create story error:", error);
@@ -192,7 +192,7 @@ export const useDeleteStory = () => {
     onSuccess: (data, id) => {
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
       queryClient.removeQueries({ queryKey: storyKeys.detail(id) });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Delete story error:", error);
@@ -230,12 +230,12 @@ export const useUpdateStory = () => {
 
       return storyApi.updateStory(id, formData);
     },
-    onSuccess: (_data, variables) => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries({
         queryKey: storyKeys.detail(variables.id),
       });
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success("Story updated successfully");
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Update story error:", error);
@@ -274,12 +274,12 @@ export const usePublishStory = () => {
 
       return storyApi.updateStory(id, formData);
     },
-    onSuccess: (_data, variables) => {
+    onSuccess: (data, variables) => {
       queryClient.invalidateQueries({
         queryKey: storyKeys.detail(variables.id),
       });
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success("Story published successfully");
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Publish story error:", error);

@@ -13,7 +13,7 @@ export const useLike = (storyId: number) => {
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: storyKeys.detail(storyId) });
       queryClient.invalidateQueries({ queryKey: storyKeys.lists() });
-      toast.success(response.data.message);
+      toast.success(response.message);
     },
     onError: () => {
       toast.error("Failed to toggle like");

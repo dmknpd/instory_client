@@ -58,20 +58,30 @@
 
 ```ts
 // Naming pattern: <entity>.api.ts, exports an object with methods
+// ALL methods unpack axios { data } — return ApiResponse<T> / PaginatedResponse<T> directly
 export const storyApi = {
-  // GET — wrapper unpacks { data }, returns ApiResponse<T> / PaginatedResponse<T>
-  getStoriesPaginated: async (page, limit, sortDir, userId?) => { ... },
-  // POST/PATCH — returns raw axios response
-  createStory: (formData: FormData) => api.post<ApiResponse>(...),
-  // DELETE — returns raw axios response
-  deleteStory: (id: number) => api.delete<ApiResponse>(...),
+  // GET
+  getStoriesPaginated: async (page, limit, sortDir, userId?) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>(...);
+    return data;
+  },
+  // POST — same pattern, unpacks and returns ApiResponse<T>
+  createStory: async (formData: FormData) => {
+    const { data } = await api.post<ApiResponse<{ id: number }>>(...);
+    return data;
+  },
+  // DELETE — same pattern
+  deleteStory: async (id: number) => {
+    const { data } = await api.delete<ApiResponse>(...);
+    return data;
+  },
 };
 ```
 
 **Key rules:**
 
-- **GET requests:** wrapper function that does `await api.get(...)` and **unpacks** `{ data }` — returns ready `ApiResponse<T>` / `PaginatedResponse<T>`. This is because infinite queries need `.pagination` at the hook level.
-- **POST/PATCH/DELETE:** return **raw axios response** (not unpacked). Unpacking happens in `onSuccess` of the hook via `response.data.message`.
+- **All methods** unpack `{ data }` from axios — return ready `ApiResponse<T>` / `PaginatedResponse<T>`. Hooks and components receive clean data, never raw axios.
+- **Hooks' `onSuccess`** receives the unpacked `ApiResponse<T>` directly → access `data.message` (not `data.data.message`).
 - **FormData:** do **not** manually set `Content-Type: multipart/form-data` — axios handles it automatically for FormData. Some places in the project still set it (legacy), new code should omit the header.
 - **Response types:** `ApiResponse<T>` (message + data) and `PaginatedResponse<T>` (adds pagination: {total, page, totalPages, limit}).
 
@@ -176,7 +186,7 @@ export const useCreateComment = () => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Create comment error:", error);
@@ -376,12 +386,14 @@ import { ApiResponse } from "@/src/types/Response.type";
 import api from "@/src/services/api/api";
 
 export const likeApi = {
-  toggleLike: (storyId: number) =>
-    api.post<ApiResponse<{ liked: boolean }>>(`/stories/${storyId}/like`),
-  getLikes: (storyId: number) =>
-    api.get<ApiResponse<{ count: number; liked: boolean }>>(
-      `/stories/${storyId}/like`,
-    ),
+  toggleLike: async (storyId: number) => {
+    const { data } = await api.post<ApiResponse<{ liked: boolean }>>(`/stories/${storyId}/like`);
+    return data;
+  },
+  getLikes: async (storyId: number) => {
+    const { data } = await api.get<ApiResponse<{ count: number; liked: boolean }>>(`/stories/${storyId}/like`);
+    return data;
+  },
 };
 ```
 
@@ -410,7 +422,7 @@ export const likeKeys = {
 export const useLike = (storyId: number) => {
   return useQuery({
     queryKey: likeKeys.byStory(storyId),
-    queryFn: () => likeApi.getLikes(storyId).then((r) => r.data),
+    queryFn: () => likeApi.getLikes(storyId),
     staleTime: 1000 * 60 * 2,
   });
 };
@@ -421,7 +433,7 @@ export const useToggleLike = () => {
     mutationFn: (storyId: number) => likeApi.toggleLike(storyId),
     onSuccess: (data, storyId) => {
       queryClient.invalidateQueries({ queryKey: likeKeys.byStory(storyId) });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: () => toast.error("Failed to toggle like"),
   });

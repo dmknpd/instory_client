@@ -18,24 +18,31 @@ export const commentApi = {
     return data;
   },
 
-  createComment: (storyId: number, pageId: number, content: string) =>
-    api.post<ApiResponse>(`/stories/${storyId}/pages/${pageId}/comments`, {
-      content,
-    }),
+  createComment: async (storyId: number, pageId: number, content: string) => {
+    const { data } = await api.post<ApiResponse>(
+      `/stories/${storyId}/pages/${pageId}/comments`,
+      { content },
+    );
+    return data;
+  },
 
-  updateComment: (
+  updateComment: async (
     storyId: number,
     pageId: number,
     commentId: number,
     content: string,
-  ) =>
-    api.patch<ApiResponse>(
+  ) => {
+    const { data } = await api.patch<ApiResponse>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}`,
       { content },
-    ),
+    );
+    return data;
+  },
 
-  deleteComment: (storyId: number, pageId: number, commentId: number) =>
-    api.delete<ApiResponse>(
+  deleteComment: async (storyId: number, pageId: number, commentId: number) => {
+    const { data } = await api.delete<ApiResponse>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}`,
-    ),
+    );
+    return data;
+  },
 };

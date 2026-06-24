@@ -21,7 +21,7 @@ export const useDeletePage = () => {
         queryKey: storyKeys.detail(variables.storyId),
       });
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Delete page error:", error);

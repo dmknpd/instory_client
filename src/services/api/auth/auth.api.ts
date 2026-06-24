@@ -11,29 +11,50 @@ export type AuthResponse = ApiResponse<{
 }>;
 
 export const authApi = {
-  login: (payload: LoginFormData) =>
-    api.post<AuthResponse>("/auth/login", payload),
+  login: async (payload: LoginFormData) => {
+    const { data } = await api.post<AuthResponse>("/auth/login", payload);
+    return data;
+  },
 
-  logout: () => api.post<ApiResponse>("/auth/logout"),
+  logout: async () => {
+    const { data } = await api.post<ApiResponse>("/auth/logout");
+    return data;
+  },
 
-  me: () => api.get<ApiResponse<User>>("/auth/me"),
+  me: async () => {
+    const { data } = await api.get<ApiResponse<User>>("/auth/me");
+    return data;
+  },
 
-  register: (payload: RegisterFormData) =>
-    api.post<ApiResponse>("/auth/register", payload),
+  register: async (payload: RegisterFormData) => {
+    const { data } = await api.post<ApiResponse>("/auth/register", payload);
+    return data;
+  },
 
-  confirmEmail: (token: string) =>
-    api.get<ApiResponse>("/auth/confirm", { params: { token } }),
+  confirmEmail: async (token: string) => {
+    const { data } = await api.get<ApiResponse>("/auth/confirm", { params: { token } });
+    return data;
+  },
 
-  logoutAll: () => api.post<ApiResponse>("/auth/logout-all"),
+  logoutAll: async () => {
+    const { data } = await api.post<ApiResponse>("/auth/logout-all");
+    return data;
+  },
 
-  requestPasswordReset: (payload: ForgotPasswordFormData) =>
-    api.post<ApiResponse>("/auth/forgot-password", payload),
+  requestPasswordReset: async (payload: ForgotPasswordFormData) => {
+    const { data } = await api.post<ApiResponse>("/auth/forgot-password", payload);
+    return data;
+  },
 
-  validateResetToken: (token: string) =>
-    api.get<ApiResponse>("/auth/reset-password", { params: { token } }),
+  validateResetToken: async (token: string) => {
+    const { data } = await api.get<ApiResponse>("/auth/reset-password", { params: { token } });
+    return data;
+  },
 
-  resetPassword: (token: string, payload: ResetPasswordFormData) =>
-    api.post<ApiResponse>("/auth/reset-password", payload, {
+  resetPassword: async (token: string, payload: ResetPasswordFormData) => {
+    const { data } = await api.post<ApiResponse>("/auth/reset-password", payload, {
       params: { token },
-    }),
+    });
+    return data;
+  },
 };

@@ -75,7 +75,7 @@ export const useCreateComment = () => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Create comment error:", error);
@@ -103,7 +103,7 @@ export const useUpdateComment = () => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Update comment error:", error);
@@ -129,7 +129,7 @@ export const useDeleteComment = () => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.data.message);
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Delete comment error:", error);

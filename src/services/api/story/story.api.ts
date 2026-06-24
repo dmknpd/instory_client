@@ -62,10 +62,15 @@ export const storyApi = {
     return data;
   },
 
-  deleteStory: async (id: number) => api.delete<ApiResponse>(`/stories/${id}`),
+  deleteStory: async (id: number) => {
+    const { data } = await api.delete<ApiResponse>(`/stories/${id}`);
+    return data;
+  },
 
-  updateStory: (id: number, formData: FormData) =>
-    api.patch<ApiResponse>(`/stories/${id}`, formData, {
+  updateStory: async (id: number, formData: FormData) => {
+    const { data } = await api.patch<ApiResponse>(`/stories/${id}`, formData, {
       headers: { "Content-Type": "multipart/form-data" },
-    }),
+    });
+    return data;
+  },
 };

@@ -19,10 +19,7 @@ export const authKeys = {
 export const useMe = () => {
   const { data, isPending } = useQuery({
     queryKey: ["me"],
-    queryFn: async () => {
-      const response = await authApi.me();
-      return response.data;
-    },
+    queryFn: () => authApi.me(),
     staleTime: Infinity,
     gcTime: Infinity,
   });
@@ -51,9 +48,8 @@ export const useLogin = () => {
 export const useRegister = () => {
   return useMutation({
     mutationFn: (payload: RegisterFormData) => authApi.register(payload),
-    onSuccess: (response: { data: ApiResponse }) => {
-      const { message } = response.data;
-      toast.success(message);
+    onSuccess: (data) => {
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Registration error:", error);
@@ -88,9 +84,8 @@ export const useRequestPasswordReset = () => {
   return useMutation({
     mutationFn: (payload: ForgotPasswordFormData) =>
       authApi.requestPasswordReset(payload),
-    onSuccess: (response: { data: ApiResponse }) => {
-      const { message } = response.data;
-      toast.success(message);
+    onSuccess: (data) => {
+      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Password reset request error:", error);
@@ -120,10 +115,8 @@ export const useResetPassword = () => {
       token: string;
       payload: ResetPasswordFormData;
     }) => authApi.resetPassword(token, payload),
-    onSuccess: (response: { data: ApiResponse }) => {
-      const { message } = response.data;
-      toast.success(message);
-
+    onSuccess: (data) => {
+      toast.success(data.message);
       router.replace("/login");
     },
     onError: (error) => {

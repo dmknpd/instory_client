@@ -20,7 +20,7 @@ export default function ConfirmEmailPage() {
     const confirm = async () => {
       try {
         const response = await confirmEmail(token);
-        setMessage(response.data.message);
+        setMessage(response.message);
       } catch (error) {
         if (axios.isAxiosError(error)) {
           setMessage(
