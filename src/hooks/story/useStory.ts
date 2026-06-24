@@ -36,6 +36,9 @@ export const storyKeys = {
   infiniteDraftLists: () => [...storyKeys.all, "drafts", "infinite"] as const,
   infiniteDraftList: (limit: number, sortDir: "ASC" | "DESC") =>
     [...storyKeys.infiniteDraftLists(), { limit, sortDir }] as const,
+  popularLists: () => [...storyKeys.all, "popular"] as const,
+  popularList: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.popularLists(), { page, limit, sortDir }] as const,
   details: () => [...storyKeys.all, "detail"] as const,
   detail: (id: number) => [...storyKeys.details(), id] as const,
 };
@@ -148,12 +151,34 @@ export const useDraftsInfinite = ({
 }: UseDraftsInfiniteParams = {}) => {
   return useInfiniteQuery({
     queryKey: storyKeys.infiniteDraftList(limit, sortDir),
-    queryFn: ({ pageParam }) => storyApi.getDrafts(pageParam, limit, sortDir),
+    queryFn: ({ pageParam }) =>
+      storyApi.getDraftsPaginated(pageParam, limit, sortDir),
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       const { page, totalPages } = lastPage.pagination;
       return page < totalPages ? page + 1 : undefined;
     },
+    ...cacheTime,
+    enabled,
+  });
+};
+
+export interface UsePopularStoriesParams {
+  page?: number;
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  enabled?: boolean;
+}
+
+export const usePopularStoriesPaginated = ({
+  page = 1,
+  limit = 10,
+  sortDir = "DESC",
+  enabled,
+}: UsePopularStoriesParams = {}) => {
+  return useQuery({
+    queryKey: storyKeys.popularList(page, limit, sortDir),
+    queryFn: () => storyApi.getPopularStoriesPaginated(page, limit, sortDir),
     ...cacheTime,
     enabled,
   });
@@ -227,7 +252,12 @@ export const usePublishStory = () => {
       pages,
     }: {
       id: number;
-      pages: { id: number; title: string; description?: string; order: number }[];
+      pages: {
+        id: number;
+        title: string;
+        description?: string;
+        order: number;
+      }[];
     }) => {
       const formData = new FormData();
 

@@ -27,14 +27,30 @@ export const storyApi = {
     return data;
   },
 
-  getDrafts: async (
+  getDraftsPaginated: async (
     page: number = 1,
     limit: number = 10,
     sortDir: "ASC" | "DESC" = "DESC",
   ) => {
-    const { data } = await api.get<PaginatedResponse<Story[]>>("/stories/drafts", {
-      params: { page, limit, sortDir },
-    });
+    const { data } = await api.get<PaginatedResponse<Story[]>>(
+      "/stories/drafts",
+      {
+        params: { page, limit, sortDir },
+      },
+    );
+
+    return data;
+  },
+
+  getPopularStoriesPaginated: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>(
+      "/stories/popular",
+      { params: { page, limit, sortDir } },
+    );
 
     return data;
   },
