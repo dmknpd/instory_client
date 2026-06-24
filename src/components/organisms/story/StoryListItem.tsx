@@ -34,9 +34,9 @@ export function StoryListItem({ story }: StoryListItemProps) {
             {firstPage?.description}
           </p>
           {story.likeCount > 0 && (
-            <div className="flex items-center gap-1 mt-1 text-xs text-red-400">
-              <Heart className="size-3 fill-red-400" />
+            <div className="flex items-center gap-1 mt-1 text-xs">
               <span>{story.likeCount}</span>
+              <Heart className="size-3" />
             </div>
           )}
         </div>

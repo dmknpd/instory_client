@@ -22,7 +22,7 @@ export function LikeButton({
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="sm"
       className={cn("gap-1.5", className)}
       onClick={() => toggleLike()}
