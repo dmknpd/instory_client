@@ -2,6 +2,8 @@
 
 import {
   useCallback,
+  useMemo,
+  useState,
   forwardRef,
   useImperativeHandle,
   type ForwardedRef,
@@ -14,7 +16,23 @@ import {
   type UseFormReturn,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { PlusIcon, Trash2Icon } from "lucide-react";
+import {
+  DndContext,
+  DragEndEvent,
+  DragOverlay,
+  DragStartEvent,
+  PointerSensor,
+  KeyboardSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
+import { GripVerticalIcon, PlusIcon } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
 import {
@@ -24,10 +42,7 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { FieldGroup } from "@/src/components/ui/field";
-import { FormField } from "@/src/components/molecule/FormField";
-import { FormTextarea } from "@/src/components/molecule/FormTextarea";
-import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
-import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
+import { SortablePageCard } from "@/src/components/molecule/story/SortablePageCard";
 import {
   createStoryFormSchema,
   editStoryFormSchema,
@@ -107,10 +122,24 @@ export const StoryForm = forwardRef(function StoryForm(
 
   useImperativeHandle(ref, () => ({ form }), [form]);
 
-  const { fields, append, remove } = useFieldArray({
+  const { fields, append, remove, move } = useFieldArray({
     control: form.control,
     name: "pages",
   });
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: { distance: 8 },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+
+  const [activePage, setActivePage] = useState<{
+    id: string;
+    index: number;
+  } | null>(null);
 
   const errors: FieldErrors<StoryFormValues> = form.formState.errors;
 
@@ -131,6 +160,35 @@ export const StoryForm = forwardRef(function StoryForm(
     form.setValue("isDraft", true);
     form.handleSubmit(onSubmit)();
   }, [form, onSubmit]);
+
+  const handleDragStart = useCallback((event: DragStartEvent) => {
+    const { active } = event;
+    const index = fields.findIndex((f) => f.id === active.id);
+    setActivePage({ id: String(active.id), index });
+  }, [fields]);
+
+  const handleDragEnd = useCallback(
+    (event: DragEndEvent) => {
+      const { active, over } = event;
+
+      setActivePage(null);
+
+      if (!over || active.id === over.id) return;
+
+      const oldIndex = fields.findIndex((f) => f.id === active.id);
+      const newIndex = fields.findIndex((f) => f.id === over.id);
+
+      if (oldIndex === -1 || newIndex === -1) return;
+
+      move(oldIndex, newIndex);
+
+      // Sync order values to match new visual positions
+      fields.forEach((_, i) => {
+        form.setValue(`pages.${i}.order`, i + 1);
+      });
+    },
+    [fields, form, move],
+  );
 
   // Type-safe helpers for nested field-array errors.
   // pages root error (e.g. "at least one page required" from superRefine on the whole array)
@@ -161,73 +219,67 @@ export const StoryForm = forwardRef(function StoryForm(
             <p className="text-destructive text-sm">{pagesRootError.message}</p>
           )}
 
-          {fields.map((field, index) => {
-            const pageId = form.getValues(`pages.${index}.id`);
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragStart={handleDragStart}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext
+              items={fields.map((f) => f.id)}
+              strategy={verticalListSortingStrategy}
+            >
+              {fields.map((field, index) => {
+                const pageId = form.getValues(`pages.${index}.id`);
 
-            const entry =
-              pageId != null
-                ? defaultPages.find((p) => p.id === pageId)
-                : undefined;
+                const entry =
+                  pageId != null
+                    ? defaultPages.find((p) => p.id === pageId)
+                    : undefined;
 
-            const hasExistingMedia =
-              mode === "edit" &&
-              entry?.mediaPreview &&
-              !form.watch(`pages.${index}.media`);
+                const hasExistingMedia =
+                  mode === "edit" &&
+                  entry?.mediaPreview &&
+                  !form.watch(`pages.${index}.media`);
 
-            return (
-              <Card key={field.id} className="pb-8">
-                <CardHeader className="flex flex-row items-center justify-between gap-4">
-                  <CardTitle className="text-base">Page {index + 1}</CardTitle>
-                  {fields.length > 1 && (
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-sm"
-                      onClick={() => removePage(index)}
-                      aria-label={`Remove page ${index + 1}`}
-                    >
-                      <Trash2Icon className="size-4 text-destructive" />
-                    </Button>
-                  )}
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name={`pages.${index}.title`}
-                    label="Title"
+                return (
+                  <SortablePageCard
+                    key={field.id}
+                    field={field}
+                    index={index}
+                    entry={entry}
+                    hasExistingMedia={hasExistingMedia}
+                    fieldsLength={fields.length}
+                    form={form}
+                    getPageMediaError={getPageMediaError}
+                    onRemove={removePage}
                   />
-
-                  <FormTextarea
-                    control={form.control}
-                    name={`pages.${index}.description`}
-                    label="Description (optional)"
-                    placeholder="Enter page description"
-                    rows={3}
-                  />
-
-                  <MediaUploadField
-                    control={form.control}
-                    name={`pages.${index}.media`}
-                    id={`page-${index}-file`}
-                    label="Media"
-                    error={getPageMediaError(index)}
-                  />
-
-                  {hasExistingMedia && entry!.mediaPreview && (
-                    <div className="space-y-2">
-                      <p className="text-sm font-medium">Current Media</p>
-                      <ClickableMedia
-                        url={entry.mediaPreview.url}
-                        srcSet={entry.mediaPreview.srcSet}
-                        isVideo={entry.mediaPreview.type === "video"}
-                        alt={entry.title}
-                      />
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            );
-          })}
+                );
+              })}
+            </SortableContext>
+            <DragOverlay>
+              {activePage ? (
+                <Card className="pb-8 shadow-lg">
+                  <CardHeader className="flex flex-row items-center justify-between gap-4">
+                    <CardTitle className="text-base">
+                      Page {activePage.index + 1}
+                    </CardTitle>
+                    {fields.length > 1 && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon-sm"
+                        className="cursor-grabbing text-muted-foreground"
+                        disabled
+                      >
+                        <GripVerticalIcon className="size-4" />
+                      </Button>
+                    )}
+                  </CardHeader>
+                </Card>
+              ) : null}
+            </DragOverlay>
+          </DndContext>
         </div>
 
         <div className="flex items-center gap-4 pt-4">
