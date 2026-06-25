@@ -12,6 +12,7 @@ import {
   EditStoryFormData,
 } from "@/src/services/validation/story/story.schema";
 import toast from "react-hot-toast";
+import { indexFile } from "@/src/lib/story/utils";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 5, //5min
@@ -50,9 +51,9 @@ export const useCreateStory = () => {
     mutationFn: (data: CreateStoryFormDataWithFiles) => {
       const formData = new FormData();
 
-      const pagesPayload = data.pages.map(({ media, ...rest }) => {
-        // media is guaranteed non-null by zod superRefine before reaching here
-        formData.append("media", media as File);
+      const pagesPayload = data.pages.map(({ media, ...rest }, i) => {
+        const file = media as File;
+        formData.append("media", indexFile(file, i));
         return rest;
       });
       formData.append("pages", JSON.stringify(pagesPayload));
@@ -222,9 +223,9 @@ export const useUpdateStory = () => {
         formData.append("isDraft", String(data.isDraft));
       }
 
-      data.pages.forEach((page) => {
+      data.pages.forEach((page, i) => {
         if (page.media) {
-          formData.append("media", page.media);
+          formData.append("media", indexFile(page.media, i));
         }
       });
 

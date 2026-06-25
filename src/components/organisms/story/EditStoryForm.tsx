@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { handleApiError } from "@/src/lib/utils";
 import { buildPublicUrl, buildSrcSet } from "@/src/lib/story/utils";
 
 import {
   StoryForm,
+  type StoryFormRef,
   type StoryPageEntry,
   type StoryFormValues,
 } from "./StoryForm";
@@ -20,6 +21,7 @@ interface EditStoryFormProps {
 export function EditStoryForm({ story }: EditStoryFormProps) {
   const router = useRouter();
   const { mutate: updateStory, isPending } = useUpdateStory();
+  const formRef = useRef<StoryFormRef>(null);
 
   const isDraft = story.isDraft;
 
@@ -44,7 +46,7 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
         {
           onSuccess: () => router.push(`/stories/${story.id}`),
           onError: (error) =>
-            handleApiError(error, undefined, "Failed to update story"),
+            handleApiError(error, formRef.current?.form, "Failed to update story"),
         },
       );
     },
@@ -53,6 +55,7 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
 
   return (
     <StoryForm
+      ref={formRef}
       mode="edit"
       defaultPages={defaultPages}
       submitLabel={isDraft ? "Publish" : "Save Changes"}

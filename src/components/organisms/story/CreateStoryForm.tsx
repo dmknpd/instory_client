@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { handleApiError } from "@/src/lib/utils";
 
-import { StoryForm, type StoryPageEntry, type StoryFormValues } from "./StoryForm";
+import { StoryForm, type StoryFormRef, type StoryPageEntry, type StoryFormValues } from "./StoryForm";
 import { useCreateStory } from "@/src/hooks/story/useStory";
 
 interface CreateStoryFormProps {
@@ -20,6 +20,7 @@ const defaultPage = (): StoryPageEntry => ({
 export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
   const router = useRouter();
   const { mutate: createStory, isPending } = useCreateStory();
+  const formRef = useRef<StoryFormRef>(null);
 
   const onSubmit = useCallback(
     (data: StoryFormValues) => {
@@ -35,7 +36,7 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
             router.push(`/stories/${data.data.id}`);
           },
           onError: (error) =>
-            handleApiError(error, undefined, "Failed to create story"),
+            handleApiError(error, formRef.current?.form, "Failed to create story"),
         },
       );
     },
@@ -44,6 +45,7 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
 
   return (
     <StoryForm
+      ref={formRef}
       mode="create"
       defaultPages={[defaultPage()]}
       submitLabel="Create Story"

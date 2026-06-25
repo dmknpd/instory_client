@@ -1,11 +1,17 @@
 "use client";
 
-import { useCallback, type ForwardedRef } from "react";
+import {
+  useCallback,
+  forwardRef,
+  useImperativeHandle,
+  type ForwardedRef,
+} from "react";
 import {
   useFieldArray,
   useForm,
   type FieldErrors,
   type Resolver,
+  type UseFormReturn,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PlusIcon, Trash2Icon } from "lucide-react";
@@ -49,6 +55,10 @@ export interface StoryPageEntry {
   };
 }
 
+export interface StoryFormRef {
+  form: UseFormReturn<StoryFormValues>;
+}
+
 interface StoryFormProps {
   mode: "create" | "edit";
   defaultPages: StoryPageEntry[];
@@ -68,15 +78,18 @@ function createDefaultPage(): StoryFormPageData {
   };
 }
 
-export function StoryForm({
-  mode,
-  defaultPages,
-  submitLabel,
-  isPending,
-  showDraftButton = false,
-  onSubmit,
-  onCancel,
-}: StoryFormProps) {
+export const StoryForm = forwardRef(function StoryForm(
+  {
+    mode,
+    defaultPages,
+    submitLabel,
+    isPending,
+    showDraftButton = false,
+    onSubmit,
+    onCancel,
+  }: StoryFormProps,
+  ref: ForwardedRef<StoryFormRef>,
+) {
   const defaultFormPages: StoryFormPageData[] = defaultPages.map((p) => ({
     id: p.id,
     title: p.title,
@@ -91,6 +104,8 @@ export function StoryForm({
     ),
     defaultValues: { pages: defaultFormPages, isDraft: false },
   });
+
+  useImperativeHandle(ref, () => ({ form }), [form]);
 
   const { fields, append, remove } = useFieldArray({
     control: form.control,
@@ -147,7 +162,13 @@ export function StoryForm({
           )}
 
           {fields.map((field, index) => {
-            const entry = defaultPages[index];
+            const pageId = form.getValues(`pages.${index}.id`);
+
+            const entry =
+              pageId != null
+                ? defaultPages.find((p) => p.id === pageId)
+                : undefined;
+
             const hasExistingMedia =
               mode === "edit" &&
               entry?.mediaPreview &&
@@ -239,4 +260,4 @@ export function StoryForm({
       </FieldGroup>
     </form>
   );
-}
+});
