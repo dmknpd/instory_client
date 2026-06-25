@@ -35,9 +35,14 @@ export function CreateStoryPage() {
 
   return (
     <div className="max-w-3xl mx-auto">
-      <h1 className="text-3xl font-bold mb-8">
-        {parentId ? "Create Reply" : "Create Story"}
-      </h1>
+      <div className="flex items-center justify-between mb-8">
+        <h1 className="text-3xl font-bold">
+          {parentId ? "Create Reply" : "Create Story"}
+        </h1>
+        <Button onClick={() => router.back()} variant="outline">
+          Back
+        </Button>
+      </div>
 
       <div className="space-y-6">
         <RelatedStoryPreview story={parentStory} isLoading={isParentLoading}>

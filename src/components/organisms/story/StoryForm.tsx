@@ -81,7 +81,6 @@ interface StoryFormProps {
   isPending: boolean;
   showDraftButton?: boolean;
   onSubmit: (data: StoryFormValues) => void;
-  onCancel?: () => void;
 }
 
 function createDefaultPage(): StoryFormPageData {
@@ -101,7 +100,6 @@ export const StoryForm = forwardRef(function StoryForm(
     isPending,
     showDraftButton = false,
     onSubmit,
-    onCancel,
   }: StoryFormProps,
   ref: ForwardedRef<StoryFormRef>,
 ) {
@@ -155,6 +153,10 @@ export const StoryForm = forwardRef(function StoryForm(
     },
     [remove, fields.length],
   );
+
+  const handleCancel = useCallback(() => {
+    form.reset();
+  }, [form]);
 
   const handleDraftSubmit = useCallback(() => {
     form.setValue("isDraft", true);
@@ -283,11 +285,9 @@ export const StoryForm = forwardRef(function StoryForm(
         </div>
 
         <div className="flex items-center gap-4 pt-4">
-          {onCancel && (
-            <Button type="button" variant="outline" onClick={onCancel}>
-              Cancel
-            </Button>
-          )}
+          <Button type="button" variant="outline" onClick={handleCancel}>
+            Cancel
+          </Button>
 
           {showDraftButton && (
             <Button

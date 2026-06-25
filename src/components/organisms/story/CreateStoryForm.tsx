@@ -52,7 +52,6 @@ export function CreateStoryForm({ parentId }: CreateStoryFormProps) {
       isPending={isPending}
       showDraftButton
       onSubmit={onSubmit}
-      onCancel={() => router.back()}
     />
   );
 }
