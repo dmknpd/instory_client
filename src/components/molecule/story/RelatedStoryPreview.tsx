@@ -1,5 +1,5 @@
 import type { Story } from "@/src/types/Story.type";
-import { getMediaUrl } from "@/src/lib/story/utils";
+import { buildPublicUrl } from "@/src/lib/story/utils";
 import { ReactNode } from "react";
 import { cn, formatDate } from "@/src/lib/utils";
 
@@ -41,7 +41,7 @@ export function RelatedStoryPreview({
     >
       {story.pages[0].media && (
         <img
-          src={getMediaUrl(story.pages[0].media) ?? ""}
+          src={buildPublicUrl(story.pages[0].media.path)}
           alt={story.pages[0].title}
           className="size-12 rounded-md object-cover shrink-0"
         />

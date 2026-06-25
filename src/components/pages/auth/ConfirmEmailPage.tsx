@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useConfirmEmail } from "@/src/hooks/auth/useAuth";
 import axios from "axios";
 import { Spinner } from "@/src/components/ui/spinner";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 
 export default function ConfirmEmailPage() {
   const searchParams = useSearchParams();
@@ -20,7 +20,7 @@ export default function ConfirmEmailPage() {
     const confirm = async () => {
       try {
         const response = await confirmEmail(token);
-        setMessage(response.data.message);
+        setMessage(response.message);
       } catch (error) {
         if (axios.isAxiosError(error)) {
           setMessage(

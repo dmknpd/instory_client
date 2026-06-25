@@ -22,7 +22,7 @@ export const formatDate = (date: string | number | Date, locale?: string) => {
 
 export function handleApiError<T extends FieldValues>(
   error: unknown,
-  form: UseFormReturn<T>,
+  form: UseFormReturn<T> | undefined,
   fallbackMessage: string,
 ) {
   if (isAxiosError(error) && error.response?.data) {
@@ -31,7 +31,7 @@ export function handleApiError<T extends FieldValues>(
       errors?: Record<string, string>;
     };
 
-    if (responseData.errors) {
+    if (responseData.errors && form) {
       Object.entries(responseData.errors).forEach(([field, message]) => {
         form.setError(field as Path<T>, { message });
       });

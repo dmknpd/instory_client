@@ -1,6 +1,7 @@
-import { NavLink } from "@/src/components/atom/Link";
+import { Heart } from "lucide-react";
+import { NavLink } from "@/src/components/atom/NavLink";
 import type { Story } from "@/src/types/Story.type";
-import { getMediaUrl } from "@/src/lib/story/utils";
+import { buildPublicUrl } from "@/src/lib/story/utils";
 
 interface StoryListItemProps {
   story: Story;
@@ -8,7 +9,7 @@ interface StoryListItemProps {
 
 export function StoryListItem({ story }: StoryListItemProps) {
   const firstPage = story.pages[0];
-  const imageUrl = getMediaUrl(firstPage?.media, true);
+  const imageUrl = buildPublicUrl(firstPage?.media.thumbnail);
 
   return (
     <li className="mb-4 break-inside-avoid inline-block w-full group grayscale-50 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
@@ -32,6 +33,12 @@ export function StoryListItem({ story }: StoryListItemProps) {
           <p className="text-sm text-gray-300 truncate">
             {firstPage?.description}
           </p>
+          {!story.isDraft && story.likeCount > 0 && (
+            <div className="flex items-center gap-1 mt-1 text-xs">
+              <span>{story.likeCount}</span>
+              <Heart className="size-3" />
+            </div>
+          )}
         </div>
       </NavLink>
     </li>

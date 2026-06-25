@@ -1,38 +1,22 @@
 "use client";
 
-import { useEffect, useCallback, useRef } from "react";
+import { useEffect, useCallback } from "react";
+import Image from "next/image";
 import { XIcon } from "lucide-react";
 
 interface MediaViewerProps {
   url: string;
-  srcSet?: string;
-  onClose: (currentTime?: number) => void;
-  isVideo: boolean;
+  onClose: () => void;
   alt?: string;
-  startTime?: number;
 }
 
-export function MediaViewer({
-  url,
-  srcSet,
-  onClose,
-  isVideo,
-  alt,
-  startTime,
-}: MediaViewerProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleClose = useCallback(() => {
-    const currentTime = videoRef.current?.currentTime;
-    onClose(currentTime);
-  }, [onClose]);
-
+export function MediaViewer({ url, onClose, alt }: MediaViewerProps) {
   // Close on Esc
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape") handleClose();
+      if (e.key === "Escape") onClose();
     },
-    [handleClose],
+    [onClose],
   );
 
   useEffect(() => {
@@ -44,17 +28,11 @@ export function MediaViewer({
     };
   }, [handleKeyDown]);
 
-  const handleVideoMetadata = useCallback(() => {
-    if (startTime != null && videoRef.current) {
-      videoRef.current.currentTime = startTime;
-    }
-  }, [startTime]);
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       onClick={(e) => {
-        if (e.target === e.currentTarget) handleClose();
+        if (e.target === e.currentTarget) onClose();
       }}
       role="dialog"
       aria-modal="true"
@@ -63,32 +41,27 @@ export function MediaViewer({
       {/* Close button */}
       <button
         type="button"
-        onClick={handleClose}
+        onClick={onClose}
         className="absolute top-4 right-4 size-10 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors z-10"
         aria-label="Close preview"
       >
         <XIcon className="size-6" />
       </button>
 
-      {/* Media */}
-      <div className="max-w-full max-h-full flex items-center justify-center">
-        {isVideo ? (
-          <video
-            ref={videoRef}
-            src={url}
-            className="max-w-full max-h-[90vh] rounded-lg"
-            controls
-            autoPlay
-            onLoadedMetadata={handleVideoMetadata}
-          />
-        ) : (
-          <img
-            src={url}
-            srcSet={srcSet}
-            alt={alt ?? "Media"}
-            className="max-w-full max-h-[90vh] rounded-lg object-contain"
-          />
-        )}
+      {/* Image */}
+      <div
+        className="max-w-full max-h-[90vh] flex items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Image
+          src={url}
+          alt={alt ?? "Media"}
+          width={0}
+          height={0}
+          sizes="100vw"
+          className="w-auto h-auto max-h-[90vh] max-w-full object-contain rounded-lg"
+          unoptimized
+        />
       </div>
     </div>
   );

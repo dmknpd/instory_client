@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Spinner } from "@/src/components/ui/spinner";
-import { NavLink } from "@/src/components/atom/Link";
+import { NavLink } from "@/src/components/atom/NavLink";
 
 export default function ResetPasswordPage() {
   const searchParams = useSearchParams();

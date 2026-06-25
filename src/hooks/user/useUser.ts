@@ -20,7 +20,7 @@ export const userKeys = {
 export const useUser = (id: number | undefined, options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: userKeys.detail(id!),
-    queryFn: () => userApi.getUser(id!).then((res) => res.data),
+    queryFn: () => userApi.getUser(id!),
     enabled: (options?.enabled ?? true) && !!id,
     ...cacheTime,
   });
@@ -37,8 +37,8 @@ export const useUploadAvatar = () => {
       return userApi.uploadAvatar(formData);
     },
 
-    onSuccess: (response: { data: ApiResponse }) => {
-      toast.success(response.data.message);
+    onSuccess: (data) => {
+      toast.success(data.message);
       queryClient.invalidateQueries({ queryKey: ["me"] });
     },
 

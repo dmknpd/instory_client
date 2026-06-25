@@ -3,15 +3,17 @@ import api from "@/src/services/api/api";
 import type { Story } from "@/src/types/Story.type";
 
 export const storyApi = {
-  createStory: (formData: FormData) =>
-    api.post<ApiResponse>("/stories", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    }),
+  createStory: async (formData: FormData) => {
+    const { data } = await api.post<ApiResponse<{ id: number }>>(
+      "/stories",
+      formData,
+      {
+        headers: { "Content-Type": "multipart/form-data" },
+      },
+    );
 
-  createStoryPage: (storyId: number, formData: FormData) =>
-    api.post<ApiResponse>(`/stories/${storyId}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    }),
+    return data;
+  },
 
   getStoriesPaginated: async (
     page: number = 1,
@@ -32,5 +34,43 @@ export const storyApi = {
     return data;
   },
 
-  deleteStory: async (id: number) => api.delete<ApiResponse>(`/stories/${id}`),
+  getDraftsPaginated: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>(
+      "/stories/drafts",
+      {
+        params: { page, limit, sortDir },
+      },
+    );
+
+    return data;
+  },
+
+  getPopularStoriesPaginated: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>(
+      "/stories/popular",
+      { params: { page, limit, sortDir } },
+    );
+
+    return data;
+  },
+
+  deleteStory: async (id: number) => {
+    const { data } = await api.delete<ApiResponse>(`/stories/${id}`);
+    return data;
+  },
+
+  updateStory: async (id: number, formData: FormData) => {
+    const { data } = await api.patch<ApiResponse>(`/stories/${id}`, formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+    return data;
+  },
 };

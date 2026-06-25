@@ -1,5 +1,5 @@
-import { StoryListPage } from "@/src/components/pages/story/StoryListPage";
+import { HomePage } from "@/src/components/pages/story/HomePage";
 
 export default function Page() {
-  return <StoryListPage />;
+  return <HomePage />;
 }

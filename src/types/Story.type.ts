@@ -27,6 +27,8 @@ export interface Page {
 export interface Story {
   id: number;
   isDraft: boolean;
+  likeCount: number;
+  isLiked?: boolean;
   createdAt: string;
   updatedAt: string;
   author: User;
