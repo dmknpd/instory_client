@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+
+# Git
+.git/
+.gitignore
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# CI/CD
+bitbucket-pipelines.yml
+
+# Documentation & meta
+README.md
+AGENTS.md
+
+# Tests
+*.spec.ts
+*.test.ts
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dev config
+eslint.config.mjs
+postcss.config.mjs
+components.json
