@@ -3,6 +3,7 @@ import { Toaster } from "react-hot-toast";
 import { Poppins } from "next/font/google";
 import "@/src/app/globals.css";
 import QueryProvider from "@/src/providers/QueryProvider";
+import { SerwistProvider } from "@serwist/turbopack/react";
 import { APP_DESCRIPTION, APP_NAME, APP_THEME_COLOR } from "@/src/lib/pwa-config";
 
 const poppins = Poppins({
@@ -44,7 +45,9 @@ export default function RootLayout({
         className={`${poppins.variable} antialiased flex flex-col min-h-screen`}
       >
         <Toaster position="top-center" reverseOrder={false} />
+        <SerwistProvider swUrl="/serwist/sw.js">
         <QueryProvider>{children}</QueryProvider>
+        </SerwistProvider>
       </body>
     </html>
   );

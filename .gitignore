@@ -17,8 +17,6 @@
 /.next/
 /out/
 
-# serwist (generated at build)
-/public/sw.js
 
 # production
 /build
