@@ -17,9 +17,8 @@
 /.next/
 /out/
 
-# next-pwa (generated at build)
+# serwist (generated at build)
 /public/sw.js
-/public/workbox-*.js
 
 # production
 /build
