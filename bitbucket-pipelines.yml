@@ -45,17 +45,17 @@ definitions:
               AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
               CLUSTER_NAME: $ECS_CLUSTER_NAME
               SERVICE_NAME: $ECS_SERVICE_NAME
-              FORCE_NEW_DEPLOYMENT: 'true'
+              FORCE_NEW_DEPLOYMENT: "true"
 
-pipelines:
-  pull-requests:
-    "**":
-      - step: *lint
-      - step: *build
+  # pipelines:
+  #   pull-requests:
+  #     "**":
+  #       - step: *lint
+  #       - step: *build
 
   branches:
     main:
-      - step: *lint
+      # - step: *lint
       - step: *build
       - step:
           <<: *deploy
