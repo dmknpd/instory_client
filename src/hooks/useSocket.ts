@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { io, type Socket } from "socket.io-client";
 import { useTokenStore } from "@/src/lib/tokenStore";
+import { WsResponse } from "@/src/types/Response.type";
 
 const SOCKET_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api"
@@ -34,8 +35,8 @@ export function useSocket(): React.RefObject<Socket | null> {
       socket.emit("ping");
     });
 
-    socket.on("pong", (data: unknown) => {
-      console.log("[WS] Pong received:", data);
+    socket.on("pong", (data: WsResponse<{ timestamp: number }>) => {
+      console.log("[WS] Pong received:", data.data?.timestamp);
     });
 
     socket.on("connect_error", (error: Error) => {
