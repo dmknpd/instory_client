@@ -3,6 +3,7 @@ import axios, {
   AxiosError,
   InternalAxiosRequestConfig,
 } from "axios";
+import { useTokenStore } from "@/src/lib/tokenStore";
 
 export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api";
@@ -21,15 +22,11 @@ const getAccessToken = (): string | null => {
 };
 
 const setAccessToken = (token: string): void => {
-  if (typeof window !== "undefined") {
-    localStorage.setItem("accessToken", token);
-  }
+  useTokenStore.getState().setToken(token);
 };
 
 export const clearAccessToken = (): void => {
-  if (typeof window !== "undefined") {
-    localStorage.removeItem("accessToken");
-  }
+  useTokenStore.getState().setToken(null);
 };
 
 // Request interceptor - add Authorization header with access token
