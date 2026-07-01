@@ -62,6 +62,21 @@ export const storyApi = {
     return data;
   },
 
+  getLikedStoriesPaginated: async (
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "DESC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Story[]>>(
+      "/stories/liked",
+      {
+        params: { page, limit, sortDir },
+      },
+    );
+
+    return data;
+  },
+
   deleteStory: async (id: number) => {
     const { data } = await api.delete<ApiResponse>(`/stories/${id}`);
     return data;

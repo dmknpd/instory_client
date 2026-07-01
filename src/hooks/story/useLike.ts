@@ -13,6 +13,7 @@ export const useLike = (storyId: number) => {
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: storyKeys.detail(storyId) });
       queryClient.invalidateQueries({ queryKey: storyKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: storyKeys.likedLists() });
       toast.success(response.message);
     },
     onError: () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { FileTextIcon, UserIcon } from "lucide-react";
+import { HeartIcon, FileTextIcon, UserIcon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -24,8 +24,11 @@ export function UserMenu({ user }: UserMenuProps) {
         <UserMenuItem href="/users/me" icon={<UserIcon />}>
           Profile
         </UserMenuItem>
-        <UserMenuItem href="/drafts" icon={<FileTextIcon />}>
+        <UserMenuItem href="/stories/drafts" icon={<FileTextIcon />}>
           Drafts
+        </UserMenuItem>
+        <UserMenuItem href="/stories/liked" icon={<HeartIcon />}>
+          Liked
         </UserMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
