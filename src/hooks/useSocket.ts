@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { io, type Socket } from "socket.io-client";
+import { useTokenStore } from "@/src/lib/tokenStore";
 
 const SOCKET_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api"
@@ -9,15 +10,15 @@ const SOCKET_URL = (
 
 export function useSocket(): React.RefObject<Socket | null> {
   const socketRef = useRef<Socket | null>(null);
+  const token = useTokenStore((state) => state.token);
 
   useEffect(() => {
-    const token =
-      typeof window !== "undefined"
-        ? localStorage.getItem("accessToken")
-        : null;
-
     if (!token) {
-      console.log("[WS] No access token, skipping connection");
+      if (socketRef.current) {
+        console.log("[WS] Token cleared, disconnecting");
+        socketRef.current.disconnect();
+        socketRef.current = null;
+      }
       return;
     }
 
@@ -49,7 +50,7 @@ export function useSocket(): React.RefObject<Socket | null> {
       socket.disconnect();
       socketRef.current = null;
     };
-  }, []);
+  }, [token]);
 
   return socketRef;
 }
