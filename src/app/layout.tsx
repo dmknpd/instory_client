@@ -45,9 +45,13 @@ export default function RootLayout({
         className={`${poppins.variable} antialiased flex flex-col min-h-screen`}
       >
         <Toaster position="top-center" reverseOrder={false} />
-        <SerwistProvider swUrl="/serwist/sw.js">
-        <QueryProvider>{children}</QueryProvider>
-        </SerwistProvider>
+        {process.env.NODE_ENV === "production" ? (
+          <SerwistProvider swUrl="/serwist/sw.js">
+            <QueryProvider>{children}</QueryProvider>
+          </SerwistProvider>
+        ) : (
+          <QueryProvider>{children}</QueryProvider>
+        )}
       </body>
     </html>
   );
