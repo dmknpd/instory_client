@@ -12,7 +12,7 @@ export function StoryListItem({ story }: StoryListItemProps) {
   const imageUrl = buildPublicUrl(firstPage?.media.thumbnail);
 
   return (
-    <li className="mb-4 break-inside-avoid inline-block w-full group grayscale-50 hover:scale-105 hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
+    <li className="mb-4 break-inside-avoid inline-block w-full group lg:grayscale-50 lg:hover:scale-105 lg:hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
       <NavLink href={`/stories/${story.id}`} className="block w-full h-full">
         {imageUrl ? (
           <img

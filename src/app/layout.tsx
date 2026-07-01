@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Toaster } from "react-hot-toast";
 import { Poppins } from "next/font/google";
 import "@/src/app/globals.css";
 import QueryProvider from "@/src/providers/QueryProvider";
+import { SerwistProvider } from "@serwist/turbopack/react";
+import { APP_DESCRIPTION, APP_NAME, APP_THEME_COLOR } from "@/src/lib/pwa-config";
 
 const poppins = Poppins({
   weight: ["400", "500", "700"],
@@ -11,8 +13,25 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Instory",
-  description: "Share your life in stories with photos and videos.",
+  applicationName: APP_NAME,
+  title: APP_NAME,
+  description: APP_DESCRIPTION,
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: APP_NAME,
+  },
+  formatDetection: {
+    telephone: false,
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: APP_THEME_COLOR,
 };
 
 export default function RootLayout({
@@ -26,7 +45,9 @@ export default function RootLayout({
         className={`${poppins.variable} antialiased flex flex-col min-h-screen`}
       >
         <Toaster position="top-center" reverseOrder={false} />
+        <SerwistProvider swUrl="/serwist/sw.js">
         <QueryProvider>{children}</QueryProvider>
+        </SerwistProvider>
       </body>
     </html>
   );
