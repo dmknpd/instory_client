@@ -5,6 +5,7 @@ import { io, type Socket } from "socket.io-client";
 import { useTokenStore } from "@/src/lib/tokenStore";
 import { WsResponse } from "@/src/types/Response.type";
 import type { Notification } from "@/src/types/Notification.type";
+import { useOnNotification } from "@/src/hooks/notification/useNotification";
 
 const SOCKET_URL = (
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api"
@@ -13,6 +14,7 @@ const SOCKET_URL = (
 export function useSocket(): React.RefObject<Socket | null> {
   const socketRef = useRef<Socket | null>(null);
   const token = useTokenStore((state) => state.token);
+  const handleNotification = useOnNotification();
 
   useEffect(() => {
     if (!token) {
@@ -50,7 +52,7 @@ export function useSocket(): React.RefObject<Socket | null> {
 
     //Notifications
     socket.on("notification:new", (data: WsResponse<Notification>) => {
-      console.log("[WS] New notification:", data.data);
+      handleNotification(data.data);
     });
 
     return () => {

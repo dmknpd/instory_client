@@ -5,9 +5,13 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
+  type QueryClient,
 } from "@tanstack/react-query";
-import { notificationApi } from "@/src/services/api/notification/notification.api";
 import toast from "react-hot-toast";
+
+import { notificationApi } from "@/src/services/api/notification/notification.api";
+import type { Notification } from "@/src/types/Notification.type";
+import { NotificationToast } from "@/src/components/molecule/notification/NotificationToast";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 2, // 2 min
@@ -85,4 +89,15 @@ export const useMarkAllAsRead = () => {
       toast.error("Failed to mark all as read");
     },
   });
+};
+
+export const useOnNotification = () => {
+  const queryClient = useQueryClient();
+
+  return (notification: Notification) => {
+    toast.custom((t) => (
+      <NotificationToast t={t} notification={notification} />
+    ));
+    queryClient.invalidateQueries({ queryKey: notificationKeys.all });
+  };
 };

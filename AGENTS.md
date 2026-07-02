@@ -309,7 +309,7 @@ General-purpose, reusable molecules built from atoms and UI primitives:
 | `FileField`           | File input with label and error display. No react-hook-form dependency.              |
 | `MediaUploadField<T>` | Controller + FileField + ClickableMedia (instant preview). Generic.                  |
 | `ConfirmModal`        | Confirmation dialog with onConfirm/onCancel callbacks. Supports destructive variant. |
-| `Avatar`              | User avatar (img or placeholder SVG).                                                |
+| `Avatar`              | User avatar (img or placeholder SVG). **Always use this — never inline `<img>` or `<svg>` for avatars.** |
 | `EditableAvatar`      | Avatar + Dialog with MediaUploadField for changing avatar.                           |
 | `UserMenu`            | Dropdown menu triggered by username, with UserMenuItem entries.                      |
 
@@ -572,7 +572,7 @@ function onSubmit(data: MyFormData) {
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
 | `ClickableMedia` | Display media (img/video) with full-screen expand capability. Supports both remote `url` and local `file` blob. |
 | `MediaViewer`    | Full-screen media viewer (used by ClickableMedia internally)                                                    |
-| `Avatar`         | User avatar display                                                                                             |
+| `Avatar`         | User avatar display. **Always use this — never inline `<img>` or `<svg>` for avatars.**                         |
 | `EditableAvatar` | Avatar with change capability (dialog-based)                                                                    |
 
 ---

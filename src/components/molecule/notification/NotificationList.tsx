@@ -57,8 +57,8 @@ export function NotificationList({
   return (
     <div className={cn("flex flex-col", className)}>
       <div className="border-b border-border py-3">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-semibold px-3">Notifications</h3>
+        <div className="flex items-center justify-between gap-2 px-3">
+          <h3 className="font-semibold">Notifications</h3>
           {unreadCount > 0 && (
             <div className="flex items-center gap-2">
               <span className="text-xs text-muted-foreground">
