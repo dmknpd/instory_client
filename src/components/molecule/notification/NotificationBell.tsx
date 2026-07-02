@@ -57,18 +57,6 @@ export function NotificationBell() {
           align="end"
           className="w-80 max-h-96 overflow-y-auto p-0 z-99"
         >
-          <div className="px-3 py-2 border-b border-border">
-            <div className="flex items-center justify-between">
-              <NavLink href="/notifications" aria-label="Notifications">
-                <span className="font-semibold text-sm">Notifications</span>
-              </NavLink>
-              {unreadCount > 0 && (
-                <span className="text-xs text-muted-foreground">
-                  {unreadCount} unread
-                </span>
-              )}
-            </div>
-          </div>
           <NotificationList limit={10} />
         </DropdownMenuContent>
       </DropdownMenu>

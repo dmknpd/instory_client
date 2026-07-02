@@ -37,10 +37,7 @@ export function NotificationListItem({
   return (
     <NavLink
       href={`/stories/${story.id}`}
-      className={cn(
-        "flex items-start gap-3 p-4 rounded-md transition-colors hover:bg-accent hover:no-underline",
-        !isRead && "bg-accent/50",
-      )}
+      className="flex items-start gap-3 p-4 rounded-md transition-colors hover:bg-accent hover:no-underline bg-accent/50"
     >
       <Avatar user={actor} size={36} />
 

@@ -70,7 +70,7 @@ function Button({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? <Loader variant="inline" size={5} /> : children}
+      {isLoading ? <Loader variant="inline" size="sm" /> : children}
     </Comp>
   );
 }
