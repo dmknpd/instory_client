@@ -3,6 +3,7 @@
 import { NavLink } from "@/src/components/atom/NavLink";
 import { LogoutButton } from "@/src/components/atom/LogoutButton";
 import { UserMenu } from "@/src/components/molecule/UserMenu";
+import { NotificationBell } from "@/src/components/molecule/notification/NotificationBell";
 import { useMe } from "@/src/hooks/auth/useAuth";
 
 export function Header() {
@@ -13,14 +14,15 @@ export function Header() {
         <h1 className="text-2xl font-bold uppercase">Instory</h1>
       </NavLink>
 
-      <div className="flex items-center gap-2">
-        <div className="mr-4">
-          {user && <UserMenu user={user} />}
+      <div className="flex items-center gap-4">
+        <NotificationBell />
+        {user && <UserMenu user={user} />}
+        <div className="space-x-2">
+          <NavLink href="/stories/create" asButton variant="default">
+            Create Story
+          </NavLink>
+          <LogoutButton />
         </div>
-        <NavLink href="/stories/create" asButton variant="default">
-          Create Story
-        </NavLink>
-        <LogoutButton />
       </div>
     </header>
   );

@@ -41,6 +41,9 @@ export type ButtonProps = VariantProps<typeof buttonVariants>;
 export type ButtonVariant = NonNullable<
   VariantProps<typeof buttonVariants>["variant"]
 >;
+export type ButtonSize = NonNullable<
+  VariantProps<typeof buttonVariants>["size"]
+>;
 
 function Button({
   className,
