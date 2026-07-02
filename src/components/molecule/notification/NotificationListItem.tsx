@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@/src/lib/utils";
+import Link from "next/link";
 import type { Notification } from "@/src/types/Notification.type";
 import { Avatar } from "@/src/components/molecule/user/Avatar";
-import { NavLink } from "../../atom/NavLink";
+import { useMarkAsRead } from "@/src/hooks/notification/useNotification";
 
 const NOTIFICATION_TEXT: Record<Notification["type"], string> = {
   like: "liked your story",
@@ -32,11 +32,19 @@ interface NotificationListItemProps {
 export function NotificationListItem({
   notification,
 }: NotificationListItemProps) {
-  const { actor, type, story, createdAt, isRead } = notification;
+  const { id, actor, type, story, createdAt, isRead } = notification;
+  const { mutate: markAsRead } = useMarkAsRead();
+
+  const handleClick = () => {
+    if (!isRead) {
+      markAsRead(id);
+    }
+  };
 
   return (
-    <NavLink
+    <Link
       href={`/stories/${story.id}`}
+      onClick={handleClick}
       className="flex items-start gap-3 p-4 rounded-md transition-colors hover:bg-accent hover:no-underline bg-accent/50"
     >
       <Avatar user={actor} size={36} />
@@ -56,6 +64,6 @@ export function NotificationListItem({
       {!isRead && (
         <div className="shrink-0 mt-1.5 size-2 rounded-full bg-blue-500" />
       )}
-    </NavLink>
+    </Link>
   );
 }

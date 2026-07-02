@@ -8,6 +8,7 @@
 
 - **NEVER use `any` type.** Always use explicit TypeScript types, `unknown` when truly uncertain, or properly defined generics. `any` is forbidden in all code.
 - **NEVER commit code.** Do not run `git commit` or any commit-related commands. Only the user decides when and what to commit.
+- **Use English for all code comments.** This applies to inline comments (`//` and `/* */`), JSDoc, and comments in `.ts` and `.md` files under `src/`.
 
 ---
 
@@ -387,11 +388,15 @@ import api from "@/src/services/api/api";
 
 export const likeApi = {
   toggleLike: async (storyId: number) => {
-    const { data } = await api.post<ApiResponse<{ liked: boolean }>>(`/stories/${storyId}/like`);
+    const { data } = await api.post<ApiResponse<{ liked: boolean }>>(
+      `/stories/${storyId}/like`,
+    );
     return data;
   },
   getLikes: async (storyId: number) => {
-    const { data } = await api.get<ApiResponse<{ count: number; liked: boolean }>>(`/stories/${storyId}/like`);
+    const { data } = await api.get<
+      ApiResponse<{ count: number; liked: boolean }>
+    >(`/stories/${storyId}/like`);
     return data;
   },
 };
