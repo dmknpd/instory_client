@@ -55,7 +55,7 @@ export function NotificationBell() {
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"
-          className="w-80 max-h-96 overflow-y-auto p-0 z-99"
+          className="w-96 max-h-96 overflow-y-auto px-1 z-99 scrollbar"
         >
           <NotificationList limit={10} />
         </DropdownMenuContent>

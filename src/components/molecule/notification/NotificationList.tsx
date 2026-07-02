@@ -56,7 +56,7 @@ export function NotificationList({
 
   return (
     <div className={cn("flex flex-col", className)}>
-      <div className="border-b border-border py-3">
+      <div className="py-3">
         <div className="flex items-center justify-between gap-2 px-3">
           <h3 className="font-semibold">Notifications</h3>
           {unreadCount > 0 && (
@@ -80,18 +80,24 @@ export function NotificationList({
         </div>
       </div>
 
-      <ul>
+      <ul className="space-y-1">
         {notifications.map((notification) => (
           <li key={notification.id}>
             <NotificationListItem notification={notification} />
           </li>
         ))}
       </ul>
+
       <InfiniteScrollSentinel
         onIntersect={fetchNextPage}
         isLoading={isFetchingNextPage}
         enabled={canLoadMore}
       />
+      {!hasNextPage && notifications.length > 0 && (
+        <p className="text-center text-muted-foreground py-4 text-sm">
+          All notifications loaded
+        </p>
+      )}
     </div>
   );
 }
