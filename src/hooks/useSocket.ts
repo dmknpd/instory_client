@@ -7,9 +7,7 @@ import { WsResponse } from "@/src/types/Response.type";
 import type { Notification } from "@/src/types/Notification.type";
 import { useOnNotification } from "@/src/hooks/notification/useNotification";
 
-const SOCKET_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api"
-).replace(/\/api$/, "");
+const SOCKET_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export function useSocket(): React.RefObject<Socket | null> {
   const socketRef = useRef<Socket | null>(null);
