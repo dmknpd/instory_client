@@ -81,9 +81,8 @@ export const useMarkAllAsRead = () => {
 
   return useMutation({
     mutationFn: () => notificationApi.markAllAsRead(),
-    onSuccess: (data) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: notificationKeys.all });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Mark all as read error:", error);

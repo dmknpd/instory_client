@@ -14,6 +14,10 @@ export interface Comment {
   createdAt: string;
   updatedAt: string;
   user: User;
+  page?: {
+    id: number;
+    story: { id: number };
+  };
 }
 
 export interface Page {

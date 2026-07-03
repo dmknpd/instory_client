@@ -19,7 +19,7 @@ export const commentApi = {
   },
 
   createComment: async (storyId: number, pageId: number, content: string) => {
-    const { data } = await api.post<ApiResponse>(
+    const { data } = await api.post<ApiResponse<Comment>>(
       `/stories/${storyId}/pages/${pageId}/comments`,
       { content },
     );

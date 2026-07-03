@@ -72,11 +72,12 @@ export const useCreateComment = () => {
       pageId: number;
       content: string;
     }) => commentApi.createComment(storyId, pageId, content),
-    onSuccess: (data, variables) => {
+    onSuccess: (data) => {
+      const { id: pageId } = data.data.page!;
+      const { id: storyId } = data.data.page!.story;
       queryClient.invalidateQueries({
-        queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
+        queryKey: commentKeys.byPage(storyId, pageId),
       });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Create comment error:", error);
@@ -100,11 +101,10 @@ export const useUpdateComment = () => {
       commentId: number;
       content: string;
     }) => commentApi.updateComment(storyId, pageId, commentId, content),
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Update comment error:", error);
@@ -126,11 +126,10 @@ export const useDeleteComment = () => {
       pageId: number;
       commentId: number;
     }) => commentApi.deleteComment(storyId, pageId, commentId),
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Delete comment error:", error);
