@@ -12,7 +12,6 @@ import {
   useFieldArray,
   useForm,
   type FieldErrors,
-  type Resolver,
   type UseFormReturn,
 } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -35,12 +34,7 @@ import {
 import { GripVerticalIcon, PlusIcon } from "lucide-react";
 
 import { Button } from "@/src/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/src/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { FieldGroup } from "@/src/components/ui/field";
 import { SortablePageCard } from "@/src/components/molecule/story/SortablePageCard";
 import {
@@ -163,11 +157,14 @@ export const StoryForm = forwardRef(function StoryForm(
     form.handleSubmit(onSubmit)();
   }, [form, onSubmit]);
 
-  const handleDragStart = useCallback((event: DragStartEvent) => {
-    const { active } = event;
-    const index = fields.findIndex((f) => f.id === active.id);
-    setActivePage({ id: String(active.id), index });
-  }, [fields]);
+  const handleDragStart = useCallback(
+    (event: DragStartEvent) => {
+      const { active } = event;
+      const index = fields.findIndex((f) => f.id === active.id);
+      setActivePage({ id: String(active.id), index });
+    },
+    [fields],
+  );
 
   const handleDragEnd = useCallback(
     (event: DragEndEvent) => {

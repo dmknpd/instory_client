@@ -11,3 +11,8 @@ export interface PaginatedResponse<T> extends ApiResponse<T> {
     limit: number;
   };
 }
+
+export interface WsResponse<T = void> {
+  message: string;
+  data: T;
+}

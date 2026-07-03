@@ -8,6 +8,7 @@
 
 - **NEVER use `any` type.** Always use explicit TypeScript types, `unknown` when truly uncertain, or properly defined generics. `any` is forbidden in all code.
 - **NEVER commit code.** Do not run `git commit` or any commit-related commands. Only the user decides when and what to commit.
+- **Use English for all code comments.** This applies to inline comments (`//` and `/* */`), JSDoc, and comments in `.ts` and `.md` files under `src/`.
 
 ---
 
@@ -308,7 +309,7 @@ General-purpose, reusable molecules built from atoms and UI primitives:
 | `FileField`           | File input with label and error display. No react-hook-form dependency.              |
 | `MediaUploadField<T>` | Controller + FileField + ClickableMedia (instant preview). Generic.                  |
 | `ConfirmModal`        | Confirmation dialog with onConfirm/onCancel callbacks. Supports destructive variant. |
-| `Avatar`              | User avatar (img or placeholder SVG).                                                |
+| `Avatar`              | User avatar (img or placeholder SVG). **Always use this — never inline `<img>` or `<svg>` for avatars.** |
 | `EditableAvatar`      | Avatar + Dialog with MediaUploadField for changing avatar.                           |
 | `UserMenu`            | Dropdown menu triggered by username, with UserMenuItem entries.                      |
 
@@ -387,11 +388,15 @@ import api from "@/src/services/api/api";
 
 export const likeApi = {
   toggleLike: async (storyId: number) => {
-    const { data } = await api.post<ApiResponse<{ liked: boolean }>>(`/stories/${storyId}/like`);
+    const { data } = await api.post<ApiResponse<{ liked: boolean }>>(
+      `/stories/${storyId}/like`,
+    );
     return data;
   },
   getLikes: async (storyId: number) => {
-    const { data } = await api.get<ApiResponse<{ count: number; liked: boolean }>>(`/stories/${storyId}/like`);
+    const { data } = await api.get<
+      ApiResponse<{ count: number; liked: boolean }>
+    >(`/stories/${storyId}/like`);
     return data;
   },
 };
@@ -567,7 +572,7 @@ function onSubmit(data: MyFormData) {
 | ---------------- | --------------------------------------------------------------------------------------------------------------- |
 | `ClickableMedia` | Display media (img/video) with full-screen expand capability. Supports both remote `url` and local `file` blob. |
 | `MediaViewer`    | Full-screen media viewer (used by ClickableMedia internally)                                                    |
-| `Avatar`         | User avatar display                                                                                             |
+| `Avatar`         | User avatar display. **Always use this — never inline `<img>` or `<svg>` for avatars.**                         |
 | `EditableAvatar` | Avatar with change capability (dialog-based)                                                                    |
 
 ---

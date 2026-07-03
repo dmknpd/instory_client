@@ -41,6 +41,9 @@ export type ButtonProps = VariantProps<typeof buttonVariants>;
 export type ButtonVariant = NonNullable<
   VariantProps<typeof buttonVariants>["variant"]
 >;
+export type ButtonSize = NonNullable<
+  VariantProps<typeof buttonVariants>["size"]
+>;
 
 function Button({
   className,
@@ -67,7 +70,7 @@ function Button({
       disabled={disabled || isLoading}
       {...props}
     >
-      {isLoading ? <Loader variant="inline" size={5} /> : children}
+      {isLoading ? <Loader variant="inline" size="sm" /> : children}
     </Comp>
   );
 }

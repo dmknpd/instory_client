@@ -40,6 +40,12 @@ export const storyKeys = {
   popularLists: () => [...storyKeys.all, "popular"] as const,
   popularList: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
     [...storyKeys.popularLists(), { page, limit, sortDir }] as const,
+  likedLists: () => [...storyKeys.all, "liked"] as const,
+  likedList: (page: number, limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.likedLists(), { page, limit, sortDir }] as const,
+  infiniteLikedLists: () => [...storyKeys.all, "liked", "infinite"] as const,
+  infiniteLikedList: (limit: number, sortDir: "ASC" | "DESC") =>
+    [...storyKeys.infiniteLikedLists(), { limit, sortDir }] as const,
   details: () => [...storyKeys.all, "detail"] as const,
   detail: (id: number) => [...storyKeys.details(), id] as const,
 };
@@ -180,6 +186,31 @@ export const usePopularStoriesPaginated = ({
   return useQuery({
     queryKey: storyKeys.popularList(page, limit, sortDir),
     queryFn: () => storyApi.getPopularStoriesPaginated(page, limit, sortDir),
+    ...cacheTime,
+    enabled,
+  });
+};
+
+export interface UseLikedStoriesInfiniteParams {
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  enabled?: boolean;
+}
+
+export const useLikedStoriesInfinite = ({
+  limit = 20,
+  sortDir = "DESC",
+  enabled,
+}: UseLikedStoriesInfiniteParams = {}) => {
+  return useInfiniteQuery({
+    queryKey: storyKeys.infiniteLikedList(limit, sortDir),
+    queryFn: ({ pageParam }) =>
+      storyApi.getLikedStoriesPaginated(pageParam, limit, sortDir),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      const { page, totalPages } = lastPage.pagination;
+      return page < totalPages ? page + 1 : undefined;
+    },
     ...cacheTime,
     enabled,
   });
