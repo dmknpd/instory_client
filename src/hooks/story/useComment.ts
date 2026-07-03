@@ -15,12 +15,13 @@ const cacheTime = {
 
 export const commentKeys = {
   all: ["comment"] as const,
+  byStory: (storyId: number) =>
+    [...commentKeys.all, "byPage", storyId] as const,
   byPage: (storyId: number, pageId: number) =>
-    [...commentKeys.all, "byPage", storyId, pageId] as const,
+    [...commentKeys.byStory(storyId), pageId] as const,
 };
 
 // --- Infinite query for comments ---
-
 export interface UseCommentsInfiniteParams {
   storyId: number;
   pageId: number;

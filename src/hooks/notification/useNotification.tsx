@@ -5,13 +5,14 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
-  type QueryClient,
 } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
 import { notificationApi } from "@/src/services/api/notification/notification.api";
 import type { Notification } from "@/src/types/Notification.type";
 import { NotificationToast } from "@/src/components/molecule/notification/NotificationToast";
+import { storyKeys } from "@/src/hooks/story/useStory";
+import { commentKeys } from "@/src/hooks/story/useComment";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 2, // 2 min
@@ -99,5 +100,11 @@ export const useOnNotification = () => {
       <NotificationToast t={t} notification={notification} />
     ));
     queryClient.invalidateQueries({ queryKey: notificationKeys.all });
+    queryClient.invalidateQueries({
+      queryKey: storyKeys.detail(notification.story.id),
+    });
+    queryClient.invalidateQueries({
+      queryKey: commentKeys.byStory(notification.story.id),
+    });
   };
 };
