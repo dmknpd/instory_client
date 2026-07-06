@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { aiApi } from "@/src/services/api/story/ai.api";
 import toast from "react-hot-toast";
+import { isAxiosError } from "axios";
 
 export const useGenerateDescription = () => {
   return useMutation({
@@ -13,7 +14,12 @@ export const useGenerateDescription = () => {
     },
     onError: (error) => {
       console.error("Generate description error:", error);
-      toast.error("Failed to generate description");
+
+      const message = isAxiosError(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message ?? "Failed to generate description");
     },
   });
 };
@@ -27,7 +33,12 @@ export const useGenerateTitle = () => {
     },
     onError: (error) => {
       console.error("Generate title error:", error);
-      toast.error("Failed to generate title");
+
+      const message = isAxiosError(error)
+        ? error.response?.data?.message
+        : undefined;
+
+      toast.error(message ?? "Failed to generate title");
     },
   });
 };
