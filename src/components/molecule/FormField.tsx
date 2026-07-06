@@ -14,6 +14,7 @@ type FormFieldProps<T extends FieldValues> = {
   name: Path<T>;
   label: string;
   type?: string;
+  className?: string;
 };
 
 export function FormField<T extends FieldValues>({
@@ -21,6 +22,7 @@ export function FormField<T extends FieldValues>({
   name,
   label,
   type = "text",
+  className,
 }: FormFieldProps<T>) {
   return (
     <Controller
@@ -38,6 +40,7 @@ export function FormField<T extends FieldValues>({
             id={name}
             type={type}
             aria-invalid={fieldState.invalid}
+            className={className}
           />
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

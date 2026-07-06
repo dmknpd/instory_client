@@ -6,7 +6,11 @@ import toast from "react-hot-toast";
 
 export const useGenerateDescription = () => {
   return useMutation({
-    mutationFn: (file: File) => aiApi.generateDescription(file),
+    mutationFn: (file: File) => {
+      const formData = new FormData();
+      formData.append("image", file);
+      return aiApi.generateDescription(formData);
+    },
     onError: (error) => {
       console.error("Generate description error:", error);
       toast.error("Failed to generate description");
@@ -16,7 +20,11 @@ export const useGenerateDescription = () => {
 
 export const useGenerateTitle = () => {
   return useMutation({
-    mutationFn: (file: File) => aiApi.generateTitle(file),
+    mutationFn: (file: File) => {
+      const formData = new FormData();
+      formData.append("image", file);
+      return aiApi.generateTitle(formData);
+    },
     onError: (error) => {
       console.error("Generate title error:", error);
       toast.error("Failed to generate title");

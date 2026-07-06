@@ -120,20 +120,47 @@ export function SortablePageCard({
         )}
       </CardHeader>
       <CardContent className="space-y-4">
-        <FormField
-          control={form.control}
-          name={`pages.${index}.title`}
-          label="Title"
-        />
+        <div className="relative">
+          <FormField
+            control={form.control}
+            name={`pages.${index}.title`}
+            label="Title"
+            className="pr-12"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleGenerateTitle}
+            isLoading={isTitlePending}
+            disabled={!mediaFile}
+            className="absolute right-1 top-7"
+          >
+            <SparklesIcon className="size-3.5" />
+          </Button>
+        </div>
 
-        <FormTextarea
-          control={form.control}
-          name={`pages.${index}.description`}
-          label="Description (optional)"
-          placeholder="Enter page description"
-          rows={3}
-        />
-
+        <div className="relative">
+          <FormTextarea
+            control={form.control}
+            name={`pages.${index}.description`}
+            label="Description (optional)"
+            placeholder="Enter page description"
+            rows={3}
+            className="pr-12"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleGenerateDesc}
+            isLoading={isDescPending}
+            disabled={!mediaFile}
+            className="absolute right-1 top-8.5"
+          >
+            <SparklesIcon className="size-3.5" />
+          </Button>
+        </div>
         <MediaUploadField
           control={form.control}
           name={`pages.${index}.media`}
@@ -141,31 +168,6 @@ export function SortablePageCard({
           label="Media"
           error={getPageMediaError(index)}
         />
-
-        {mediaFile && (
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleGenerateTitle}
-              isLoading={isTitlePending}
-            >
-              <SparklesIcon className="size-3.5" />
-              Generate title
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleGenerateDesc}
-              isLoading={isDescPending}
-            >
-              <SparklesIcon className="size-3.5" />
-              Generate description
-            </Button>
-          </div>
-        )}
 
         {hasExistingMedia && entry?.mediaPreview && (
           <div className="space-y-2">
