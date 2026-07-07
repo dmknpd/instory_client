@@ -25,7 +25,7 @@ export interface Page {
   title: string;
   description?: string;
   order: number;
-  media: Media;
+  media?: Media;
 }
 
 export interface Story {

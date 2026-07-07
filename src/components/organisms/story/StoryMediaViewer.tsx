@@ -8,6 +8,7 @@ import {
   CardTitle,
 } from "@/src/components/ui/card";
 import { ChevronLeftIcon, ChevronRightIcon, FileImageIcon } from "lucide-react";
+import { EmptyMedia } from "@/src/components/atom/EmptyMedia";
 import type { Page } from "@/src/types/Story.type";
 import { buildPublicUrl, buildSrcSet } from "@/src/lib/story/utils";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
@@ -25,7 +26,7 @@ export function StoryMediaViewer({
 }: StoryMediaViewerProps) {
   const totalPages = pages.length;
   const currentPage = pages[currentPageIndex];
-  const mediaUrl = buildPublicUrl(currentPage?.media.path);
+  const mediaUrl = buildPublicUrl(currentPage?.media?.path);
   const srcSet = buildSrcSet(currentPage?.media?.srcSet);
   const isVideo = currentPage?.media?.type === "video";
 
@@ -45,13 +46,15 @@ export function StoryMediaViewer({
       <Card className="overflow-hidden pt-0">
         <CardContent className="p-0 relative">
           {/* Media */}
-          {mediaUrl && (
+          {mediaUrl ? (
             <ClickableMedia
               url={mediaUrl}
               srcSet={srcSet}
               isVideo={isVideo}
               alt={currentPage.title ?? "Story page"}
             />
+          ) : (
+            <EmptyMedia />
           )}
 
           {/* Page navigation arrows */}
