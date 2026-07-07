@@ -5,6 +5,23 @@ import { aiApi } from "@/src/services/api/story/ai.api";
 import toast from "react-hot-toast";
 import { isAxiosError } from "axios";
 
+function extractErrorMessage(error: unknown, fallback: string): string {
+  if (!isAxiosError(error) || !error.response?.data) return fallback;
+
+  const data = error.response.data as {
+    message: string;
+    errors?: Record<string, string>;
+  };
+
+  // Prefer the first field-specific error over the generic message
+  if (data.errors) {
+    const firstError = Object.values(data.errors)[0];
+    if (firstError) return firstError;
+  }
+
+  return data.message || fallback;
+}
+
 export const useGenerateDescription = () => {
   return useMutation({
     mutationFn: (file: File) => {
@@ -14,12 +31,7 @@ export const useGenerateDescription = () => {
     },
     onError: (error) => {
       console.error("Generate description error:", error);
-
-      const message = isAxiosError(error)
-        ? error.response?.data?.message
-        : undefined;
-
-      toast.error(message ?? "Failed to generate description");
+      toast.error(extractErrorMessage(error, "Failed to generate description"));
     },
   });
 };
@@ -33,12 +45,7 @@ export const useGenerateTitle = () => {
     },
     onError: (error) => {
       console.error("Generate title error:", error);
-
-      const message = isAxiosError(error)
-        ? error.response?.data?.message
-        : undefined;
-
-      toast.error(message ?? "Failed to generate title");
+      toast.error(extractErrorMessage(error, "Failed to generate title"));
     },
   });
 };
