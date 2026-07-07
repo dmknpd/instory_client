@@ -10,7 +10,9 @@ interface StoryListItemProps {
 
 export function StoryListItem({ story }: StoryListItemProps) {
   const firstPage = story.pages[0];
-  const imageUrl = buildPublicUrl(firstPage?.media?.thumbnail);
+  const imageUrl = buildPublicUrl(
+    firstPage?.media?.thumbnail || firstPage?.media?.path,
+  );
 
   return (
     <li className="mb-4 break-inside-avoid inline-block w-full group lg:grayscale-50 lg:hover:scale-105 lg:hover:grayscale-0 shadow-md transition-all rounded-sm overflow-hidden relative">
