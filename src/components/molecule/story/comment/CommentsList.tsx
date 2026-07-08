@@ -12,6 +12,7 @@ import {
 } from "@/src/hooks/story/useComment";
 import { useMe } from "@/src/hooks/auth/useAuth";
 import { Loader } from "../../../atom/Loader";
+import { useCommentLike } from "@/src/hooks/story/useCommentLike";
 
 interface CommentsListProps {
   storyId: number;
@@ -23,6 +24,7 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
   const createMutation = useCreateComment();
   const updateMutation = useUpdateComment();
   const deleteMutation = useDeleteComment();
+  const likeMutation = useCommentLike();
 
   const {
     data,
@@ -47,6 +49,10 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
 
   const handleDelete = (commentId: number) => {
     deleteMutation.mutate({ storyId, pageId, commentId });
+  };
+
+  const handleLike = (commentId: number) => {
+    likeMutation.mutate({ storyId, pageId, commentId });
   };
 
   if (isLoading) {
@@ -78,6 +84,7 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
               key={comment.id}
               comment={comment}
               currentUserId={currentUser?.id}
+              onLike={handleLike}
               onUpdate={handleUpdate}
               onDelete={handleDelete}
             />

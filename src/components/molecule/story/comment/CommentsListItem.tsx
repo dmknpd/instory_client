@@ -4,11 +4,13 @@ import { formatDate } from "@/src/lib/utils";
 import type { Comment } from "@/src/types/Story.type";
 import { Avatar } from "../../user/Avatar";
 import { Button } from "../../../ui/button";
+import { LikeButton } from "../LikeButton";
 import { EditCommentForm } from "./EditCommentForm";
 
 interface CommentsListItemProps {
   comment: Comment;
   currentUserId?: number;
+  onLike: (commentId: number) => void;
   onUpdate?: (commentId: number, content: string) => void;
   onDelete?: (commentId: number) => void;
 }
@@ -16,6 +18,7 @@ interface CommentsListItemProps {
 export function CommentsListItem({
   comment,
   currentUserId,
+  onLike,
   onUpdate,
   onDelete,
 }: CommentsListItemProps) {
@@ -52,7 +55,15 @@ export function CommentsListItem({
             onCancel={handleCancelEdit}
           />
         ) : (
-          <p className="text-sm mt-1 break-words">{comment.content}</p>
+          <>
+            <p className="text-sm mt-1 break-words">{comment.content}</p>
+            <LikeButton
+              isLiked={comment.isLiked}
+              likeCount={comment.likeCount}
+              onToggle={() => onLike(comment.id)}
+              className="mt-1.5 h-7 text-xs"
+            />
+          </>
         )}
       </div>
 

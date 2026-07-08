@@ -14,12 +14,14 @@ import { DeleteStoryModal } from "@/src/components/molecule/story/DeleteStoryMod
 import { PublishStoryModal } from "@/src/components/molecule/story/PublishStoryModal";
 import { RepliesStoryList } from "@/src/components/molecule/story/RepliesStoryList";
 import { useAuthor } from "@/src/hooks/story/useAuthor";
+import { useLike } from "@/src/hooks/story/useLike";
 
 export function StoryPage() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
   const { isAuthor } = useAuthor(id);
   const { data, isLoading, error } = useStory(id);
+  const { mutate: toggleStoryLike, isPending: isStoryLikePending } = useLike(id);
 
   if (isLoading) {
     return <Loader />;
@@ -74,9 +76,10 @@ export function StoryPage() {
           {!story.isDraft && (
             <>
               <LikeButton
-                storyId={story.id}
                 isLiked={story.isLiked!}
                 likeCount={story.likeCount}
+                onToggle={() => toggleStoryLike()}
+                isPending={isStoryLikePending}
                 className="border border-border"
               />
               <NavLink

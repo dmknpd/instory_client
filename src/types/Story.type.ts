@@ -2,7 +2,7 @@ import { User } from "@/src/types/User.type";
 
 export interface Media {
   id: number;
-  type: "image" | "video";
+  type: "image" | "video" | "gif";
   path: string;
   thumbnail: string;
   srcSet?: string;
@@ -11,6 +11,8 @@ export interface Media {
 export interface Comment {
   id: number;
   content: string;
+  likeCount: number;
+  isLiked: boolean;
   createdAt: string;
   updatedAt: string;
   user: User;

@@ -45,4 +45,11 @@ export const commentApi = {
     );
     return data;
   },
+
+  toggleLike: async (storyId: number, pageId: number, commentId: number) => {
+    const { data } = await api.post<ApiResponse>(
+      `/stories/${storyId}/pages/${pageId}/comments/${commentId}/like`,
+    );
+    return data;
+  },
 };

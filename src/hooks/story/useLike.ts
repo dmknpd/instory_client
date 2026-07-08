@@ -10,7 +10,7 @@ export const useLike = (storyId: number) => {
 
   return useMutation({
     mutationFn: () => likeApi.toggleLike(storyId),
-    onSuccess: (_response) => {
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: storyKeys.detail(storyId) });
       queryClient.invalidateQueries({ queryKey: storyKeys.lists() });
       queryClient.invalidateQueries({ queryKey: storyKeys.likedLists() });
