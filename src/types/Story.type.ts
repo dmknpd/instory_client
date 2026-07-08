@@ -12,10 +12,12 @@ export interface Comment {
   id: number;
   content: string;
   likeCount: number;
+  replyCount: number;
   isLiked: boolean;
   createdAt: string;
   updatedAt: string;
   user: User;
+  parentId?: number | null;
   page?: {
     id: number;
     story: { id: number };

@@ -19,6 +19,8 @@ export const commentKeys = {
     [...commentKeys.all, "byPage", storyId] as const,
   byPage: (storyId: number, pageId: number) =>
     [...commentKeys.byStory(storyId), pageId] as const,
+  byReplies: (storyId: number, pageId: number, commentId: number) =>
+    [...commentKeys.byPage(storyId, pageId), "replies", commentId] as const,
 };
 
 // --- Infinite query for comments ---
@@ -57,6 +59,48 @@ export const useCommentsInfinite = ({
   });
 };
 
+// --- Infinite query for comment replies ---
+export interface UseRepliesInfiniteParams {
+  storyId: number;
+  pageId: number;
+  commentId: number;
+  limit?: number;
+  sortDir?: "ASC" | "DESC";
+  enabled?: boolean;
+}
+
+export const useRepliesInfinite = ({
+  storyId,
+  pageId,
+  commentId,
+  limit = 10,
+  sortDir = "ASC",
+  enabled,
+}: UseRepliesInfiniteParams) => {
+  return useInfiniteQuery({
+    queryKey: [
+      ...commentKeys.byReplies(storyId, pageId, commentId),
+      { limit, sortDir },
+    ],
+    queryFn: ({ pageParam }) =>
+      commentApi.getRepliesByCommentId(
+        storyId,
+        pageId,
+        commentId,
+        pageParam,
+        limit,
+        sortDir,
+      ),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage) => {
+      const { page, totalPages } = lastPage.pagination;
+      return page < totalPages ? page + 1 : undefined;
+    },
+    ...cacheTime,
+    enabled: (enabled ?? true) && !!storyId && !!pageId && !!commentId,
+  });
+};
+
 // --- Mutations ---
 
 export const useCreateComment = () => {
@@ -67,17 +111,32 @@ export const useCreateComment = () => {
       storyId,
       pageId,
       content,
+      parentId,
     }: {
       storyId: number;
       pageId: number;
       content: string;
-    }) => commentApi.createComment(storyId, pageId, content),
-    onSuccess: (data) => {
+      parentId?: number;
+    }) => commentApi.createComment(storyId, pageId, content, parentId),
+    onSuccess: (data, variables) => {
       const { id: pageId } = data.data.page!;
       const { id: storyId } = data.data.page!.story;
+
+      // Invalidate root comments (replyCount may have changed)
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(storyId, pageId),
       });
+
+      // If replying, also invalidate that comment's replies list
+      if (variables.parentId) {
+        queryClient.invalidateQueries({
+          queryKey: commentKeys.byReplies(
+            storyId,
+            pageId,
+            variables.parentId,
+          ),
+        });
+      }
     },
     onError: (error) => {
       console.error("Create comment error:", error);
@@ -95,16 +154,27 @@ export const useUpdateComment = () => {
       pageId,
       commentId,
       content,
+      parentId,
     }: {
       storyId: number;
       pageId: number;
       commentId: number;
       content: string;
+      parentId?: number | null;
     }) => commentApi.updateComment(storyId, pageId, commentId, content),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
+      if (variables.parentId) {
+        queryClient.invalidateQueries({
+          queryKey: commentKeys.byReplies(
+            variables.storyId,
+            variables.pageId,
+            variables.parentId,
+          ),
+        });
+      }
     },
     onError: (error) => {
       console.error("Update comment error:", error);
@@ -121,15 +191,26 @@ export const useDeleteComment = () => {
       storyId,
       pageId,
       commentId,
+      parentId,
     }: {
       storyId: number;
       pageId: number;
       commentId: number;
+      parentId?: number | null;
     }) => commentApi.deleteComment(storyId, pageId, commentId),
     onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
       });
+      if (variables.parentId) {
+        queryClient.invalidateQueries({
+          queryKey: commentKeys.byReplies(
+            variables.storyId,
+            variables.pageId,
+            variables.parentId,
+          ),
+        });
+      }
     },
     onError: (error) => {
       console.error("Delete comment error:", error);

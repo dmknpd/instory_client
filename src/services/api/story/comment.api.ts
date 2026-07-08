@@ -18,10 +18,31 @@ export const commentApi = {
     return data;
   },
 
-  createComment: async (storyId: number, pageId: number, content: string) => {
+  getRepliesByCommentId: async (
+    storyId: number,
+    pageId: number,
+    commentId: number,
+    page: number = 1,
+    limit: number = 10,
+    sortDir: "ASC" | "DESC" = "ASC",
+  ) => {
+    const { data } = await api.get<PaginatedResponse<Comment[]>>(
+      `/stories/${storyId}/pages/${pageId}/comments/${commentId}/replies`,
+      { params: { page, limit, sortDir } },
+    );
+
+    return data;
+  },
+
+  createComment: async (
+    storyId: number,
+    pageId: number,
+    content: string,
+    parentId?: number,
+  ) => {
     const { data } = await api.post<ApiResponse<Comment>>(
       `/stories/${storyId}/pages/${pageId}/comments`,
-      { content },
+      { content, parentId },
     );
     return data;
   },
