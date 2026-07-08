@@ -7,6 +7,7 @@ export const NOTIFICATION_TEXT: Record<NotificationType, string> = {
   like: "liked your story",
   comment: "commented on your story",
   story_reply: "replied to your story",
+  comment_like: "liked your comment",
 };
 
 /**
