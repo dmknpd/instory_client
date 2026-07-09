@@ -1,4 +1,7 @@
 import { create } from "zustand";
+import Cookies from "js-cookie";
+
+export const ACCESS_TOKEN_KEY = "accessToken";
 
 interface TokenState {
   token: string | null;
@@ -7,7 +10,7 @@ interface TokenState {
 
 const getInitialToken = (): string | null => {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("accessToken");
+  return Cookies.get(ACCESS_TOKEN_KEY) ?? null;
 };
 
 export const useTokenStore = create<TokenState>((set) => ({
@@ -15,9 +18,12 @@ export const useTokenStore = create<TokenState>((set) => ({
   setToken: (token) => {
     if (typeof window !== "undefined") {
       if (token) {
-        localStorage.setItem("accessToken", token);
+        Cookies.set(ACCESS_TOKEN_KEY, token, {
+          secure: true,
+          sameSite: "lax",
+        });
       } else {
-        localStorage.removeItem("accessToken");
+        Cookies.remove(ACCESS_TOKEN_KEY);
       }
     }
     set({ token });

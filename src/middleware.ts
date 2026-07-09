@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 async function protectionMiddleware(request: NextRequest) {
   const redirectToLogin = NextResponse.redirect(new URL("/login", request.url));
-  // Check for refreshToken cookie instead of accessToken (which is in localStorage)
+  // Check for refreshToken cookie
   const refreshToken = request.cookies.get("refreshToken")?.value;
 
   // If no refresh token, redirect to login
@@ -18,7 +18,7 @@ async function protectionMiddleware(request: NextRequest) {
 
 function underAuthProtectionMiddleware(request: NextRequest) {
   const redirectToHome = NextResponse.redirect(new URL("/", request.url));
-  // Check for refreshToken cookie instead of accessToken (which is in localStorage)
+  // Check for refreshToken cookie
   const refreshToken = request.cookies.get("refreshToken")?.value;
 
   // If user is already logged in, redirect to home

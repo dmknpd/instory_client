@@ -3,7 +3,8 @@ import axios, {
   AxiosError,
   InternalAxiosRequestConfig,
 } from "axios";
-import { useTokenStore } from "@/src/lib/tokenStore";
+import { useTokenStore, ACCESS_TOKEN_KEY } from "@/src/lib/tokenStore";
+import Cookies from "js-cookie";
 
 export const API_BASE_URL =
   `${process.env.NEXT_PUBLIC_API_URL}/api` || "http://localhost:3000/api";
@@ -18,7 +19,7 @@ let refreshPromise: Promise<void> | null = null;
 
 const getAccessToken = (): string | null => {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem("accessToken");
+  return Cookies.get(ACCESS_TOKEN_KEY) ?? null;
 };
 
 const setAccessToken = (token: string): void => {
