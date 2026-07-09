@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { StoryMediaViewer } from "@/src/components/organisms/story/StoryMediaViewer";
-import { CommentsList } from "@/src/components/molecule/story/comment/CommentsList";
+import { CommentsSection } from "@/src/components/molecule/story/comment/CommentsSection";
 import type { Story } from "@/src/types/Story.type";
 
 interface StoryPageViewerProps {
@@ -27,7 +27,7 @@ export function StoryPageViewer({ story }: StoryPageViewerProps) {
         onPageChange={goToPage}
       />
       {currentPage && !story.isDraft && (
-        <CommentsList storyId={story.id} pageId={currentPage.id} />
+        <CommentsSection storyId={story.id} pageId={currentPage.id} />
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { GripVerticalIcon, Trash2Icon } from "lucide-react";
+import { GripVerticalIcon, SparklesIcon, Trash2Icon } from "lucide-react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import type { UseFormReturn } from "react-hook-form";
@@ -16,6 +16,10 @@ import { FormField } from "@/src/components/molecule/FormField";
 import { FormTextarea } from "@/src/components/molecule/FormTextarea";
 import { MediaUploadField } from "@/src/components/molecule/MediaUploadField";
 import { ClickableMedia } from "@/src/components/organisms/ClickableMedia";
+import {
+  useGenerateDescription,
+  useGenerateTitle,
+} from "@/src/hooks/story/useAi";
 import type {
   StoryFormValues,
   StoryPageEntry,
@@ -50,6 +54,31 @@ export function SortablePageCard({
     transition,
     isDragging,
   } = useSortable({ id: field.id });
+
+  const mediaFile = form.watch(`pages.${index}.media`) as File | null;
+
+  const { mutate: generateTitle, isPending: isTitlePending } =
+    useGenerateTitle();
+  const { mutate: generateDesc, isPending: isDescPending } =
+    useGenerateDescription();
+
+  const handleGenerateTitle = () => {
+    if (!mediaFile) return;
+    generateTitle(mediaFile, {
+      onSuccess: (data) => {
+        form.setValue(`pages.${index}.title`, data.data.title);
+      },
+    });
+  };
+
+  const handleGenerateDesc = () => {
+    if (!mediaFile) return;
+    generateDesc(mediaFile, {
+      onSuccess: (data) => {
+        form.setValue(`pages.${index}.description`, data.data.description);
+      },
+    });
+  };
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -91,20 +120,47 @@ export function SortablePageCard({
         )}
       </CardHeader>
       <CardContent className="space-y-4">
-        <FormField
-          control={form.control}
-          name={`pages.${index}.title`}
-          label="Title"
-        />
+        <div className="relative">
+          <FormField
+            control={form.control}
+            name={`pages.${index}.title`}
+            label="Title"
+            className="pr-12"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleGenerateTitle}
+            isLoading={isTitlePending}
+            disabled={!mediaFile}
+            className="absolute right-1 top-7"
+          >
+            <SparklesIcon className="size-3.5" />
+          </Button>
+        </div>
 
-        <FormTextarea
-          control={form.control}
-          name={`pages.${index}.description`}
-          label="Description (optional)"
-          placeholder="Enter page description"
-          rows={3}
-        />
-
+        <div className="relative">
+          <FormTextarea
+            control={form.control}
+            name={`pages.${index}.description`}
+            label="Description (optional)"
+            placeholder="Enter page description"
+            rows={3}
+            className="pr-12"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            onClick={handleGenerateDesc}
+            isLoading={isDescPending}
+            disabled={!mediaFile}
+            className="absolute right-1 top-8.5"
+          >
+            <SparklesIcon className="size-3.5" />
+          </Button>
+        </div>
         <MediaUploadField
           control={form.control}
           name={`pages.${index}.media`}

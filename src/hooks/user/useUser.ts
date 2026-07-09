@@ -37,8 +37,7 @@ export const useUploadAvatar = () => {
       return userApi.uploadAvatar(formData);
     },
 
-    onSuccess: (data) => {
-      toast.success(data.message);
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["me"] });
     },
 

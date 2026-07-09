@@ -4,21 +4,26 @@ import { formatDate } from "@/src/lib/utils";
 import type { Comment } from "@/src/types/Story.type";
 import { Avatar } from "../../user/Avatar";
 import { Button } from "../../../ui/button";
+import { LikeButton } from "../LikeButton";
 import { EditCommentForm } from "./EditCommentForm";
 
-interface CommentsListItemProps {
+interface CommentThreadItemProps {
   comment: Comment;
-  currentUserId?: number;
+  currentUserId: number;
+  onLike: (commentId: number) => void;
+  onReply: () => void;
   onUpdate?: (commentId: number, content: string) => void;
   onDelete?: (commentId: number) => void;
 }
 
-export function CommentsListItem({
+export function CommentThreadItem({
   comment,
   currentUserId,
+  onLike,
   onUpdate,
   onDelete,
-}: CommentsListItemProps) {
+  onReply,
+}: CommentThreadItemProps) {
   const isOwn = currentUserId != null && currentUserId === comment.user.id;
   const [isEditing, setIsEditing] = useState(false);
 
@@ -41,7 +46,7 @@ export function CommentsListItem({
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="text-sm font-semibold">{comment.user.username}</span>
           <span className="text-xs text-muted-foreground">
-            {formatDate(comment.createdAt)}
+            {formatDate(comment.createdAt, true)}
           </span>
         </div>
 
@@ -52,7 +57,26 @@ export function CommentsListItem({
             onCancel={handleCancelEdit}
           />
         ) : (
-          <p className="text-sm mt-1 break-words">{comment.content}</p>
+          <div>
+            <p className="text-sm mt-1 break-words">{comment.content}</p>
+            <div className="flex items-center gap-2 mt-3">
+              <LikeButton
+                isLiked={comment.isLiked}
+                likeCount={comment.likeCount}
+                onToggle={() => onLike(comment.id)}
+                className="h-7 text-xs"
+              />
+
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={onReply}
+                className="h-7 text-xs text-muted-foreground hover:text-foreground"
+              >
+                Reply
+              </Button>
+            </div>
+          </div>
         )}
       </div>
 

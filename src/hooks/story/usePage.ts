@@ -16,12 +16,11 @@ export const useDeletePage = () => {
       storyId: number;
       id: number;
     }) => pageApi.deletePage(storyId, id),
-    onSuccess: (data, variables) => {
+    onSuccess: (_data, variables) => {
       queryClient.invalidateQueries({
         queryKey: storyKeys.detail(variables.storyId),
       });
       queryClient.invalidateQueries({ queryKey: storyKeys.all });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Delete page error:", error);

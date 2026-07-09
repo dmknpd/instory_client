@@ -1,6 +1,10 @@
 import { User } from "./User.type";
 
-export type NotificationType = "like" | "comment" | "story_reply";
+export type NotificationType =
+  | "like"
+  | "comment"
+  | "story_reply"
+  | "comment_like";
 
 export interface NotificationStory {
   id: number;

@@ -12,8 +12,16 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatDate = (date: string | number | Date, locale?: string) => {
-  return new Date(date).toLocaleDateString(locale, {
+export const formatDate = (
+  date: string | number | Date,
+  withTime = false,
+  locale?: string,
+) => {
+  return new Date(date).toLocaleString(locale, {
+    ...(withTime && {
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
     year: "numeric",
     month: "long",
     day: "numeric",

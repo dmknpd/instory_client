@@ -32,11 +32,13 @@ export function EditStoryForm({ story }: EditStoryFormProps) {
       title: page.title,
       description: page.description ?? "",
       order: page.order,
-      mediaPreview: {
-        url: buildPublicUrl(page.media.path) ?? "",
-        srcSet: buildSrcSet(page.media.srcSet) ?? undefined,
-        type: page.media.type,
-      },
+      mediaPreview: page.media
+        ? {
+            url: buildPublicUrl(page.media.path) ?? "",
+            srcSet: buildSrcSet(page.media.srcSet) ?? undefined,
+            type: page.media.type,
+          }
+        : undefined,
     }));
 
   const onSubmit = useCallback(

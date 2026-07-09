@@ -183,11 +183,12 @@ export const useCreateComment = () => {
   return useMutation({
     mutationFn: ({ storyId, pageId, content }) =>
       commentApi.createComment(storyId, pageId, content),
-    onSuccess: (data, variables) => {
+    onSuccess: (data) => {
+      const { id: pageId } = data.data.page!;
+      const { id: storyId } = data.data.page!.story;
       queryClient.invalidateQueries({
-        queryKey: commentKeys.byPage(variables.storyId, variables.pageId),
+        queryKey: commentKeys.byPage(storyId, pageId),
       });
-      toast.success(data.message);
     },
     onError: (error) => {
       console.error("Create comment error:", error);
@@ -201,7 +202,8 @@ export const useCreateComment = () => {
 
 - `mutationFn` takes a single argument (object with required fields).
 - `onSuccess` invalidates **only the needed** query keys (not everything).
-- Success/error toasts — **inside the hook** (not in the component).
+- **Success toasts:** only for primary actions — login, register, logout, create/delete/update/publish story. Minor actions (like, comment, avatar, page changes, mark-as-read) get no success toast — the UI update is feedback enough.
+- **Error toasts:** always present — every `onError` must show `toast.error(...)`.
 - Errors are logged to console.
 
 #### Infinite Queries
@@ -302,16 +304,16 @@ General-purpose, reusable atoms:
 
 General-purpose, reusable molecules built from atoms and UI primitives:
 
-| Component             | Purpose                                                                              |
-| --------------------- | ------------------------------------------------------------------------------------ |
-| `FormField<T>`        | Controller + Input + FieldLabel + FieldError. Generic over form type.                |
-| `FormTextarea<T>`     | Controller + Textarea + FieldLabel + FieldError. Generic.                            |
-| `FileField`           | File input with label and error display. No react-hook-form dependency.              |
-| `MediaUploadField<T>` | Controller + FileField + ClickableMedia (instant preview). Generic.                  |
-| `ConfirmModal`        | Confirmation dialog with onConfirm/onCancel callbacks. Supports destructive variant. |
+| Component             | Purpose                                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------- |
+| `FormField<T>`        | Controller + Input + FieldLabel + FieldError. Generic over form type.                                    |
+| `FormTextarea<T>`     | Controller + Textarea + FieldLabel + FieldError. Generic.                                                |
+| `FileField`           | File input with label and error display. No react-hook-form dependency.                                  |
+| `MediaUploadField<T>` | Controller + FileField + ClickableMedia (instant preview). Generic.                                      |
+| `ConfirmModal`        | Confirmation dialog with onConfirm/onCancel callbacks. Supports destructive variant.                     |
 | `Avatar`              | User avatar (img or placeholder SVG). **Always use this — never inline `<img>` or `<svg>` for avatars.** |
-| `EditableAvatar`      | Avatar + Dialog with MediaUploadField for changing avatar.                           |
-| `UserMenu`            | Dropdown menu triggered by username, with UserMenuItem entries.                      |
+| `EditableAvatar`      | Avatar + Dialog with MediaUploadField for changing avatar.                                               |
+| `UserMenu`            | Dropdown menu triggered by username, with UserMenuItem entries.                                          |
 
 #### 2.4.4 Organism components (`src/components/organisms/`)
 
@@ -586,7 +588,7 @@ function onSubmit(data: MyFormData) {
 - [ ] Component in the correct atomic design folder.
 - [ ] Loading → `<Loader />`, Error → `<ErrorMessage />`.
 - [ ] Mutations invalidate only the needed query keys.
-- [ ] Toasts — inside the hook, not in the component.
+- [ ] Error toasts in every mutation's `onError`. Success toasts only for primary actions.
 - [ ] `handleApiError` for server validation error handling.
 - [ ] `cn()` for conditional classes.
 - [ ] Page component in `components/pages/`, route in `app/` — thin wrapper.

@@ -1,28 +1,24 @@
 "use client";
 
 import { MessageSquareTextIcon } from "lucide-react";
-import { CommentsListItem } from "@/src/components/molecule/story/comment/CommentsListItem";
+import { CommentThread } from "@/src/components/molecule/story/comment/CommentThread";
 import { CreateCommentForm } from "@/src/components/molecule/story/comment/CreateCommentForm";
 import { InfiniteScrollSentinel } from "@/src/components/atom/InfiniteScrollSentinel";
 import {
   useCommentsInfinite,
   useCreateComment,
-  useUpdateComment,
-  useDeleteComment,
 } from "@/src/hooks/story/useComment";
 import { useMe } from "@/src/hooks/auth/useAuth";
-import { Loader } from "../../../atom/Loader";
+import { Loader } from "@/src/components/atom/Loader";
 
-interface CommentsListProps {
+interface CommentsSectionProps {
   storyId: number;
   pageId: number;
 }
 
-export function CommentsList({ storyId, pageId }: CommentsListProps) {
+export function CommentsSection({ storyId, pageId }: CommentsSectionProps) {
   const { user: currentUser } = useMe();
   const createMutation = useCreateComment();
-  const updateMutation = useUpdateComment();
-  const deleteMutation = useDeleteComment();
 
   const {
     data,
@@ -39,14 +35,6 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
 
   const handleCreate = (content: string) => {
     createMutation.mutate({ storyId, pageId, content });
-  };
-
-  const handleUpdate = (commentId: number, content: string) => {
-    updateMutation.mutate({ storyId, pageId, commentId, content });
-  };
-
-  const handleDelete = (commentId: number) => {
-    deleteMutation.mutate({ storyId, pageId, commentId });
   };
 
   if (isLoading) {
@@ -67,19 +55,19 @@ export function CommentsList({ storyId, pageId }: CommentsListProps) {
   }
 
   return (
-    <div>
+    <div className="overflow-x-auto">
       <h3 className="text-lg font-semibold mb-3">Comments ({total})</h3>
 
       {/* Comment list */}
       {comments.length > 0 && (
-        <div className="space-y-3 mb-4">
+        <div className="space-y-3">
           {comments.map((comment) => (
-            <CommentsListItem
+            <CommentThread
               key={comment.id}
               comment={comment}
-              currentUserId={currentUser?.id}
-              onUpdate={handleUpdate}
-              onDelete={handleDelete}
+              currentUserId={currentUser!.id}
+              storyId={storyId}
+              pageId={pageId}
             />
           ))}
         </div>

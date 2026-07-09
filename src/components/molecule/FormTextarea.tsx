@@ -35,10 +35,7 @@ export function FormTextarea<T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field
-          data-invalid={fieldState.invalid}
-          className={className}
-        >
+        <Field data-invalid={fieldState.invalid}>
           {label && <FieldLabel htmlFor={name}>{label}</FieldLabel>}
 
           <Textarea
@@ -49,6 +46,7 @@ export function FormTextarea<T extends FieldValues>({
             autoFocus={autoFocus}
             aria-invalid={fieldState.invalid}
             onKeyDown={onKeyDown}
+            className={className}
           />
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
