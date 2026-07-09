@@ -1,8 +1,10 @@
 import { User } from "@/src/types/User.type";
 
+export type MediaType = "image" | "video" | "gif";
+
 export interface Media {
   id: number;
-  type: "image" | "video" | "gif";
+  type: MediaType;
   path: string;
   thumbnail: string;
   srcSet?: string;

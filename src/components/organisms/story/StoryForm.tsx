@@ -42,6 +42,7 @@ import {
   editStoryFormSchema,
   type StoryFormPageData,
 } from "@/src/services/validation/story/story.schema";
+import { MediaType } from "@/src/types/Story.type";
 
 const PAGE_LIMIT = 7;
 
@@ -60,7 +61,7 @@ export interface StoryPageEntry {
   mediaPreview?: {
     url: string;
     srcSet?: string;
-    type: "image" | "video";
+    type: MediaType;
   };
 }
 
