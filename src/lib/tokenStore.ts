@@ -18,9 +18,11 @@ export const useTokenStore = create<TokenState>((set) => ({
   setToken: (token) => {
     if (typeof window !== "undefined") {
       if (token) {
+        const isSecure = window.location.protocol === "https:";
         Cookies.set(ACCESS_TOKEN_KEY, token, {
-          secure: true,
+          secure: isSecure,
           sameSite: "lax",
+          path: "/",
         });
       } else {
         Cookies.remove(ACCESS_TOKEN_KEY);

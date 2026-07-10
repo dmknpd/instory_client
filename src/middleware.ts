@@ -44,16 +44,20 @@ async function protectionMiddleware(request: NextRequest) {
     }
   }
 
-  const response = NextResponse.next();
+  // Pass token to server components via request header
+  const requestHeaders = new Headers(request.headers);
+  if (accessToken) {
+    requestHeaders.set("x-access-token", accessToken);
+  }
+
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
 
   if (accessToken) {
-    // Pass token to server components for the current request
-    response.headers.set("x-access-token", accessToken);
-
     // If we refreshed, also update the cookie for future client-side use
     if (!request.cookies.get("accessToken")?.value) {
+      const isSecure = request.nextUrl.protocol === "https:";
       response.cookies.set("accessToken", accessToken, {
-        secure: true,
+        secure: isSecure,
         sameSite: "lax",
         path: "/",
       });
