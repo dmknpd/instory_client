@@ -4,7 +4,7 @@ import { ResetPasswordForm } from "@/src/components/organisms/auth/ResetPassword
 import { useSearchParams } from "next/navigation";
 import { useValidateResetToken } from "@/src/hooks/auth/useAuth";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import { ApiError } from "@/src/services/api/api";
 import toast from "react-hot-toast";
 import { Spinner } from "@/src/components/ui/spinner";
 import { NavLink } from "@/src/components/atom/NavLink";
@@ -29,9 +29,9 @@ export default function ResetPasswordPage() {
         await validateToken(token);
         setIsValid(true);
       } catch (error) {
-        if (axios.isAxiosError(error)) {
+        if (error instanceof ApiError) {
           setMessage(
-            error.response?.data?.message ?? "Failed to confirm email.",
+            error.body.message ?? "Failed to confirm email.",
           );
         } else {
           setMessage("Failed to confirm email.");

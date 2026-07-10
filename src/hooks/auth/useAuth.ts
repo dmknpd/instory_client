@@ -3,13 +3,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { authApi } from "@/src/services/api/auth/auth.api";
 import { LoginFormData } from "@/src/services/validation/auth/login.schema";
-import { ApiResponse } from "@/src/types/Response.type";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import { RegisterFormData } from "@/src/services/validation/auth/register.schema";
 import { ForgotPasswordFormData } from "@/src/services/validation/auth/forgot-password.schema";
 import { ResetPasswordFormData } from "@/src/services/validation/auth/reset-password.schema";
-import { clearAccessToken } from "@/src/services/api/api";
+import { useTokenStore } from "@/src/lib/tokenStore";
 
 export const authKeys = {
   all: ["auth"] as const,
@@ -30,11 +29,13 @@ export const useMe = () => {
 export const useLogin = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const setToken = useTokenStore((s) => s.setToken);
 
   return useMutation({
     mutationFn: (payload: LoginFormData) => authApi.login(payload),
 
-    onSuccess: () => {
+    onSuccess: (data) => {
+      setToken(data.data.accessToken);
       queryClient.invalidateQueries({ queryKey: authKeys.all });
       router.push("/");
     },
@@ -60,11 +61,12 @@ export const useRegister = () => {
 export const useLogout = () => {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const setToken = useTokenStore((s) => s.setToken);
 
   return useMutation({
     mutationFn: () => authApi.logout(),
     onSettled: () => {
-      clearAccessToken();
+      setToken(null);
       queryClient.clear();
       router.push("/login");
     },

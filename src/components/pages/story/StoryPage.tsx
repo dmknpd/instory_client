@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { AxiosError } from "axios";
+import { ApiError } from "@/src/services/api/api";
 import { useStory } from "@/src/hooks/story/useStory";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
@@ -30,8 +30,7 @@ export function StoryPage() {
   const story = data?.data;
 
   if (error) {
-    const axiosError = error instanceof AxiosError ? error : undefined;
-    const status = axiosError?.response?.status;
+    const status = error instanceof ApiError ? error.status : undefined;
 
     if (status === 403 || status === 404 || !story) {
       return (

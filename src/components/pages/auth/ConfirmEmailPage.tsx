@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useConfirmEmail } from "@/src/hooks/auth/useAuth";
-import axios from "axios";
+import { ApiError } from "@/src/services/api/api";
 import { Spinner } from "@/src/components/ui/spinner";
 import { NavLink } from "@/src/components/atom/NavLink";
 
@@ -22,9 +22,9 @@ export default function ConfirmEmailPage() {
         const response = await confirmEmail(token);
         setMessage(response.message);
       } catch (error) {
-        if (axios.isAxiosError(error)) {
+        if (error instanceof ApiError) {
           setMessage(
-            error.response?.data?.message ?? "Failed to confirm email.",
+            error.body.message ?? "Failed to confirm email.",
           );
         } else {
           setMessage("Failed to confirm email.");

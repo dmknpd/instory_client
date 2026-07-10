@@ -3,22 +3,20 @@ import api from "@/src/services/api/api";
 import { Comment } from "@/src/types/Story.type";
 
 export const commentApi = {
-  getCommentsByPageId: async (
+  getCommentsByPageId: (
     storyId: number,
     pageId: number,
     page: number = 1,
     limit: number = 10,
     sortDir: "ASC" | "DESC" = "ASC",
   ) => {
-    const { data } = await api.get<PaginatedResponse<Comment[]>>(
+    return api.get<PaginatedResponse<Comment[]>>(
       `/stories/${storyId}/pages/${pageId}/comments`,
       { params: { page, limit, sortDir } },
     );
-
-    return data;
   },
 
-  getRepliesByCommentId: async (
+  getRepliesByCommentId: (
     storyId: number,
     pageId: number,
     commentId: number,
@@ -26,51 +24,45 @@ export const commentApi = {
     limit: number = 10,
     sortDir: "ASC" | "DESC" = "ASC",
   ) => {
-    const { data } = await api.get<PaginatedResponse<Comment[]>>(
+    return api.get<PaginatedResponse<Comment[]>>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}/replies`,
       { params: { page, limit, sortDir } },
     );
-
-    return data;
   },
 
-  createComment: async (
+  createComment: (
     storyId: number,
     pageId: number,
     content: string,
     parentId?: number,
   ) => {
-    const { data } = await api.post<ApiResponse<Comment>>(
+    return api.post<ApiResponse<Comment>>(
       `/stories/${storyId}/pages/${pageId}/comments`,
       { content, parentId },
     );
-    return data;
   },
 
-  updateComment: async (
+  updateComment: (
     storyId: number,
     pageId: number,
     commentId: number,
     content: string,
   ) => {
-    const { data } = await api.patch<ApiResponse>(
+    return api.patch<ApiResponse>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}`,
       { content },
     );
-    return data;
   },
 
-  deleteComment: async (storyId: number, pageId: number, commentId: number) => {
-    const { data } = await api.delete<ApiResponse>(
+  deleteComment: (storyId: number, pageId: number, commentId: number) => {
+    return api.delete<ApiResponse>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}`,
     );
-    return data;
   },
 
-  toggleLike: async (storyId: number, pageId: number, commentId: number) => {
-    const { data } = await api.post<ApiResponse>(
+  toggleLike: (storyId: number, pageId: number, commentId: number) => {
+    return api.post<ApiResponse>(
       `/stories/${storyId}/pages/${pageId}/comments/${commentId}/like`,
     );
-    return data;
   },
 };

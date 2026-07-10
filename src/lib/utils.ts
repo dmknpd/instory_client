@@ -1,6 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
-import { isAxiosError } from "axios";
+import { ApiError } from "@/src/services/api/api";
 import {
   type FieldValues,
   type Path,
@@ -33,11 +33,8 @@ export function handleApiError<T extends FieldValues>(
   form: UseFormReturn<T> | undefined,
   fallbackMessage: string,
 ) {
-  if (isAxiosError(error) && error.response?.data) {
-    const responseData = error.response.data as {
-      message: string;
-      errors?: Record<string, string>;
-    };
+  if (error instanceof ApiError) {
+    const responseData = error.body;
 
     if (responseData.errors && form) {
       Object.entries(responseData.errors).forEach(([field, message]) => {
