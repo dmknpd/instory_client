@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { StoryPage } from "@/src/components/pages/story/StoryPage";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import { storyApi } from "@/src/services/api/story/story.api";
 import { authApi } from "@/src/services/api/auth/auth.api";
 

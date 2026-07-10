@@ -4,8 +4,8 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import { UserPage } from "@/src/components/pages/user/UserPage";
-import { userKeys } from "@/src/hooks/user/useUser";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { userKeys } from "@/src/hooks/user/userKeys";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import { storyApi } from "@/src/services/api/story/story.api";
 import { userApi } from "@/src/services/api/user/user.api";
 import { authApi } from "@/src/services/api/auth/auth.api";

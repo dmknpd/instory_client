@@ -1,6 +1,6 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { EditStoryPage } from "@/src/components/pages/story/EditStoryPage";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import { storyApi } from "@/src/services/api/story/story.api";
 import { authApi } from "@/src/services/api/auth/auth.api";
 

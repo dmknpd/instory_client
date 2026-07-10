@@ -4,7 +4,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import { HomePage } from "@/src/components/pages/story/HomePage";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import { storyApi } from "@/src/services/api/story/story.api";
 
 export default async function Page() {

@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { likeApi } from "@/src/services/api/story/like.api";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import toast from "react-hot-toast";
 
 export const useLike = (storyId: number) => {

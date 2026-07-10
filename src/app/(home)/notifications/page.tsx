@@ -4,7 +4,7 @@ import {
   QueryClient,
 } from "@tanstack/react-query";
 import { NotificationsPage } from "@/src/components/pages/notification/NotificationsPage";
-import { notificationKeys } from "@/src/hooks/notification/useNotification";
+import { notificationKeys } from "@/src/hooks/notification/notificationKeys";
 import { notificationApi } from "@/src/services/api/notification/notification.api";
 
 export default async function Page() {
