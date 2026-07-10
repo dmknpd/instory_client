@@ -32,10 +32,11 @@
     └─────────────┘           │
                               ▼
                      ┌──────────────┐     ┌───────────────┐
-                     │ services/api/ │────▶│   axios       │
-                     │  auth.api.ts  │     │  (interceptors│
-                     │  story.api.ts  │     │   + refresh)  │
-                     └──────────────┘     └───────────────┘
+                     │ services/api/ │────▶│     fetch      │
+                     │  auth.api.ts  │     │  (isomorphic,  │
+                     │  story.api.ts  │     │  interceptors  │
+                     └──────────────┘     │   + refresh)   │
+                                           └───────────────┘
                               ▲
                      ┌──────────────┐
                      │ validation/   │
@@ -43,7 +44,7 @@
                      └──────────────┘
 ```
 
-**Stack:** Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + @tanstack/react-query + react-hook-form + zod + axios + radix-ui + lucide-react + react-hot-toast
+**Stack:** Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + @tanstack/react-query + react-hook-form + zod + radix-ui + lucide-react + react-hot-toast
 
 **Routing:** All pages have a thin wrapper `app/.../page.tsx` → delegate to `components/pages/...`. This allows testing page components in isolation.
 
@@ -55,7 +56,14 @@
 
 ### 2.1 API Layer (`src/services/api/`)
 
-**File:** `src/services/api/api.ts` — base axios instance with interceptors.
+**File:** `src/services/api/api.ts` — isomorphic fetch client with environment-aware auth.
+
+- Uses native `fetch` (works on both server and client)
+- On server: reads auth from `cookies()` + `headers()` (set by middleware)
+- On client: reads auth from `js-cookie` + `useTokenStore`
+- Handles 401 → refresh → retry (client only)
+- Returns parsed JSON body directly — no `const { data }` destructuring needed
+- Server components can call API modules directly for `prefetchQuery` / `prefetchInfiniteQuery` — no separate server query layer needed
 
 ```ts
 // Naming pattern: <entity>.api.ts, exports an object with methods

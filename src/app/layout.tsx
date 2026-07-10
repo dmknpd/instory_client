@@ -5,7 +5,12 @@ import "@/src/app/globals.css";
 import QueryProvider from "@/src/providers/QueryProvider";
 import { SocketProvider } from "@/src/providers/SocketProvider";
 import { SerwistProvider } from "@serwist/turbopack/react";
-import { APP_DESCRIPTION, APP_NAME, APP_THEME_COLOR } from "@/src/lib/pwa-config";
+import {
+  APP_DESCRIPTION,
+  APP_METADATA_BASE,
+  APP_NAME,
+  APP_THEME_COLOR,
+} from "@/src/lib/pwa-config";
 
 const poppins = Poppins({
   weight: ["400", "500", "700"],
@@ -14,6 +19,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: APP_METADATA_BASE,
   applicationName: APP_NAME,
   title: APP_NAME,
   description: APP_DESCRIPTION,
@@ -49,7 +55,9 @@ export default function RootLayout({
         <QueryProvider>
           <SocketProvider>
             {process.env.NODE_ENV === "production" ? (
-              <SerwistProvider swUrl="/serwist/sw.js">{children}</SerwistProvider>
+              <SerwistProvider swUrl="/serwist/sw.js">
+                {children}
+              </SerwistProvider>
             ) : (
               children
             )}

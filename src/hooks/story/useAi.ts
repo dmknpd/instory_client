@@ -3,23 +3,18 @@
 import { useMutation } from "@tanstack/react-query";
 import { aiApi } from "@/src/services/api/story/ai.api";
 import toast from "react-hot-toast";
-import { isAxiosError } from "axios";
+import { ApiError } from "@/src/services/api/api";
 
 function extractErrorMessage(error: unknown, fallback: string): string {
-  if (!isAxiosError(error) || !error.response?.data) return fallback;
-
-  const data = error.response.data as {
-    message: string;
-    errors?: Record<string, string>;
-  };
+  if (!(error instanceof ApiError)) return fallback;
 
   // Prefer the first field-specific error over the generic message
-  if (data.errors) {
-    const firstError = Object.values(data.errors)[0];
+  if (error.body.errors) {
+    const firstError = Object.values(error.body.errors)[0];
     if (firstError) return firstError;
   }
 
-  return data.message || fallback;
+  return error.body.message || fallback;
 }
 
 export const useGenerateDescription = () => {

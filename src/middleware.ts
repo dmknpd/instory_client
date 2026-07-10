@@ -1,27 +1,72 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { BASE_URL } from "./services/api/api";
+
+/**
+ * Try to refresh the accessToken using the refreshToken cookie.
+ * Returns the new accessToken or null.
+ */
+async function tryRefreshAccessToken(
+  request: NextRequest,
+): Promise<string | null> {
+  try {
+    const cookieHeader = request.headers.get("cookie") || "";
+    const refreshRes = await fetch(`${BASE_URL}/auth/refresh`, {
+      method: "POST",
+      headers: { Cookie: cookieHeader },
+    });
+
+    if (!refreshRes.ok) return null;
+
+    const body = await refreshRes.json();
+    return body?.data?.accessToken ?? null;
+  } catch {
+    return null;
+  }
+}
 
 async function protectionMiddleware(request: NextRequest) {
   const redirectToLogin = NextResponse.redirect(new URL("/login", request.url));
-  // Check for refreshToken cookie instead of accessToken (which is in localStorage)
   const refreshToken = request.cookies.get("refreshToken")?.value;
 
-  // If no refresh token, redirect to login
   if (!refreshToken) {
     return redirectToLogin;
   }
 
-  // Token exists, allow request to proceed
-  // Backend will validate the token and respond with 401 if invalid
-  return NextResponse.next();
+  // Pass accessToken to server components via x-access-token header.
+  // If missing, try to refresh it.
+  let accessToken = request.cookies.get("accessToken")?.value;
+
+  if (!accessToken) {
+    const refreshed = await tryRefreshAccessToken(request);
+    if (refreshed) {
+      accessToken = refreshed;
+    }
+  }
+
+  const response = NextResponse.next();
+
+  if (accessToken) {
+    // Pass token to server components for the current request
+    response.headers.set("x-access-token", accessToken);
+
+    // If we refreshed, also update the cookie for future client-side use
+    if (!request.cookies.get("accessToken")?.value) {
+      response.cookies.set("accessToken", accessToken, {
+        secure: true,
+        sameSite: "lax",
+        path: "/",
+      });
+    }
+  }
+
+  return response;
 }
 
 function underAuthProtectionMiddleware(request: NextRequest) {
   const redirectToHome = NextResponse.redirect(new URL("/", request.url));
-  // Check for refreshToken cookie instead of accessToken (which is in localStorage)
   const refreshToken = request.cookies.get("refreshToken")?.value;
 
-  // If user is already logged in, redirect to home
   if (refreshToken) {
     return redirectToHome;
   }
@@ -52,5 +97,7 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|health|manifest.json|icons|serwist).*)"],
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico|health|manifest.json|icons|serwist).*)",
+  ],
 };

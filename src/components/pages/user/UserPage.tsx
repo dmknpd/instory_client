@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, notFound } from "next/navigation";
 import { useMe } from "@/src/hooks/auth/useAuth";
 import { useUser } from "@/src/hooks/user/useUser";
 import { UserProfile } from "@/src/components/organisms/user/UserProfile";
 import { Loader } from "@/src/components/atom/Loader";
-import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
 
 export function UserPage() {
   const router = useRouter();
@@ -39,7 +38,7 @@ export function UserPage() {
   }
 
   if (!user) {
-    return <ErrorMessage />;
+    notFound();
   }
 
   return <UserProfile user={user} isOwnProfile={isOwnProfile} />;

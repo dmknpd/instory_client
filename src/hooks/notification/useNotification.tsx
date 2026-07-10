@@ -11,23 +11,13 @@ import toast from "react-hot-toast";
 import { notificationApi } from "@/src/services/api/notification/notification.api";
 import type { Notification } from "@/src/types/Notification.type";
 import { NotificationToast } from "@/src/components/molecule/notification/NotificationToast";
-import { storyKeys } from "@/src/hooks/story/useStory";
+import { storyKeys } from "@/src/hooks/story/storyKeys";
 import { commentKeys } from "@/src/hooks/story/useComment";
+import { notificationKeys } from "./notificationKeys";
 
 const cacheTime = {
   staleTime: 1000 * 60 * 2, // 2 min
   gcTime: 1000 * 60 * 5, // 5 min
-};
-
-export const notificationKeys = {
-  all: ["notification"] as const,
-  lists: () => [...notificationKeys.all, "list"] as const,
-  list: (page: number, limit: number) =>
-    [...notificationKeys.lists(), { page, limit }] as const,
-  infiniteLists: () => [...notificationKeys.all, "list", "infinite"] as const,
-  infiniteList: (limit: number) =>
-    [...notificationKeys.infiniteLists(), { limit }] as const,
-  unreadCount: () => [...notificationKeys.all, "unread-count"] as const,
 };
 
 export interface UseNotificationsInfiniteParams {

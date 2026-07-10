@@ -1,7 +1,7 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { AxiosError } from "axios";
+import { useParams, notFound } from "next/navigation";
+import { ApiError } from "@/src/services/api/api";
 import { useStory } from "@/src/hooks/story/useStory";
 import { Loader } from "@/src/components/atom/Loader";
 import { ErrorMessage } from "@/src/components/atom/ErrorMessage";
@@ -21,7 +21,8 @@ export function StoryPage() {
   const id = Number(params.id);
   const { isAuthor } = useAuthor(id);
   const { data, isLoading, error } = useStory(id);
-  const { mutate: toggleStoryLike, isPending: isStoryLikePending } = useLike(id);
+  const { mutate: toggleStoryLike, isPending: isStoryLikePending } =
+    useLike(id);
 
   if (isLoading) {
     return <Loader />;
@@ -30,26 +31,14 @@ export function StoryPage() {
   const story = data?.data;
 
   if (error) {
-    const axiosError = error instanceof AxiosError ? error : undefined;
-    const status = axiosError?.response?.status;
-
-    if (status === 403 || status === 404 || !story) {
-      return (
-        <div className="flex justify-center items-center min-h-[40vh]">
-          <p className="text-gray-500 text-lg">Story not found</p>
-        </div>
-      );
+    const status = error instanceof ApiError ? error.status : undefined;
+    if (status !== 404 && status !== 403) {
+      return <ErrorMessage />;
     }
-
-    return <ErrorMessage />;
   }
 
   if (!story) {
-    return (
-      <div className="flex justify-center items-center min-h-[40vh]">
-        <p className="text-gray-500 text-lg">Story not found</p>
-      </div>
-    );
+    notFound();
   }
 
   return (
