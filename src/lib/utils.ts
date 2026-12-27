@@ -12,20 +12,18 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatDate = (
-  date: string | number | Date,
-  withTime = false,
-  locale?: string,
-) => {
-  return new Date(date).toLocaleString(locale, {
-    ...(withTime && {
-      hour: "2-digit",
-      minute: "2-digit",
-    }),
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+const pad2 = (value: number) => String(value).padStart(2, "0");
+
+/** Formats a date as `dd.mm.yyyy` (or `dd.mm.yyyy, hh:mm` with `withTime`). */
+export const formatDate = (date: string | number | Date, withTime = false) => {
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return "";
+
+  const datePart = `${pad2(parsed.getDate())}.${pad2(parsed.getMonth() + 1)}.${parsed.getFullYear()}`;
+
+  return withTime
+    ? `${datePart}, ${pad2(parsed.getHours())}:${pad2(parsed.getMinutes())}`
+    : datePart;
 };
 
 export function handleApiError<T extends FieldValues>(
