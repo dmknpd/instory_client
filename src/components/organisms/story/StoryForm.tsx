@@ -282,8 +282,13 @@ export const StoryForm = forwardRef(function StoryForm(
           </DndContext>
         </div>
 
-        <div className="flex items-center gap-4 pt-4">
-          <Button type="button" variant="outline" onClick={handleCancel}>
+        <div className="grid grid-cols-2 gap-3 pt-4 sm:flex sm:items-center sm:gap-4">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={handleCancel}
+            className="w-full sm:w-auto"
+          >
             Cancel
           </Button>
 
@@ -293,7 +298,7 @@ export const StoryForm = forwardRef(function StoryForm(
               variant="secondary"
               onClick={handleDraftSubmit}
               isLoading={isPending}
-              className="ml-auto"
+              className="w-full sm:ml-auto sm:w-auto"
             >
               Save as Draft
             </Button>
@@ -302,7 +307,11 @@ export const StoryForm = forwardRef(function StoryForm(
           <Button
             type="submit"
             isLoading={isPending}
-            className={!showDraftButton ? "ml-auto" : ""}
+            className={
+              showDraftButton
+                ? "col-span-2 w-full sm:w-auto"
+                : "col-start-2 w-full sm:col-start-auto sm:ml-auto sm:w-auto"
+            }
           >
             {submitLabel}
           </Button>
