@@ -82,7 +82,7 @@ export function CommentThreadItem({
 
       {/* Action buttons — visible on hover for own comments */}
       {isOwn && !isEditing && (
-        <div className="shrink-0 flex items-start gap-0.5 transition-opacity pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100">
+        <div className="shrink-0 flex flex-col sm:flex-row items-center sm:items-start gap-0.5 transition-opacity pointer-fine:opacity-0 pointer-fine:group-hover:opacity-100 pointer-fine:group-focus-within:opacity-100">
           {onUpdate && (
             <Button
               variant="ghost"
